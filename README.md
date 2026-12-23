@@ -3,8 +3,8 @@
 A re-implementation of the processing chain in Biondi & Malanga, "Synthetic Aperture
 Radar Doppler Tomography Reveals Details of Undiscovered High-Resolution Internal
 Structure of the Great Pyramid of Giza", Remote Sens. 2022, 14(20), 5231
-(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data and on two open
-real images of Giza, with null tests.
+(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data, on two open
+real images of Giza, and as a blind test over mapped tunnels at Hoover Dam.
 
 The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The notice
 cites "serious methodological flaws and statistical errors" without listing them, and
@@ -126,6 +126,60 @@ correlation window is fixed at 16 x 32 pixels, so it covers less ground in the f
 image. The depth axis is whatever Eq. 24 assigns under the choices listed above and
 has no calibration against the building.
 
+## Blind test on known tunnels: Hoover Dam
+
+Giza offers no ground truth the method can be scored against, so the chain was also
+run where large voids are mapped: the tunnels in the canyon walls at Hoover Dam.
+Umbra's open archive has one spotlight collect (14 June 2023, 2.4 s aperture,
+0.39 m x 0.42 m pixels). This file's geolocation was checked first: the four intake
+towers and both spillways project onto their images to within a few tens of pixels.
+
+The lines and the scoring were fixed and committed (`experiments/hoover_plan.py`,
+`hoover_lines.json`, commit 27e0726) before any tomogram was computed.
+
+- Twelve lines, 192 m long with 64 points, cross a tunnel corridor at right angles:
+  three each over the Nevada and Arizona penstock corridors (a 30 ft steel header in a
+  37 ft tunnel plus the 50 ft inner diversion tunnel, 90 to 180 m below ground) and
+  three each over the two outer 50 ft spillway tunnels (160 to 260 m down).
+- A point is "void" within 25 m in plan of a mapped tunnel and "clear" at 60 m or more.
+- Each line has a control: the same line moved 350 m inland, scored with the same mask.
+- Per point, E is the tomogram energy and C its peak over its median. Per line,
+  D is the mean over void points minus the mean over clear points.
+
+![hoover lines](experiments/out/hoover_lines.png)
+
+![hoover scores](experiments/out/hoover_scores.png)
+
+| Pre-set statistic | Over tunnels, mean D (p against zero) | Controls, mean D (p) | Tunnels against controls, paired p |
+|---|---|---|---|
+| E, tomogram energy | -0.005 (0.75) | 0.73 (0.66) | 0.37 |
+| C, peak over median | 0.10 (0.59) | -0.09 (0.55) | 0.45 |
+
+**Neither statistic separates ground over a tunnel from ground beside it.** The
+p-values are from random sign flips over the twelve lines.
+
+One thing in the scores looked like a signal, so it was followed up after the fact.
+E is higher over the tunnel on 10 of the 12 lines (sign test p = 0.04; the mean test
+misses this because two lines have large outliers). It does not survive two checks.
+The controls show a larger effect of the same kind (median E ratio 0.17 in log10
+against 0.11 over tunnels; tunnels beat their control on 8 of 12 lines, paired
+p = 0.84). And the ground over the tunnels is on average 4.1 dB darker in the radar
+image than the ground beside them, against 0.15 dB on the controls; across all 24
+lines the E ratio correlates with that brightness difference at -0.60. Darker ground
+tracks worse, and the tunnel corridors happen to run under the darker canyon-side
+slopes. These follow-ups were not pre-set and are marked `post_hoc` in
+`experiments/out/hoover_results.json`.
+
+Limits. The tunnel positions are OpenStreetMap traces with no stated survey source;
+their lengths agree with Bureau of Reclamation figures to about 10 percent, and they
+are probably good to 20 m. Reclamation publishes sizes and elevations but no
+coordinates. "Above the tunnel" means vertically above. The canyon is steep and the
+image is laid over, so a pixel also holds returns from other ground at the same range.
+Some of the tunnels hold water or steel pipe, not air. The dam's own galleries and
+elevator shafts were left out because their plan positions are not published. One
+control line crosses a spot where the tracker lost lock (shifts of several pixels),
+which is the outlier in the left panel. Twelve lines can only detect a large effect.
+
 ## Real data
 
 The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
@@ -134,6 +188,7 @@ over the same site is:
 | Source | What | Access |
 |---|---|---|
 | Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
+| Umbra Open Data, task "Hoover Dam, NV" | One spotlight collect, 14 June 2023, VV, SICD and CPHD, 2.4 s aperture. | Same bucket, `.../ad hoc/Hoover Dam, NV/` |
 | Capella Open Data | About 2,300 SLC items worldwide, spotlight included. Not yet searched for Giza. | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/stac/catalog.json` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
@@ -149,6 +204,8 @@ python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytes
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
+.venv/bin/pip install tifffile imagecodecs   # hoover_plan.py also needs the USGS tile it names
+.venv/bin/python experiments/hoover.py   # about 2 minutes; lines come from hoover_lines.json
 ```
 
 ## Problems in the paper found while reading it
