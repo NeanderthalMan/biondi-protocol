@@ -3,7 +3,8 @@
 A re-implementation of the processing chain in Biondi & Malanga, "Synthetic Aperture
 Radar Doppler Tomography Reveals Details of Undiscovered High-Resolution Internal
 Structure of the Great Pyramid of Giza", Remote Sens. 2022, 14(20), 5231
-(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data with null tests.
+(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data and on one open
+real image of Giza, with null tests.
 
 The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The notice
 cites "serious methodological flaws and statistical errors" without listing them, and
@@ -73,6 +74,44 @@ steps the authors used and did not describe. They show that the chain as publish
 has no path by which kilohertz vibration, or anything below the surface, reaches the
 output, and that structured-looking output appears without any structure in the input.
 
+## Results on real data
+
+`experiments/umbra.py` runs the same chain, with the same settings, on Umbra's open
+spotlight image of Giza from 8 February 2023 (X-band, VV, 0.385 m range by 0.80 m
+azimuth pixels, 1.18 s aperture, CC BY 4.0, Umbra Lab Inc.). Numbers are in
+`experiments/out/umbra_results.json`.
+
+![lines](experiments/out/umbra_lines.png)
+
+![umbra tomograms](experiments/out/umbra_tomograms.png)
+
+| Input | rms azimuth shift (px) | rms range shift (px) | tomogram contrast |
+|---|---|---|---|
+| Khufu, across the lit face | 0.031 | 0.009 | 4.5 |
+| Khufu, apex down into the shadow | 0.032 | 0.010 | 4.2 |
+| Open desert | 0.027 | 0.009 | 4.8 |
+| White noise in the image's band | 0.024 | 0.006 | 3.6 |
+| Khufu across, look order shuffled | 0.031 | 0.009 | 4.6 |
+
+**The pyramid is not distinguishable from open desert.** The tracked shifts over
+Khufu are a few hundredths of a pixel, the same size as over bare ground and only
+slightly above white noise. The desert line gives the highest contrast of the real
+inputs, and shuffling the looks on the Khufu line raises its contrast a little.
+
+**What pattern there is follows the surface.** On the line running from the apex into
+the shadow, the tomogram changes character at pixel 22, exactly where the line leaves
+the lit face. Per-pixel shift noise correlates with local radar brightness at -0.71 on
+that line and -0.82 on the desert line: darker ground tracks worse, and the inversion
+turns that into columns of stronger "signal". Neighbouring pixels on a line also share
+most of their 16 x 32 correlation window, which smears the noise into blobs a few
+pixels wide that read as shapes.
+
+Limits of this run. It is one image from a different sensor than the paper's, with a
+1.2 s aperture against 15 s, so each sub-look integrates 0.6 s where the paper's
+integrates 7.5 s. The lines were placed by eye, because the file's geolocation puts
+Khufu about 450 pixels from where it appears. The depth axis is whatever Eq. 24
+assigns under the choices listed above and has no calibration against the building.
+
 ## Real data
 
 The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
@@ -94,6 +133,8 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m pytest -q            # 9 tests, under a second
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
+.venv/bin/pip install sarpy               # then download the SICD named in experiments/umbra.py
+.venv/bin/python experiments/umbra.py    # about 30 seconds
 ```
 
 ## Problems in the paper found while reading it
