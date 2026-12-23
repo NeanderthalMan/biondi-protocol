@@ -1,0 +1,13 @@
+[project]
+name = "biondi"
+version = "0.1.0"
+description = "Re-implementation of the Biondi & Malanga 2022 SAR Doppler tomography chain, with null tests"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["biondi"]

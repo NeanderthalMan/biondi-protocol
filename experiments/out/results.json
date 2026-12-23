@@ -1,0 +1,138 @@
+{
+ "scenes": {
+  "vibrating": {
+   "rms_range_px": 0.0093782950015042,
+   "rms_azimuth_px": 0.02892677032407586,
+   "mean_peak_correlation": 0.965127819613858,
+   "tomogram_contrast": 5.057965786564357
+  },
+  "shuffled": {
+   "tomogram_contrast": 4.023833730349826
+  },
+  "stationary": {
+   "rms_range_px": 0.009464631132161477,
+   "rms_azimuth_px": 0.028983952089910527,
+   "mean_peak_correlation": 0.9661596730669284,
+   "tomogram_contrast": 5.7641059505525005
+  },
+  "speckle": {
+   "rms_range_px": 0.00719156191945918,
+   "rms_azimuth_px": 0.022007285537342106,
+   "mean_peak_correlation": 0.9406462176065744,
+   "tomogram_contrast": 4.550776003241251
+  },
+  "noise": {
+   "rms_range_px": 0.006161480613102835,
+   "rms_azimuth_px": 0.020559115516844615,
+   "mean_peak_correlation": 0.9382872703794876,
+   "tomogram_contrast": 3.3067090446012943
+  },
+  "slow": {
+   "rms_range_px": 0.00935140565312023,
+   "rms_azimuth_px": 0.04182569127204164,
+   "mean_peak_correlation": 0.9640557379289645,
+   "tomogram_contrast": 6.541238280050429
+  },
+  "vibrating_vs_stationary": {
+   "tomogram_correlation": 0.9717462458326143,
+   "max_shift_difference_px": 0.020615528128088305,
+   "tomogram_rel_difference": 0.19045804812601372
+  },
+  "slow_vs_stationary": {
+   "tomogram_correlation": 0.3141725216668456,
+   "max_shift_difference_px": 0.2050609665440988
+  }
+ },
+ "sweep": [
+  {
+   "freq_hz": 0.02,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.005303300858899107
+  },
+  {
+   "freq_hz": 0.05,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.03218598297395933
+  },
+  {
+   "freq_hz": 0.1,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.08495403168773098
+  },
+  {
+   "freq_hz": 0.2,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.008100925873009826
+  },
+  {
+   "freq_hz": 0.5,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.049529031890397375
+  },
+  {
+   "freq_hz": 1,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.014469796128487781
+  },
+  {
+   "freq_hz": 2,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.005
+  },
+  {
+   "freq_hz": 5,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0075
+  },
+  {
+   "freq_hz": 10,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0035355339059327377
+  },
+  {
+   "freq_hz": 30,
+   "n_az": 4096,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  },
+  {
+   "freq_hz": 100,
+   "n_az": 8192,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  },
+  {
+   "freq_hz": 300,
+   "n_az": 32768,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  },
+  {
+   "freq_hz": 1000,
+   "n_az": 131072,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  },
+  {
+   "freq_hz": 3000,
+   "n_az": 262144,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  },
+  {
+   "freq_hz": 12500,
+   "n_az": 1048576,
+   "rms_range_px": 0.0,
+   "rms_azimuth_px": 0.0
+  }
+ ]
+}

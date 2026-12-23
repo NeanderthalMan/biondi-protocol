@@ -1,0 +1,93 @@
+# biondi-protocol
+
+A re-implementation of the processing chain in Biondi & Malanga, "Synthetic Aperture
+Radar Doppler Tomography Reveals Details of Undiscovered High-Resolution Internal
+Structure of the Great Pyramid of Giza", Remote Sens. 2022, 14(20), 5231
+(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data with null tests.
+
+The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The notice
+cites "serious methodological flaws and statistical errors" without listing them, and
+says the authors disagree.
+
+## What can and cannot be reproduced
+
+The paper's images cannot be regenerated. Its inputs are COSMO-SkyMed Second Generation
+spotlight SLCs from the Italian Space Agency, its Data Availability Statement reads "Not
+applicable", and no code was released. The method section also leaves out most of what
+an implementation needs. So this repo reproduces the chain, block by block as the paper
+describes it, and tests it on scenes where the truth is known.
+
+| Paper (Fig. 9) | Here | Left open by the paper, and the choice made |
+|---|---|---|
+| 1. One SLC | `biondi/sim.py` | Real data unavailable. Simulated spotlight SLC: point scatterers with a range-displacement history, speckle, noise. |
+| 2–3. Doppler band-pass, master and slave | `biondi/subaperture.py` | Each sub-look keeps half the Doppler band (stated). Number of sub-looks, master–slave offset and taper are not stated: 32 looks, adjacent pairs, no taper. |
+| 4. Tomographic line | `line` argument | A list of pixels. |
+| 5. Pixel tracking | `biondi/tracking.py` | No equation in the paper. Normalised cross-correlation of detected patches with a 1/100-pixel peak, after the 2019 ships paper (Remote Sens. 11, 1637). Window 16 × 32 pixels. |
+| 6. Eqs. 21–24 | `biondi/tomo.py` | How the complex series is formed (here range + j·azimuth shift), where a baseline comes from in one pass (here sub-look centres spread over a 42 km aperture), which wavelength enters K_z (here the 0.24 m acoustic one), number of depth bins (here one per look). |
+
+Two precursor papers were read for the missing parameters (Remote Sens. 14, 3828 and
+11, 1637). The first repeats the same description without numbers. The second gives
+numbers that conflict with each other (128 × 128 against 48 × 48 windows, 64× against
+200× oversampling).
+
+## Results
+
+All of this is simulated data. Numbers are in `experiments/out/results.json`.
+
+![tomograms](experiments/out/tomograms.png)
+
+**The chain returns a tomogram for any input.** With evenly spaced looks, Eq. 24 is a
+Fourier transform of the tracked-shift series with the frequency axis relabelled as
+depth. Fed white noise it produces an image with peak-to-median contrast 3.3; fed
+speckle, 4.6; fed a field of scatterers, 5.1 to 5.8.
+
+**A 12.5 kHz vibration leaves the output unchanged.** The scene with every scatterer
+vibrating at 12.5 kHz and 1 mm gives the same tracked shifts as the identical scene
+with nothing moving (rms 0.029 against 0.029 pixel in azimuth, 0.009 against 0.009 in
+range), and the two tomograms correlate at 0.97. The largest difference in any single
+shift is 0.02 pixel, and it comes from the simulator: paired echoes of the vibration
+land far outside the image and wrap back in as faint ghosts at full strength, which a
+real processor would attenuate. The single-target sweep below, sized so nothing wraps,
+shows exactly zero.
+
+**Shuffling the look order does not destroy the image.** If depth were encoded in the
+order of the looks, permuting them should wreck the result. Contrast goes from 5.1 to
+4.0, about where speckle sits.
+
+![sweep](experiments/out/sweep.png)
+
+**The tracker responds only to motion slower than the sub-aperture.** Each sub-look
+integrates 7.5 s of a 15 s aperture. A 1 mm vibration moves the tracked azimuth
+position by up to 0.08 pixel when its period is several seconds, by less than the
+tracking step above about 2 Hz, and by nothing at all from 30 Hz to 12.5 kHz. The
+range shift never changes: 1 mm is 1/300 of a range pixel. The slow-drift scene (20 s
+period, 5 mm) confirms the tracker works when there is something for it to see: shifts
+change by up to 0.2 pixel and the tomogram decorrelates from the stationary one (0.31).
+
+One test pins the physics the tracker does measure. A scatterer under constant range
+acceleration should appear shifted in azimuth between sub-looks by
+`(2 a Δt / λ) · (T / B) · fs` pixels. Predicted 0.629, measured 0.62 to 0.64.
+
+What these results do not show: anything about the real Giza data, or about processing
+steps the authors used and did not describe. They show that the chain as published
+has no path by which kilohertz vibration, or anything below the surface, reaches the
+output, and that structured-looking output appears without any structure in the input.
+
+## Run it
+
+```sh
+python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
+.venv/bin/python -m pytest -q            # 9 tests, under a second
+.venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
+```
+
+## Problems in the paper found while reading it
+
+- PRF 2.0 kHz with PRT 0.23 ms and a 22 kHz Doppler bandwidth: no two of the three agree.
+- The acoustic wavelength is given as 6000 / 25,000 = 0.24 m against a stated
+  frequency of 12,500 Hz. The aperture is 42 km in the text and 84 km in the formula.
+  With the stated 12.5 kHz and 42 km the resolution is about 3.7 m, not 0.92 m.
+- Y is k × 1 and A is k × F, yet h is given as 1 × F. K_z already contains 4π and the
+  exponent multiplies by another 2π.
+- Eq. 6 varies the range band while the method is described as Doppler.
+- The vibration model (Eqs. 13–20) never enters the inversion.
