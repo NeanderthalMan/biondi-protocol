@@ -73,6 +73,21 @@ steps the authors used and did not describe. They show that the chain as publish
 has no path by which kilohertz vibration, or anything below the surface, reaches the
 output, and that structured-looking output appears without any structure in the input.
 
+## Real data
+
+The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
+over the same site is:
+
+| Source | What | Access |
+|---|---|---|
+| Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). The 8 February collect is 1 m resolution with a 1.2 s aperture. | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
+| Capella Open Data | About 2,300 SLC items worldwide, spotlight included. Not yet searched for Giza. | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/stac/catalog.json` |
+| COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
+
+The Umbra apertures are about a second long against the paper's 15 s, so the
+sub-looks are shorter, but the chain runs on them unchanged. Sentinel-1 is free but
+unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dwell.
+
 ## Run it
 
 ```sh
