@@ -1,0 +1,60 @@
+{
+ "high_count": {
+  "khufu": {
+   "pixels": 12,
+   "pixels_with_no_motion_at_all": 10,
+   "looks_exactly_zero": 0.9990908146300914,
+   "max": 0.00735200602454078,
+   "median_of_pixel_max": 0.0042161789992927745,
+   "cells_positive": 0.95
+  },
+  "desert": {
+   "pixels": 12,
+   "pixels_with_no_motion_at_all": 0,
+   "looks_exactly_zero": 0.7983686616791354,
+   "max": 0.007533358466805584,
+   "median_of_pixel_max": 0.004617128070729504,
+   "cells_positive": 0.83
+  },
+  "noise": {
+   "pixels": 12,
+   "pixels_with_no_motion_at_all": 0,
+   "looks_exactly_zero": 0.9741271820448878,
+   "max": 0.01094883959368742,
+   "median_of_pixel_max": 0.005229635264520471,
+   "cells_positive": 0.9833333333333333
+  }
+ },
+ "persistence": {
+  "khufu/1m": {
+   "cells_positive": 0.7139423076923077,
+   "cells_kept": 0.46634615384615385,
+   "positives_surviving": 0.6531986531986532
+  },
+  "khufu/8m": {
+   "cells_positive": 0.7350961538461539,
+   "cells_kept": 0.42091346153846154,
+   "positives_surviving": 0.5725964682799215
+  },
+  "desert/1m": {
+   "cells_positive": 0.7403846153846154,
+   "cells_kept": 0.5598557692307692,
+   "positives_surviving": 0.7561688311688312
+  },
+  "desert/8m": {
+   "cells_positive": 0.6975961538461538,
+   "cells_kept": 0.334375,
+   "positives_surviving": 0.4793246037215713
+  },
+  "noise/1m": {
+   "cells_positive": 0.4930288461538462,
+   "cells_kept": 0.1548076923076923,
+   "positives_surviving": 0.31399317406143346
+  },
+  "noise/8m": {
+   "cells_positive": 0.6189903846153846,
+   "cells_kept": 0.19423076923076923,
+   "positives_surviving": 0.3137864077669903
+  }
+ }
+}

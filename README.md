@@ -180,6 +180,41 @@ elevator shafts were left out because their plan positions are not published. On
 control line crosses a spot where the tracker lost lock (shifts of several pixels),
 which is the outlier in the left panel. Twelve lines can only detect a large effect.
 
+## Seyfzadeh's version of the method
+
+Manu Seyfzadeh reports an independent replication and describes his settings in public
+posts (facebook.com/manu.seyfzadeh.2025, mainly "The Great Pyramid Experiment. Part III").
+`biondi/seyfzadeh.py` implements that description: 50 look pairs offset by 88 Hz, 32 x 32
+complex correlation, subtraction of two flanking arcs, an ellipse test on every 25-look
+window, and a cosine and sine fit per depth scored by adjusted R². His code was not
+available. What he does not state, and what was chosen instead, is listed in the module.
+
+| Input | Pixels passing, 0.7 s | Median best R², 0.7 s | Pixels passing, 5 s | Median best R², 5 s |
+|---|---|---|---|---|
+| Khufu, four range lines | 58% | 0.22 | 98% | 0.31 |
+| Open desert, four range lines | 62% | 0.24 | 99% | 0.32 |
+| White noise | 39% | 0 | 86% | 0.29 |
+| Khufu, look order shuffled | 36% | 0 | 85% | 0.24 |
+
+**The pyramid does not score above open desert.** Both score above noise and shuffled
+looks, so the images do hold ordered shifts, but they are not specific to the pyramid.
+
+On the pre-set Hoover Dam lines the mean best R² over tunnels exceeds the ground beside
+them by 0.022 (p = 0.28), against 0.007 on the controls (paired p = 0.55): no detection.
+
+He also keeps a cell only if at least seven neighbouring positions are positive at the
+same depth. That filter keeps 47% of cells on Khufu, 56% in open desert and 15% in noise:
+
+![persistence](experiments/out/seyfzadeh_persistence.png)
+
+His later models use about 3,200 looks, 1,900-look windows and a 1 Hz offset, and their
+best adjusted R² is 0.004. The same settings here give at most 0.007 on Khufu, 0.008 in
+desert and 0.011 in noise. At so small an offset 80 to 99.9% of the shifts are exactly
+zero at the tracker's 0.01 pixel step, and on 10 of 12 Khufu pixels all of them are.
+
+Limits: Umbra data, not his Capella or ICEYE scenes; one image per aperture length; the
+unstated choices could matter; the high-count run has 12 pixels per input.
+
 ## Real data
 
 The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
@@ -200,12 +235,14 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 9 tests, under a second
+.venv/bin/python -m pytest -q            # 13 tests, about a second
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
 .venv/bin/pip install tifffile imagecodecs   # hoover_plan.py also needs the USGS tile it names
 .venv/bin/python experiments/hoover.py   # about 2 minutes; lines come from hoover_lines.json
+.venv/bin/python experiments/seyfzadeh.py               # about 2 minutes on 10 cores
+.venv/bin/python experiments/seyfzadeh_persistence.py   # about 30 seconds
 ```
 
 ## Problems in the paper found while reading it
