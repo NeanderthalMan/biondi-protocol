@@ -3,8 +3,8 @@
 A re-implementation of the processing chain in Biondi & Malanga, "Synthetic Aperture
 Radar Doppler Tomography Reveals Details of Undiscovered High-Resolution Internal
 Structure of the Great Pyramid of Giza", Remote Sens. 2022, 14(20), 5231
-(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data and on one open
-real image of Giza, with null tests.
+(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data and on two open
+real images of Giza, with null tests.
 
 The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The notice
 cites "serious methodological flaws and statistical errors" without listing them, and
@@ -76,41 +76,55 @@ output, and that structured-looking output appears without any structure in the 
 
 ## Results on real data
 
-`experiments/umbra.py` runs the same chain, with the same settings, on Umbra's open
-spotlight image of Giza from 8 February 2023 (X-band, VV, 0.385 m range by 0.80 m
-azimuth pixels, 1.18 s aperture, CC BY 4.0, Umbra Lab Inc.). Numbers are in
-`experiments/out/umbra_results.json`.
+`experiments/umbra.py` runs the same chain, with the same settings, on two of Umbra's
+open spotlight images of Giza (X-band, VV, CC BY 4.0, Umbra Lab Inc.):
 
-![lines](experiments/out/umbra_lines.png)
+| Collect | Aperture | Pixel, range x azimuth |
+|---|---|---|
+| 8 February 2023 | 1.2 s | 0.385 m x 0.80 m |
+| 8 March 2023 | 5.0 s | 0.23 m x 0.21 m |
 
-![umbra tomograms](experiments/out/umbra_tomograms.png)
+The second is close to the staring-spotlight regime the paper used. Numbers are in
+`experiments/out/umbra_results.json` and `umbra5s_results.json`.
 
-| Input | rms azimuth shift (px) | rms range shift (px) | tomogram contrast |
-|---|---|---|---|
-| Khufu, across the lit face | 0.031 | 0.009 | 4.5 |
-| Khufu, apex down into the shadow | 0.032 | 0.010 | 4.2 |
-| Open desert | 0.027 | 0.009 | 4.8 |
-| White noise in the image's band | 0.024 | 0.006 | 3.6 |
-| Khufu across, look order shuffled | 0.031 | 0.009 | 4.6 |
+![lines](experiments/out/umbra5s_lines.png)
 
-**The pyramid is not distinguishable from open desert.** The tracked shifts over
-Khufu are a few hundredths of a pixel, the same size as over bare ground and only
-slightly above white noise. The desert line gives the highest contrast of the real
-inputs, and shuffling the looks on the Khufu line raises its contrast a little.
+![5 s tomograms](experiments/out/umbra5s_tomograms.png)
 
-**What pattern there is follows the surface.** On the line running from the apex into
-the shadow, the tomogram changes character at pixel 22, exactly where the line leaves
-the lit face. Per-pixel shift noise correlates with local radar brightness at -0.71 on
-that line and -0.82 on the desert line: darker ground tracks worse, and the inversion
-turns that into columns of stronger "signal". Neighbouring pixels on a line also share
-most of their 16 x 32 correlation window, which smears the noise into blobs a few
-pixels wide that read as shapes.
+![1.2 s tomograms](experiments/out/umbra_tomograms.png)
 
-Limits of this run. It is one image from a different sensor than the paper's, with a
-1.2 s aperture against 15 s, so each sub-look integrates 0.6 s where the paper's
-integrates 7.5 s. The lines were placed by eye, because the file's geolocation puts
-Khufu about 450 pixels from where it appears. The depth axis is whatever Eq. 24
-assigns under the choices listed above and has no calibration against the building.
+| Input | rms azimuth shift (px), 1.2 s / 5 s | tomogram contrast, 1.2 s / 5 s |
+|---|---|---|
+| Khufu, across the lit face | 0.031 / 0.026 | 4.7 / 3.9 |
+| Khufu, apex down into the dark side | 0.032 / 0.026 | 4.2 / 4.0 |
+| Open desert | 0.028 / 0.025 | 5.6 / 3.4 |
+| White noise in the image's band | 0.022 / 0.020 | 3.3 / 3.7 |
+| Khufu across, look order shuffled | 0.031 / 0.026 | 4.6 / 3.4 |
+
+**The pyramid is not distinguishable from open desert, at either aperture.** The
+tracked shifts over Khufu are a few hundredths of a pixel, the same size as over bare
+ground and a little above white noise. Tomogram contrast for every input falls between
+3.3 and 5.6, and which input ranks highest changes from one image to the other: desert
+in the first, the pyramid in the second, with white noise in between.
+
+**A longer aperture did not bring out a signal.** Going from 1.2 s to 5 s quadrupled
+the azimuth resolution and the time between sub-looks. The shifts over the pyramid
+stayed at the noise floor.
+
+One thing seen in the first image did not hold up. On the 1.2 s line from the apex
+into the shadow, shift noise correlated with radar brightness at -0.69 and the
+tomogram seemed to change where the line left the lit face. In the 5 s image the same
+line shows no such change (correlation 0.02), and the white-noise control alone gives
+correlations of -0.31 and +0.38. Neighbouring pixels on a line share most of their
+correlation window, so 64 pixels are far fewer than 64 independent samples, and that
+statistic is not reliable at this length.
+
+Limits of these runs. They are two images from a different sensor than the paper's,
+and 5 s is still a third of its 15 s. The lines were placed by eye, because the
+February file's geolocation puts Khufu about 450 pixels from where it appears. The
+correlation window is fixed at 16 x 32 pixels, so it covers less ground in the finer
+image. The depth axis is whatever Eq. 24 assigns under the choices listed above and
+has no calibration against the building.
 
 ## Real data
 
@@ -119,12 +133,12 @@ over the same site is:
 
 | Source | What | Access |
 |---|---|---|
-| Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). The 8 February collect is 1 m resolution with a 1.2 s aperture. | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
+| Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
 | Capella Open Data | About 2,300 SLC items worldwide, spotlight included. Not yet searched for Giza. | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/stac/catalog.json` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
-The Umbra apertures are about a second long against the paper's 15 s, so the
-sub-looks are shorter, but the chain runs on them unchanged. Sentinel-1 is free but
+The Umbra apertures are 1.2 to 5 s against the paper's 15 s, so the sub-looks are
+shorter, but the chain runs on them unchanged. Sentinel-1 is free but
 unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dwell.
 
 ## Run it
@@ -133,8 +147,8 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m pytest -q            # 9 tests, under a second
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
-.venv/bin/pip install sarpy               # then download the SICD named in experiments/umbra.py
-.venv/bin/python experiments/umbra.py    # about 30 seconds
+.venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
+.venv/bin/python experiments/umbra.py    # about a minute
 ```
 
 ## Problems in the paper found while reading it

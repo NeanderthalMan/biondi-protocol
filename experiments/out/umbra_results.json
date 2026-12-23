@@ -1,38 +1,38 @@
 {
  "khufu_across": {
-  "rms_range_px": 0.009390854462979438,
-  "rms_azimuth_px": 0.03131590940374678,
-  "mean_peak_correlation": 0.9550340365470987,
-  "tomogram_contrast": 4.485258315745816,
-  "corr_shift_noise_vs_backscatter_db": -0.3022304140007596
+  "rms_range_px": 0.009441988035749964,
+  "rms_azimuth_px": 0.03125755895746818,
+  "mean_peak_correlation": 0.9550211106342046,
+  "tomogram_contrast": 4.6910684605787,
+  "corr_shift_noise_vs_backscatter_db": -0.3165943059065926
  },
  "khufu_down": {
-  "rms_range_px": 0.010038886458341436,
-  "rms_azimuth_px": 0.03222035296177533,
-  "mean_peak_correlation": 0.931381468220139,
-  "tomogram_contrast": 4.154065349899257,
-  "corr_shift_noise_vs_backscatter_db": -0.7103721529679945
+  "rms_range_px": 0.009929011324138102,
+  "rms_azimuth_px": 0.03218232261350426,
+  "mean_peak_correlation": 0.9316766658492031,
+  "tomogram_contrast": 4.2102605509820465,
+  "corr_shift_noise_vs_backscatter_db": -0.6917981163246075
  },
  "desert": {
-  "rms_range_px": 0.008609769282511785,
-  "rms_azimuth_px": 0.02741756644458568,
-  "mean_peak_correlation": 0.9397952517013124,
-  "tomogram_contrast": 4.846172705476373,
-  "corr_shift_noise_vs_backscatter_db": -0.8177637771297075
+  "rms_range_px": 0.008501990365758088,
+  "rms_azimuth_px": 0.02841680591209803,
+  "mean_peak_correlation": 0.9392110366132334,
+  "tomogram_contrast": 5.6228675137555495,
+  "corr_shift_noise_vs_backscatter_db": -0.8808169295580264
  },
  "noise": {
-  "rms_range_px": 0.006299293205183613,
-  "rms_azimuth_px": 0.02424065761920504,
-  "mean_peak_correlation": 0.9384535560944871,
-  "tomogram_contrast": 3.567646598648274,
-  "corr_shift_noise_vs_backscatter_db": -0.06157658810996269
+  "rms_range_px": 0.005843928512865786,
+  "rms_azimuth_px": 0.021617507292515874,
+  "mean_peak_correlation": 0.9386510269026296,
+  "tomogram_contrast": 3.2897062609562884,
+  "corr_shift_noise_vs_backscatter_db": -0.30718170496045333
  },
  "shuffled": {
-  "rms_range_px": 0.009390854462979438,
-  "rms_azimuth_px": 0.03131590940374679,
-  "mean_peak_correlation": 0.9550340365470987,
-  "tomogram_contrast": 4.577092165138743,
-  "corr_shift_noise_vs_backscatter_db": -0.30223041400075956
+  "rms_range_px": 0.009441988035749966,
+  "rms_azimuth_px": 0.03125755895746818,
+  "mean_peak_correlation": 0.9550211106342046,
+  "tomogram_contrast": 4.568868571084134,
+  "corr_shift_noise_vs_backscatter_db": -0.3165943059065925
  },
  "_setup": {
   "n_sub": 32,
@@ -40,11 +40,7 @@
    16,
    32
   ],
-  "azimuth_band": [
-   607,
-   4973
-  ],
   "aperture_s": 1.18,
-  "source": "Umbra Open Data, 2023-02-08 UMBRA-04 SICD, CC BY 4.0"
+  "source": "Umbra Open Data, umbra-giza-2023-02-08, CC BY 4.0"
  }
 }

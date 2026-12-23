@@ -1,0 +1,46 @@
+{
+ "khufu_across": {
+  "rms_range_px": 0.008072250133603838,
+  "rms_azimuth_px": 0.02559711695451825,
+  "mean_peak_correlation": 0.9526849114011082,
+  "tomogram_contrast": 3.9317084465173013,
+  "corr_shift_noise_vs_backscatter_db": 0.07855605473864587
+ },
+ "khufu_down": {
+  "rms_range_px": 0.008407040470211466,
+  "rms_azimuth_px": 0.026036712531288406,
+  "mean_peak_correlation": 0.9415613013026265,
+  "tomogram_contrast": 4.037155635690612,
+  "corr_shift_noise_vs_backscatter_db": 0.017254784547068493
+ },
+ "desert": {
+  "rms_range_px": 0.008577612898085556,
+  "rms_azimuth_px": 0.02522450871286898,
+  "mean_peak_correlation": 0.9402838724492615,
+  "tomogram_contrast": 3.438243568551164,
+  "corr_shift_noise_vs_backscatter_db": -0.28664464812990903
+ },
+ "noise": {
+  "rms_range_px": 0.005980410365661237,
+  "rms_azimuth_px": 0.019963808095898948,
+  "mean_peak_correlation": 0.9383477129454669,
+  "tomogram_contrast": 3.717593495580693,
+  "corr_shift_noise_vs_backscatter_db": 0.3770812967396987
+ },
+ "shuffled": {
+  "rms_range_px": 0.008072250133603838,
+  "rms_azimuth_px": 0.02559711695451825,
+  "mean_peak_correlation": 0.9526849114011082,
+  "tomogram_contrast": 3.436695337656274,
+  "corr_shift_noise_vs_backscatter_db": 0.07855605473864614
+ },
+ "_setup": {
+  "n_sub": 32,
+  "window": [
+   16,
+   32
+  ],
+  "aperture_s": 5.04,
+  "source": "Umbra Open Data, umbra-giza-2023-03-08, CC BY 4.0"
+ }
+}
