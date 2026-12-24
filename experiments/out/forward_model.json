@@ -1,0 +1,108 @@
+{
+ "floors_um": {
+  "Patch tracking, 32 s scan, measured": 1000.0,
+  "Phase of 150 points on Khufu, measured": 400.0,
+  "Phase, one 50 dB point": 33.09695826889874,
+  "Phase, 300 points of 45 dB moving together": 3.3980319265062677
+ },
+ "cases": [
+  {
+   "case": "Bridge deck under traffic (detector check, no void)",
+   "rung": "check",
+   "basis": "0.1 to 10 mm at 1 to 3 Hz",
+   "signal_um": {
+    "low": 100.0,
+    "typical": 1000.0,
+    "high": 10000.0
+   },
+   "typical_over_measured_floor": 2.5,
+   "typical_over_best_floor": 294.287994235582,
+   "high_over_best_floor": 2942.87994235582,
+   "snr_db_needed_for_typical": 20.39576164727659
+  },
+  {
+   "case": "Shallow rail tunnel, trains running",
+   "rung": "1",
+   "basis": "surface level 65 to 85 VdB at 30 Hz",
+   "signal_um": {
+    "low": 0.23962525803261145,
+    "typical": 0.5364541304925001,
+    "high": 2.3962525803261143
+   },
+   "typical_over_measured_floor": 0.0013411353262312502,
+   "typical_over_best_floor": 0.15787201006203103,
+   "high_over_best_floor": 0.7051883655460099,
+   "snr_db_needed_for_typical": 85.80510977643337
+  },
+  {
+   "case": "Road tunnel, heavy traffic",
+   "rung": "1",
+   "basis": "surface level 55 to 75 VdB at 15 Hz",
+   "signal_um": {
+    "low": 0.15155232005772212,
+    "typical": 0.4792505160652229,
+    "high": 1.5155232005772215
+   },
+   "typical_over_measured_floor": 0.001198126290163057,
+   "typical_over_best_floor": 0.141037673109202,
+   "high_over_best_floor": 0.4460002829153601,
+   "snr_db_needed_for_typical": 86.78450986315376
+  },
+  {
+   "case": "Hoover tunnels, 7.6 m radius, 90 to 260 m down",
+   "rung": "1",
+   "basis": "ambient motion times void response",
+   "signal_um": {
+    "low": 1.0237438524276324e-07,
+    "typical": 0.0009531779097564764,
+    "high": 0.024023666020834927
+   },
+   "typical_over_measured_floor": 2.382944774391191e-06,
+   "typical_over_best_floor": 0.000280508815211898,
+   "high_over_best_floor": 0.007069876487457015,
+   "snr_db_needed_for_typical": 140.8122822700961
+  },
+  {
+   "case": "Shallow cave or mine room, 10 m radius, 20 m down",
+   "rung": "2",
+   "basis": "ambient motion times void response",
+   "signal_um": {
+    "low": 4.2510443582609134e-07,
+    "typical": 0.007631062299784538,
+    "high": 0.6181930498735948
+   },
+   "typical_over_measured_floor": 1.9077655749461344e-05,
+   "typical_over_best_floor": 0.002245730018090359,
+   "high_over_best_floor": 0.1819267926976773,
+   "snr_db_needed_for_typical": 122.74406166453193
+  },
+  {
+   "case": "Khufu, King's Chamber, 4 m radius, 60 m from the face",
+   "rung": "3",
+   "basis": "ambient motion times void response",
+   "signal_um": {
+    "low": 8.245548677364522e-09,
+    "typical": 6.442834845277988e-05,
+    "high": 0.0008873006840566915
+   },
+   "typical_over_measured_floor": 1.610708711319497e-07,
+   "typical_over_best_floor": 1.8960489438079754e-05,
+   "high_over_best_floor": 0.0002611219385949036,
+   "snr_db_needed_for_typical": 164.21422167036897
+  },
+  {
+   "case": "Khufu, Grand Gallery, 2.5 m radius, 50 m from the face",
+   "rung": "3",
+   "basis": "ambient motion times void response",
+   "signal_um": {
+    "low": 5.806489296895757e-08,
+    "typical": 0.0004679124701080206,
+    "high": 0.006238832934773613
+   },
+   "typical_over_measured_floor": 1.1697811752700515e-06,
+   "typical_over_best_floor": 0.0001377010223059061,
+   "high_over_best_floor": 0.001836013630745416,
+   "snr_db_needed_for_typical": 146.9924692569215
+  }
+ ]
+}
