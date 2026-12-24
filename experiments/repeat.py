@@ -41,6 +41,7 @@ import numpy as np
 from scipy.ndimage import uniform_filter, uniform_filter1d
 from scipy.stats import rankdata
 
+from biondi import iceye
 from biondi import seyfzadeh as sz
 from biondi import subaperture
 from biondi.capella import Scene
@@ -57,6 +58,12 @@ FACES = {"khufu": (29.97917, 31.13422, 115.15, np.tan(np.radians(51.84)), 60.0),
 DESERTS = {"desert_b": (29.966373, 31.123144), "desert_c": (29.962766, 31.128330)}
 AREAS = (*FACES, *DESERTS)
 HALF_R, HALF_C, RADIUS = 72, 2048, 20
+
+
+def open_scene(date):
+    if date in DATES:
+        return Scene(ROOT / "data" / f"capella-giza-{date}")
+    return iceye.Scene(ROOT / "data" / f"iceye-giza-{date}")
 
 
 def dem(lat, lon):
@@ -82,13 +89,13 @@ def ground(area, up, along):
 
 def pixels(area, date, shift=(0, 0), up=UP, along=ALONG):
     u, a = np.meshgrid(up + shift[0], along + shift[1], indexing="ij")
-    r, c = Scene(ROOT / "data" / f"capella-giza-{date}").pixel(*ground(area, u, a))
+    r, c = open_scene(date).pixel(*ground(area, u, a))
     return np.stack([r, c], axis=-1)
 
 
 def brightness(area, date, up, along):
     """Log power in 2 m cells, read through the geometry."""
-    scene = Scene(ROOT / "data" / f"capella-giza-{date}")
+    scene = open_scene(date)
     p = pixels(area, date, (0, 0), up, along)
     r0, c0 = (np.floor(p.min(axis=(0, 1))) - 60).astype(int)
     r1, c1 = (np.ceil(p.max(axis=(0, 1))) + 60).astype(int)
@@ -130,7 +137,7 @@ def fast_displacement(a, b, half=None):
 def analyse(job):
     """Profiles (2, depth) at one position. job: date, (row, col), surrogate seed or None, (Hz, metres, phase) or None."""
     date, (r, c), seed, shake = job
-    scene = Scene(ROOT / "data" / f"capella-giza-{date}")
+    scene = open_scene(date)
     r, c = int(round(r)), int(round(c))
     chip = scene.chip(r - HALF_R, r + HALF_R, c - HALF_C, c + HALF_C)
     lo, hi = subaperture.occupied_band(chip)
