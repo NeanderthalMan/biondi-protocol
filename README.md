@@ -262,7 +262,7 @@ threshold (p < 0.0125 on four tests) were committed in c08235b before scoring.
 
 **No pyramid profile repeats at the threshold set beforehand.** The test does respond to
 motion: 3 mm planted at 1 Hz repeats clearly. Khufu in our chain comes closest, and is not
-far from chance; a third scan could settle it. The best match in unaltered data with
+far from chance; it fails on a third scan (below). The best match in unaltered data with
 Seyfzadeh's score is empty desert.
 
 The longer aperture does help. At 1 Hz our chain now finds 1 mm at 82% of sites, where it
@@ -271,6 +271,27 @@ found almost none at 5 s. At 0.3 mm and below, nothing is found at 0.2, 1, 5 or 
 Limits: the two scans look from different directions, so motion that is not vertical would
 differ between them. Neighbouring positions are averaged, so features under about 20 m
 across are blurred. 400 looks were used, not 50, to reach 50 m of depth without aliasing.
+
+### A third scan
+
+Khufu's near miss was tested once more, on ICEYE's open 17.8 s dwell of Giza from 2 June
+2025 (`experiments/repeat_third.py`, plan committed in ba5298f before scoring). The single
+test was whether Khufu's profiles in our chain agree with the two Capella dates.
+
+| Area, against both Capella dates | Our chain, r (p) | Seyfzadeh's score, r (p) |
+|---|---|---|
+| Khufu (the test) | **-0.01 (0.52)** | -0.03 (0.62) |
+| Khafre | 0.01 (0.45) | -0.07 (0.93) |
+| Desert B | 0.01 (0.39) | 0.05 (0.23) |
+| Khufu, 1 mm planted in all three | 0.02 (0.38) | -0.01 (0.57) |
+| Khufu, 3 mm planted in all three | 0.37 (0.013) | 0.21 (0.056) |
+
+**The near miss does not hold up.** The planted 3 mm vibration is recovered, 1 mm is not, so
+this excludes repeating motion of about 3 mm, not smaller.
+
+Limits: ICEYE looks from the east and Capella from the west, so the face is laid over here,
+and patches are smaller on the ground (3 m of slant range against 8 to 10 m). The metadata
+placed Khufu 11 m off; positions were corrected by fitting the pyramid's outline.
 
 ## Real data
 
@@ -282,6 +303,7 @@ over the same site is:
 | Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
 | Umbra Open Data, task "Hoover Dam, NV" | One spotlight collect, 14 June 2023, VV, SICD and CPHD, 2.4 s aperture. | Same bucket, `.../ad hoc/Hoover Dam, NV/` |
 | Capella Open Data | Two spotlight collects of Giza: 16 September 2024 (31.8 s) and 4 October 2024 (32.9 s), HH, X-band, each as SLC, SICD (5.0 and 5.9 GB) and CPHD. Used by `experiments/repeat.py`, from the SLCs (3.1 and 3.6 GB). | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/`, items `CAPELLA_C13_SP_*` |
+| ICEYE Open Data | One 17.8 s dwell of Giza, 2 June 2025, VV, 10 GB SLC. Used by `experiments/repeat_third.py`. | Anonymous S3. `s3://iceye-open-data-catalog/data/dwell-precise/ICEYE_STQ4S3_20250602T202139Z_4806740_X50_SLEDP/` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
 The Umbra apertures are 1.2 to 5 s against the paper's 15 s, so the sub-looks are
@@ -292,7 +314,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 13 tests, about a second
+.venv/bin/python -m pytest -q            # 14 tests, about a second
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -303,6 +325,7 @@ python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytes
 .venv/bin/python experiments/injection.py               # about 2 minutes on 8 cores
 PYTHONPATH=. .venv/bin/python experiments/repeat.py     # about 2.5 minutes; Capella SLCs and a Copernicus DEM tile
 .venv/bin/python experiments/repeat_figure.py
+PYTHONPATH=. .venv/bin/python experiments/repeat_third.py   # about a minute; also the ICEYE SLC
 ```
 
 ## Problems in the paper found while reading it
