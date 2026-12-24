@@ -215,6 +215,33 @@ zero at the tracker's 0.01 pixel step, and on 10 of 12 Khufu pixels all of them 
 Limits: Umbra data, not his Capella or ICEYE scenes; one image per aperture length; the
 unstated choices could matter; the high-count run has 12 pixels per input.
 
+## How small a vibration could be detected?
+
+`experiments/injection.py` makes a disc of real desert in the 5 s Giza image move by a
+known amount along the line of sight, in its own phase history, and asks whether each
+version notices. The scores and the 5 percent false-alarm threshold were fixed first.
+
+![injection](experiments/out/injection.png)
+
+- **At 1 mm and below, no version detects anything**, at any frequency from 0.1 to 100 Hz.
+- At 3 mm our tomogram peak finds 5 Hz motion at 83% of sites, and the plain shift series
+  finds 1.6 to 100 Hz at 83 to 100%. At 10 mm most frequencies above 1 Hz are found.
+- Adjusted R² with Seyfzadeh's settings never passes 50%, even at 10 mm. It measures how
+  well a sinusoid fits, not how large the motion is, so it discards most of the evidence.
+
+3 mm is about a tenth of the radar wavelength, where the motion starts to break up the
+image. So the null results above exclude millimetre motion only. They cannot exclude
+smaller motion, and a map made with these settings on this image cannot show it either.
+
+The same script tests why real scenes beat white noise. Noise given Khufu's smoothed
+brightness (5 pixels) and no motion has a median best R² of 0.32, against 0.31 for Khufu,
+so brightness variation is enough to explain Khufu's score. It is not enough for the
+desert (0.28 against 0.32), and in both scenes the real shift series is 14% larger than
+its look-alike's. That remainder is unexplained.
+
+Limits: one image, 24 desert sites per cell, and motion uniform across the disc. The
+3,200-look settings were not tested.
+
 ## 5,000 looks on 32-second data
 
 Capella's open archive holds two spotlight collects of Giza, 16 September and 4 October 2024,
@@ -276,7 +303,7 @@ over the same site is:
 |---|---|---|
 | Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
 | Umbra Open Data, task "Hoover Dam, NV" | One spotlight collect, 14 June 2023, VV, SICD and CPHD, 2.4 s aperture. | Same bucket, `.../ad hoc/Hoover Dam, NV/` |
-| Capella Open Data | Two spotlight collects of Giza, 31.9 s (16 September 2024) and 32.9 s (4 October 2024), HH, as SLC, SICD and CPHD. SLCs are 3.1 and 3.6 GB. Some collects elsewhere last 60 s. | Anonymous S3 with a STAC catalog; licence as stated in the metadata. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/` |
+| Capella Open Data | Two spotlight collects of Giza, 31.9 s (16 September 2024) and 32.9 s (4 October 2024), HH, as SLC, SICD and CPHD. SLCs are 3.1 and 3.6 GB. Some collects elsewhere last 60 s. | Anonymous S3 with a STAC catalog; CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/` |
 | ICEYE Open Data | One 17.8 s dwell of Giza, 2 June 2025, 10 GB SLC. Not used yet. Dwells elsewhere reach 30 s. | Anonymous S3 with a STAC catalog. `s3://iceye-open-data-catalog/data/dwell-precise/` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
@@ -296,6 +323,7 @@ python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytes
 .venv/bin/python experiments/hoover.py   # about 2 minutes; lines come from hoover_lines.json
 .venv/bin/python experiments/seyfzadeh.py               # about 2 minutes on 10 cores
 .venv/bin/python experiments/seyfzadeh_persistence.py   # about 30 seconds
+.venv/bin/python experiments/injection.py               # about 2 minutes on 8 cores
 export PYTHONPATH=.                                     # the rest need the Capella SLCs and tifffile, imagecodecs
 .venv/bin/python experiments/giza_5000.py
 .venv/bin/python experiments/giza_terrain.py            # also the Copernicus tile it names
