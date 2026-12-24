@@ -1,6 +1,6 @@
 """The scan at thousands of sub-apertures.
 
-Three measurements share one band-slicing step:
+Three measurements share one band-slicing step, and point_height() uses the whole band:
 
   shifts()    the protocol: overlapping sub-look pairs, tracked shifts, Eq. 24.
   heights()   the same sliding pairs and cross-correlation, with the lag axis scaled to
@@ -177,6 +177,37 @@ def heights(chip, centres, phase_per_m, z, n_pairs=5000, width=1 / 8, sep=1 / 4,
     return (cross @ steer).real / np.sqrt(e1 * e2)[:, None] / overlap
 
 
+def point_height(line, peak, phase_per_m, z, error=None, search=250, edge=0.41):
+    """Height of one bright point by refocusing its azimuth line at every height in `z`.
+
+    The full aperture is used at once, so the peak is 10 to 15 m wide on Capella's 32 s
+    scans where `heights` gives about 200 m. Needs a point: a quadratic phase leaves the
+    statistics of plain speckle unchanged, so bare ground has no answer.
+
+    error: known phase error to take out first, radians on fftfreq(line.size) (0 beyond
+    `edge` cycles per pixel, as phase_per_m). Returns (height, column, contrast dB), contrast being
+    the best peak over the best at least 40 m away, or None if the peak is at an end of `z`.
+    """
+    f = np.fft.fftfreq(line.size)
+    on = np.abs(f) < edge
+    spec = np.where(on, np.fft.fft(line), 0)
+    if error is not None:
+        spec = spec * np.exp(-1j * error)
+    ph = np.zeros(f.size)
+    ph[on] = phase_per_m(f[on])
+    p = np.abs(sfft.ifft((spec * np.exp(-1j * np.outer(z, ph))).astype(np.complex64), axis=1)) ** 2
+    lo = max(0, peak - search)
+    p = p[:, lo:peak + search]
+    top = p.max(axis=1)
+    k = int(top.argmax())
+    if k in (0, len(z) - 1) or top[k] == 0:
+        return None
+    a, b, c = np.log(top[k - 1:k + 2])
+    height = z[k] + (z[1] - z[0]) * 0.5 * (a - c) / (a - 2 * b + c)
+    far = np.abs(z - z[k]) > 40
+    return float(height), lo + int(p[k].argmax()), float(10 * np.log10(top[k] / top[far].max()))
+
+
 def motion(line, peak, wavelength, n_looks=5000, band=None, order=8):
     """Line-of-sight displacement (metres) of the scatterer at `peak` in one azimuth line.
 
@@ -216,3 +247,36 @@ def amplitude_spectrum(d, duration):
     a = 2 * np.abs(np.fft.rfft((d - d.mean(axis=-1, keepdims=True)) * w, axis=-1)) / w.sum()
     f = np.arange(a.shape[-1])
     return f / duration, a / np.sinc(f / d.shape[-1])
+
+
+def line_spectrum(d):
+    """Complex Hann spectrum of displacement series, scaled like amplitude_spectrum."""
+    w = np.hanning(d.shape[-1])
+    a = 2 * np.fft.rfft((d - d.mean(axis=-1, keepdims=True)) * w, axis=-1) / w.sum()
+    return a / np.sinc(np.arange(a.shape[-1]) / d.shape[-1])
+
+
+def pool_in_phase(d, ripple, smooth=41):
+    """Power against frequency of many points added in phase, in units of its noise.
+
+    d, ripple: complex spectra (points, frequencies) from line_spectrum of motion()'s first
+    two outputs. All points share one slow time, so if they move together a sinusoid has the
+    same phase in each and adds as amplitude while noise adds as power: with n equal points
+    the smallest visible motion falls as n^(1/2), against n^(1/4) when powers are averaged
+    (pool_power). Each point is weighted by 1 / its noise power near each frequency, since
+    clutter noise rises steeply below a few Hz and differs between points. The noise level is
+    the same sum over the ripple, which has the clutter and no motion, including any clutter
+    neighbouring points share. Pure noise gives an exponential distribution with mean 1.
+
+    Points that move out of step cancel: use it over areas smaller than the wavelength of
+    the motion. Swap the arguments for a null.
+    """
+    w = 1 / uniform_filter1d(np.abs(ripple) ** 2, smooth, axis=1, mode="nearest")
+    noise = np.abs((w * ripple).sum(axis=0) / np.sqrt(w.sum(axis=0))) ** 2
+    return np.abs((w * d).sum(axis=0) / np.sqrt(w.sum(axis=0))) ** 2 / uniform_filter1d(noise, smooth, mode="nearest")
+
+
+def pool_power(d, ripple, smooth=41):
+    """The same with powers averaged, as experiments/giza_5000.py does; blind to phase."""
+    w = 1 / uniform_filter1d(np.abs(ripple) ** 2, smooth, axis=1, mode="nearest")
+    return (w * np.abs(d) ** 2).mean(axis=0)
