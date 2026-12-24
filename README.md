@@ -346,7 +346,8 @@ and reads height from that shift.
   (0.66 to 1.13) metres per metre, after removing a quadratic surface in image position.
   Sliding the elevation model to any of 78 and 87 wrong positions never does as well (p = 0.01).
 - It is not a usable elevation map. Only 9% of cells pass the correlation threshold. An offset of
-  21 to 30 m and a tilt of about -43 m per km of slant range, both unexplained, had to be fitted. Held-out
+  21 to 30 m and a tilt of about -43 m per km of slant range had to be fitted (the tilt is explained
+  [below](#where-the-height-tilt-came-from)). Held-out
   median error is then 21 and 16 m, worse than guessing height from range alone (11 and 8 m).
 - On the pyramids' west faces in October the median absolute error is 12 to 17 m; with the pairing
   scrambled it is 25 to 52 m. The other nine faces range from 16 to 133 m, and on several the scrambled
@@ -367,6 +368,60 @@ of 150 bright points as phase. The test is weak: its limit is about 0.4 mm on Kh
 The height method was changed after seeing the data. The first version, fixed beforehand, failed
 on Khufu and Menkaure by about 200 m; the steps since are listed in `experiments/giza_heights.py`.
 A blind test on two other sites then failed its preset rule, one site passing: [docs/blind-height.md](docs/blind-height.md).
+
+## Where the height tilt came from
+
+**The tilt is a focusing error in the delivered images, and the metadata predicts it.** Cutting a
+rectangle out of the fan-shaped frequency data trims the top of the band, which moves the band's
+centre down by about 42 MHz (500 MHz pulse) or 50 MHz (600 MHz). Images from Capella processor versions
+2.57 to 3.8 behave as if that shift was left out: points away from the centre row are defocused in
+proportion to their distance, which reads as height. `Scene.range_defocus` computes it with nothing fitted.
+
+`experiments/height_tilt.py` measures heights of single bright points by refocusing the whole aperture
+(`scan.point_height`) in 16 scenes. Thirteen are from affected versions; three are later.
+
+| Scenes | Tilt, m per km | After the correction |
+|---|---|---|
+| 11 used to find the cause | -34 to -54, within 6 of the prediction | -2 to 6 |
+| Detroit, not used | -54.2 ± 1.0, predicted -52.6 | -1.9 |
+| Shanghai, not used | -42.1 ± 2.4, predicted -46.7 | 3.1 |
+| Syria, version 3.27 | 1.9 ± 1.8 | no correction applied |
+| Mongolia, version 3.21, not used | -5.5 ± 8 | no correction applied |
+
+Height error after the correction, fitting only one offset per scene, on held-out strips:
+
+| Scene | As delivered | Corrected | Guess from range alone |
+|---|---|---|---|
+| Giza, September | 28.0 m | 6.1 m | 6.7 m |
+| Giza, October | 29.0 m | 6.2 m | 11.0 m |
+| Morocco | 10.4 m | 4.4 m | 9.9 m |
+| Cairo | 30.9 m | 10.6 m | 5.1 m |
+
+- Not explained: the offset, -36 to 58 m, different in each scene. One point of known height removes it.
+- The cause is inferred from images, not from Capella's documentation. That it is fixed in later
+  versions rests on two scenes, one with 11 points; a third had no usable points.
+- Refocusing needs bright points. Plain ground still has no height in a single image.
+- This is exploratory. The blind height test keeps its result.
+
+## Pooling points in phase
+
+`scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
+move together reinforce each other. `experiments/pooling.py` plants motion at 80 sites of 40 points each
+in the October image. Smallest motion found at 80% of the 60 city sites:
+
+| Frequency | In phase | Powers averaged |
+|---|---|---|
+| 2 Hz | 0.27 mm | 0.47 mm |
+| 7 Hz | 0.22 mm | 0.36 mm |
+| 30 Hz | 0.29 mm | 0.41 mm |
+
+- False alarms, against a target of 5%: in phase 5 of 80, powers 12 of 80. The averaged-power column
+  is therefore flattered.
+- If the points move out of step the advantage reverses: at 7 Hz, 0.35 mm for powers, and in phase never
+  reaches 80%.
+- In the desert neither reaches 80% even at 0.96 mm.
+- **Khufu, 150 points on the west face: nothing found.** Planted 0.48 mm is found there and 0.24 mm is
+  not, so the limit is about where it was. These sensitivities are still far above what a void would cause.
 
 ## Real data
 
@@ -389,7 +444,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 24 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 34 tests, about ten seconds
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -407,6 +462,8 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/giza_terrain_null.py
 .venv/bin/python experiments/giza_heights.py
 .venv/bin/python experiments/giza_figure.py
+.venv/bin/python experiments/height_tilt.py             # about 5 minutes; fetches strips of 11 scenes
+.venv/bin/python experiments/pooling.py                 # about 30 seconds
 ```
 
 ## Problems in the paper found while reading it
