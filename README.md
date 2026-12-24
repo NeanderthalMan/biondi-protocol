@@ -53,6 +53,9 @@ micrometre or less. The best floor a single pass could reach is a few micrometre
 the floors measured here are 400 to 1,000. Only a tunnel with trains in it comes within a
 factor of ten.
 
+[docs/bridge-check.md](docs/bridge-check.md) tries the phase detector on real motion, two Nile
+bridges under traffic. It found none, though it finds 0.2 mm planted on the same decks.
+
 ## Results
 
 All of this is simulated data. Numbers are in `experiments/out/results.json`.
