@@ -28,7 +28,7 @@ floors measured so far in this repo are 1,000 µm (patch tracking) and 400 µm (
 **No void in the plan reaches the best-case floor.** A tunnel with trains in it comes
 closest, at about a sixth of that floor for typical levels and seven tenths for the
 highest. A passive void is three to five orders of magnitude below it. The chambers in
-Khufu need 150 to 165 dB of signal-to-clutter, and the brightest man-made reflectors give
+Khufu need about 145 to 165 dB of signal-to-clutter, and the brightest man-made reflectors give
 about 50.
 
 **The Hoover null was the expected outcome.** At a thousandth of a micrometre, the motion

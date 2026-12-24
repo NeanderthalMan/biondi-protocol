@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Biondi protocol, step by step</title>
+<style>
+  @page { size: Letter; margin: 19mm 18mm 18mm 18mm; }
+  html { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.45; color: #1c1c1c; }
+  body { margin: 0; }
+  h1 { font-family: Helvetica, Arial, sans-serif; font-size: 25pt; line-height: 1.15; margin: 0 0 4pt; }
+  h2 { font-family: Helvetica, Arial, sans-serif; font-size: 15pt; margin: 0 0 6pt; padding-top: 2pt;
+       border-bottom: 1.5pt solid #1f5fa8; padding-bottom: 3pt; break-after: avoid; }
+  h3 { font-family: Helvetica, Arial, sans-serif; font-size: 11.5pt; margin: 14pt 0 3pt; break-after: avoid; }
+  section.page { break-before: page; }
+  section { margin-top: 16pt; }
+  section.first, section.page { margin-top: 0; }
+  p { margin: 0 0 7pt; }
+  .sub { font-family: Helvetica, Arial, sans-serif; color: #555; font-size: 10.5pt; margin-bottom: 14pt; }
+  figure { margin: 8pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figure.narrow img { max-width: 80%; }
+  figure.wide img { max-width: 100%; }
+  figcaption { font-family: Helvetica, Arial, sans-serif; font-size: 8.4pt; color: #555; text-align: left; margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; font-family: Helvetica, Arial, sans-serif; font-size: 8.6pt;
+          margin: 6pt 0 10pt; break-inside: avoid; }
+  th { text-align: left; border-bottom: 1.2pt solid #333; padding: 3pt 5pt; }
+  td { border-bottom: 0.5pt solid #bbb; padding: 3pt 5pt; vertical-align: top; }
+  .box { border-left: 3pt solid #1f5fa8; background: #f1f5fa; padding: 7pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .box.red { border-left-color: #b22222; background: #fbf1f1; }
+  .box p:last-child { margin-bottom: 0; }
+  .step { display: grid; grid-template-columns: 78pt 1fr; gap: 0 10pt; margin: 4pt 0 2pt; break-inside: avoid;
+          font-family: Helvetica, Arial, sans-serif; font-size: 9.2pt; }
+  .step div.k { color: #1f5fa8; font-weight: bold; padding: 2.5pt 0; border-top: 0.5pt solid #ccc; }
+  .step div.v { padding: 2.5pt 0; border-top: 0.5pt solid #ccc; }
+  .num { display: inline-block; background: #1f5fa8; color: #fff; font-family: Helvetica, Arial, sans-serif;
+         font-weight: bold; border-radius: 3pt; padding: 0 6pt; margin-right: 6pt; }
+  ul { margin: 0 0 7pt; padding-left: 16pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-size: 9pt; }
+  .small { font-size: 9pt; color: #444; }
+</style>
+</head>
+<body>
+
+<section class="first">
+<h1>The Biondi protocol, step by step</h1>
+<div class="sub">What the 2022 pyramid paper says it does, what each step does to the data, and what happened when we ran it. 23 December 2026.</div>
+
+<h2>The short version</h2>
+<p>In 2022 Filippo Biondi and Corrado Malanga published a paper saying that a single radar image taken from orbit can be processed into a picture of the inside of the Great Pyramid. The idea is that the building vibrates, the vibration is different over a chamber than over solid stone, and the radar image carries a record of it. The journal retracted the paper in August 2026, citing methodological flaws and statistical errors. The authors disagree.</p>
+<p>The paper's data are not public and its code was never released, so this project rebuilt the processing chain from the paper's description and tested it where the answer is known. This document walks through the chain one step at a time.</p>
+
+<div class="box">
+<p><b>What we found, in four lines.</b></p>
+<ul>
+<li>The chain produces an image that looks like a cross-section for any input, including random numbers.</li>
+<li>Fast vibration cannot reach the output. Each step averages it away before the next one starts.</li>
+<li>On real images of Giza, the pyramid scores the same as empty desert. Over mapped tunnels at Hoover Dam, ground above a tunnel scores the same as ground beside it. Nothing repeats between dates.</li>
+<li>A void under 50 m of stone moves the surface by less than a thousandth of a micrometre. The best one radar pass could register is a few micrometres.</li>
+</ul>
+</div>
+
+<h3>How the chain is laid out</h3>
+<table>
+<tr><th>Step</th><th>What goes in</th><th>What comes out</th><th>Code here</th></tr>
+<tr><td>1. One radar image</td><td>A staring spotlight image, about 15 s long</td><td>A grid of complex numbers</td><td><code>biondi/sim.py</code>, open data readers</td></tr>
+<tr><td>2 and 3. Sub-looks</td><td>The image</td><td>Dozens of lower-resolution copies, each from a different part of the pass, in master and slave pairs</td><td><code>biondi/subaperture.py</code></td></tr>
+<tr><td>4. Tomographic line</td><td>A choice by the analyst</td><td>A row of pixels to examine</td><td><code>line</code> argument</td></tr>
+<tr><td>5. Pixel tracking</td><td>Each master and slave pair</td><td>How far the picture appears to shift between them, per pixel, per pair</td><td><code>biondi/tracking.py</code></td></tr>
+<tr><td>6. Inversion</td><td>The list of shifts at each pixel</td><td>A column of the "tomogram"</td><td><code>biondi/tomo.py</code></td></tr>
+</table>
+<p class="small">The paper is Remote Sensing 2022, 14(20), 5231. The retraction is Remote Sensing 2026, 18(16), 2679. Step numbers follow the paper's Figure 9.</p>
+</section>
+
+<section class="page">
+<h2>Background: how a radar satellite makes a picture</h2>
+<p>You need three ideas to follow the protocol.</p>
+<h3>Range comes from echo delay</h3>
+<p>The satellite sends a radio pulse and times the echo. Things farther away answer later. That sorts the scene into strips by distance, called range. These satellites use X-band, a wavelength of about 3 cm.</p>
+<h3>Azimuth comes from the Doppler history</h3>
+<p>The satellite moves at about 7.5 km per second. As it passes, each spot on the ground is first approaching and then receding, so the pitch of its echo slides from high to low. Two spots side by side slide through the same pitches at slightly different times. The processor uses that to sort the scene along the flight direction, called azimuth. The longer the radar watches a spot, the finer the azimuth detail.</p>
+<figure class="narrow"><img src="fig_geometry.png"><figcaption>In spotlight mode the radar steers its beam to stare at one place for the whole pass. The paper's images used about 15 seconds. A sub-look is the picture you would get from only part of that pass.</figcaption></figure>
+<h3>The image is made of complex numbers</h3>
+<p>Each pixel holds a brightness and a phase. The phase is the fraction of a wavelength left over in the round trip. It is what lets a radar measure movements much smaller than a pixel, and it is also why the image can be cut back into pieces of the pass after the fact: the whole Doppler history is still inside it.</p>
+<div class="box">
+<p><b>What X-band sees.</b> A 3 cm wave bounces off the first hard surface it meets. In dry sand it gets in a few centimetres to a few decimetres. In limestone it effectively does not get in at all. So nothing in the image is an echo from inside the pyramid. Any claim to see inside has to work through something the outer surface does.</p>
+</div>
+<p>That something, in the paper, is vibration. The authors propose that the pyramid hums from wind, traffic and the Earth's own background shaking, that a chamber changes how the stone above it moves, and that this motion can be read out of one image.</p>
+</section>
+
+<section>
+<h2><span class="num">1</span>One radar image</h2>
+<div class="step">
+<div class="k">Paper says</div><div class="v">Start from a single spotlight image from the Italian COSMO-SkyMed Second Generation satellites, with a 15 second aperture.</div>
+<div class="k">Plain words</div><div class="v">Take one long-exposure radar picture of the pyramid.</div>
+<div class="k">Not stated</div><div class="v">Which scenes. The data statement reads "Not applicable" and the images cannot be downloaded.</div>
+<div class="k">Used here</div><div class="v">A simulator for controlled tests, then open images of Giza from Umbra (1.2 and 5 s), Capella (two of 32 s) and ICEYE (17.8 s), and Umbra's image of Hoover Dam.</div>
+</div>
+<p>The simulator matters most. It builds an image from point reflectors that we place ourselves, and each one can be told to move in any way during the pass. That lets us ask a direct question: if a reflector really did vibrate, would the chain notice?</p>
+<p>The Capella images are twice as long as the paper's, so the absence of the original data is not the limit on these tests. If the method worked on 15 seconds it should work better on 32.</p>
+
+<h2 style="margin-top:18pt"><span class="num">2</span><span class="num">3</span>Cut the image into sub-looks</h2>
+<div class="step">
+<div class="k">Paper says</div><div class="v">Take the Fourier transform of the image. Keep a window half as wide as the Doppler band. Slide it across the band in steps. At each step make a "master" image and a "slave" image from a slightly offset window.</div>
+<div class="k">Plain words</div><div class="v">Re-make the picture many times, each time using only part of the satellite's pass. Pair each one with its neighbour.</div>
+<div class="k">Not stated</div><div class="v">How many steps, how far apart master and slave are, whether the window edges are tapered.</div>
+<div class="k">Used here</div><div class="v">32 steps, neighbouring pairs, no taper. Later runs used 50, 400, 3,200 and 5,000.</div>
+</div>
+<figure><img src="fig_sublooks.png"><figcaption>The grey shape is the image's Doppler spectrum, which is the same thing as the satellite's path laid out left to right. Each box is one sub-look. Master and slave differ by one small step.</figcaption></figure>
+<p>Two consequences follow directly from this picture.</p>
+<ul>
+<li><b>Each sub-look is a long exposure.</b> With a 15 s image, every sub-look still integrates 7.5 s. Anything that wobbles back and forth many times in 7.5 s is blurred to its average position before the next step ever sees it.</li>
+<li><b>Master and slave are almost the same picture.</b> They share about 97 percent of their data at 32 steps and more than 99.9 percent at 5,000. Whatever is compared between them, most of it cancels.</li>
+</ul>
+<figure><img src="fig_averaging.png"><figcaption>Why speed matters. Left: slow motion puts the ground in a different average place for the red and green sub-looks, so they can differ. Right: fast motion averages to the same place in both. The paper's vibration is 12,500 cycles per second, far to the right of this panel.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="num">4</span>Choose a tomographic line</h2>
+<div class="step">
+<div class="k">Paper says</div><div class="v">Select a line of pixels across the structure. The tomogram is computed along it.</div>
+<div class="k">Plain words</div><div class="v">Draw a line on the image. Each pixel on it will become one column of the final picture.</div>
+<div class="k">Risk</div><div class="v">The analyst picks the lines and can see the building while doing so. With enough lines, some will look like something.</div>
+<div class="k">Used here</div><div class="v">Lines fixed in a commit before any result was computed, each with a matching control line over ground with nothing under it.</div>
+</div>
+
+<h2 style="margin-top:18pt"><span class="num">5</span>Track how far each pixel shifts</h2>
+<div class="step">
+<div class="k">Paper says</div><div class="v">Estimate the displacement between master and slave by "pixel tracking". No equation is given.</div>
+<div class="k">Plain words</div><div class="v">Take a small patch around the pixel in the master image. Slide it over the slave image to find where it matches best. Record the offset, to a hundredth of a pixel, in range and in azimuth.</div>
+<div class="k">Not stated</div><div class="v">Patch size, how fine the search is. Two earlier papers by the same author give sizes that contradict each other.</div>
+<div class="k">Used here</div><div class="v">Normalised cross-correlation of 16 × 32 pixel patches, peak found to 1/100 pixel.</div>
+</div>
+<figure><img src="fig_tracking.png"><figcaption>Left and centre: the same patch in a master and its slave, from a simulated scene in which nothing moves. Right: the shifts the tracker reports at one pixel across 32 pairs. They are a few hundredths of a pixel and they are noise, because the two patches are speckle that is nearly but not exactly alike.</figcaption></figure>
+<p>This step does measure something real, and one test pins it down. A reflector whose distance from the radar changes at a steady acceleration should appear shifted in azimuth between sub-looks by a predictable amount. The prediction was 0.629 pixel and the tracker gave 0.62 to 0.64. So the tracker works. It responds to motion that is slow compared with a sub-look.</p>
+<div class="box red">
+<p><b>What it does not respond to.</b> In simulation, a reflector vibrating by 1 mm moved the tracked position by up to 0.08 pixel when one cycle took several seconds, by less than the tracker's step above 2 Hz, and by exactly zero from 30 Hz to 12.5 kHz. A scene vibrating at 12.5 kHz and the same scene standing still gave the same shifts. In range, 1 mm is 1/300 of a pixel and never registers.</p>
+</div>
+</section>
+
+<section>
+<h2><span class="num">6</span>Turn the shifts into a "tomogram"</h2>
+<div class="step">
+<div class="k">Paper says</div><div class="v">Stack the shifts at a pixel into a vector Y. Build a matrix A from the baseline of each sub-look, the wavelength and the depth. Solve Y = A h for h, the profile with depth (Equations 21 to 24).</div>
+<div class="k">Plain words</div><div class="v">Treat the sub-looks as if they were many separate passes viewing the pyramid from slightly different angles, the way a medical scanner works, and solve for what lies at each depth.</div>
+<div class="k">Not stated</div><div class="v">How two shift numbers become one complex number. Where a baseline comes from in a single pass. Which wavelength is meant: the text uses a 0.24 m "acoustic" wavelength where the radar's is 0.03 m. How many depth bins.</div>
+<div class="k">Used here</div><div class="v">Range shift plus i times azimuth shift. Sub-look centres spread over the paper's 42 km aperture. The paper's 0.24 m. One depth bin per look.</div>
+</div>
+<p>This is the step that makes the output look like a cross-section, so it is worth being exact about what it does. When the sub-looks are evenly spaced, as they are, the matrix A is the matrix of a Fourier transform. Solving the equation is therefore the same as taking the Fourier transform of the list of shifts and writing "depth" on the axis that would normally read "frequency".</p>
+<figure><img src="fig_inversion.png"><figcaption>Left: the shift series at one pixel (blue) and its Fourier transform (red), which the chain calls the depth profile. Centre: the tomogram for a simulated scene with nothing moving and nothing buried. Right: the tomogram for random numbers of the same size. Both have bright cells at particular "depths".</figcaption></figure>
+<p>A Fourier transform of any list of numbers has peaks somewhere. So this step returns a textured image whatever it is given. Measured as the brightest cell over the median cell, white noise scores 3.3, a still speckle scene 4.6, and a field of reflectors 5.1 to 5.8. Real Giza data falls in the same range.</p>
+<p>One more check: if depth really were encoded in the order of the sub-looks, shuffling that order should destroy the picture. It changes the contrast from 5.1 to 4.0.</p>
+
+<h3>The part that is missing</h3>
+<p>The paper spends eight equations (13 to 20) on a model of how a vibrating reflector appears in a radar image. None of those equations is used in the inversion. The depth axis comes from geometry alone, and the number that sets its scale is a wavelength of sound divided through a formula meant for radio waves. There is no step where a property of the stone, or of what lies beneath it, enters the calculation.</p>
+
+<h3>Arithmetic that does not agree with itself</h3>
+<ul>
+<li>The pulse rate is given as 2.0 kHz, the pulse interval as 0.23 ms, and the Doppler band as 22 kHz. No two of the three are consistent.</li>
+<li>The acoustic wavelength is computed for 25,000 Hz while the stated frequency is 12,500 Hz. The aperture is 42 km in the text and 84 km in the formula. With the stated values the depth resolution is 3.7 m, where the paper reports 0.92 m.</li>
+<li>The matrix sizes in the inversion do not match, and a factor of 2π appears twice.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>What happened when we ran it</h2>
+<p>Each test below had its areas, its score and its pass mark fixed in a commit before the result was computed. The full register is <code>PREREG.md</code>.</p>
+<table>
+<tr><th>Test</th><th>Question</th><th>Result</th></tr>
+<tr><td>Simulation</td><td>Does vibration change the output? Does noise give an image?</td><td>12.5 kHz vibration changes nothing. Noise gives an image.</td></tr>
+<tr><td>Giza, Umbra 1.2 s and 5 s</td><td>Does the pyramid differ from desert?</td><td>No. Shifts over Khufu are 0.026 to 0.032 pixel, over desert 0.025 to 0.028.</td></tr>
+<tr><td>Hoover Dam</td><td>Does ground over a mapped tunnel differ from ground beside it?</td><td>No. p = 0.37 and 0.45 on twelve lines.</td></tr>
+<tr><td>Seyfzadeh's settings</td><td>Does an independent version of the method do better?</td><td>No. Khufu 58% of pixels pass, desert 62%. No detection at Hoover.</td></tr>
+<tr><td>Injection</td><td>How small a planted motion is found?</td><td>3 mm on a 5 s image, about 1 mm at 1 Hz on a 32 s image. Nothing below 0.3 mm.</td></tr>
+<tr><td>Repeatability, Capella</td><td>Does the same place give the same profile on another date?</td><td>No. Khufu came closest, p = 0.050 against a mark of 0.0125.</td></tr>
+<tr><td>Third scan, ICEYE</td><td>Does Khufu's near miss hold up?</td><td>No. r = -0.01, p = 0.52.</td></tr>
+<tr><td>5,000 looks</td><td>Do many more sub-looks help?</td><td>No. 128 pairs give the same answer as 5,000.</td></tr>
+</table>
+
+<h3>Hoover Dam: the one test with known voids</h3>
+<p>Giza cannot be used to score the method because nobody can check the answer. Hoover Dam can. Its canyon walls hold tunnels up to 15 m across, 90 to 260 m below the surface, and their positions are mapped. Twelve lines were drawn across the tunnels, with twelve control lines moved 350 m inland.</p>
+<figure class="wide"><img src="../../experiments/out/hoover_scores.png"><figcaption>Scores over tunnels and over controls. Neither pre-set statistic separates them. One pattern that looked like a signal afterwards turned out to follow radar brightness: the tunnels run under darker slopes, and darker ground tracks worse.</figcaption></figure>
+
+<h3>Injection: how sensitive is it?</h3>
+<p>A null result only means something if the test could have seen a real effect. So a disc of real desert in a Giza image was made to move by a known amount, by editing its radar history, and each version of the chain was asked to find it.</p>
+<figure class="wide"><img src="../../experiments/out/injection.png"><figcaption>Percent of 24 sites where the planted motion was found on the 5 s image, by size (across) and speed (down). Five percent is chance. Nothing at or below 1 mm is found by any version.</figcaption></figure>
+</section>
+
+<section>
+<h3>Repeatability: do two dates agree?</h3>
+<p>A chamber does not move, so a real detection has to come back in the same place on another day. Two 32 s Capella scans 18 days apart were compared at 96 matched positions.</p>
+<figure class="wide"><img src="../../experiments/out/repeat.png"><figcaption>Agreement between dates for each area. Blue dots are the data as recorded; orange dots have a vibration planted on purpose. With our chain only the planted 3 mm row passes the mark of 0.0125. The best match in untouched data, with Seyfzadeh's score, was empty desert.</figcaption></figure>
+
+<h3>The one thing that does work: height of the surface</h3>
+<p>Over a long pass the satellite's path is not perfectly flat, so a reflector's height shifts it slightly between sub-looks. That is ordinary geometry, and the 5,000-look scan picks it up: its heights follow the true terrain with a slope of 0.9 to 1.1 metres per metre. It is not accurate (errors of 16 to 21 m, worse than a simple guess from range), and it measures the outside of things. It is being tested blind on a new site now.</p>
+
+</section>
+
+<section class="page">
+<h2>What a void would have to do</h2>
+<p>The last question is whether a better version of the method could work. That depends on how much the ground over a void really moves, compared with the smallest motion one pass can register.</p>
+<figure><img src="../../experiments/out/forward_model.png"><figcaption>Blue bars: expected extra motion of the surface over each kind of void. Vertical lines: detection floors, measured (red) and best case (green). The gap for the chambers in Khufu is four to five orders of magnitude.</figcaption></figure>
+<p><b>How the ground moves.</b> Away from any machine, the ground shakes by nanometres to tenths of a micrometre. A void changes that motion above it by a fraction that falls off quickly with depth: roughly the void's radius over its depth, times how large the void is compared with the wavelength of the shaking. For the King's Chamber, about 4 m in radius and 60 m from the face, that fraction is a few parts in ten thousand.</p>
+<p><b>How small a motion the radar can see.</b> The limit is set by how bright a reflector is against its surroundings. One bright point at 28 dB gives a floor of 0.4 mm, which is what we measured on Khufu. A corner reflector at 50 dB gives 33 micrometres. Three hundred very bright points all moving together give 3.4 micrometres. The smallest motion reported in published satellite work of this kind is about 0.1 mm.</p>
+<div class="box red">
+<p><b>The result.</b> To register the chambers in Khufu, the radar would need a signal about 145 to 165 dB above the clutter. The brightest man-made reflectors provide about 50. Only a tunnel with trains running in it comes within a factor of ten, and what that would detect is the trains.</p>
+</div>
+<p class="small">This estimate is a scaling law, and a full wave simulation could move a passive case by a factor of ten. Two of its inputs, the Peterson noise model and the transit vibration levels, still need checking against their source tables.</p>
+</section>
+
+<section class="page">
+<h2>Where this leaves the method</h2>
+<p>Each step of the chain is a real, standard operation. Cutting an image into sub-looks is routine. Tracking shifts between them is how moving ships are measured. The trouble is in what is claimed for the result.</p>
+<table>
+<tr><th>Step</th><th>What it really measures</th><th>Why it cannot carry depth</th></tr>
+<tr><td>Sub-looks</td><td>The scene from part of the pass</td><td>Each is a 7.5 s average, so fast vibration is gone. Neighbours share almost all their data.</td></tr>
+<tr><td>Tracking</td><td>Slow apparent motion and height, plus noise</td><td>Sees nothing below about 0.3 mm. The motion over a passive void is hundreds of thousands of times smaller.</td></tr>
+<tr><td>Inversion</td><td>The Fourier transform of the shift list</td><td>Has peaks for any input. The depth scale comes from a wavelength of sound put into a radio formula.</td></tr>
+</table>
+
+<h3>What does detect voids from orbit</h3>
+<p>Repeat-pass interferometry compares the phase of dozens of images taken months apart and measures the ground settling by millimetres per year. It routinely maps subsidence over mines, tunnels and karst. It is a different measurement: it needs many passes, and it sees the slow consequence of a void, where the Biondi protocol claims to see the void itself in one pass.</p>
+
+<h3>What is still open</h3>
+<ul>
+<li>The blind height test will say whether the surface-height scan is a usable instrument.</li>
+<li>A bridge deck moves by a millimetre or so under traffic. Finding that would show the detector works on something real. It would not involve a void.</li>
+<li>Manu Seyfzadeh reports his own replication. His code has not been available. Running it on our planted-motion scenes would be the fairest remaining test of his version.</li>
+<li>The original COSMO-SkyMed scenes can be requested through the Italian Space Agency or ESA. With 32 s open data in hand, they would change little.</li>
+</ul>
+
+<h3>Words used</h3>
+<table>
+<tr><td><b>Aperture</b></td><td>The stretch of the satellite's path, or the time, used to make one image.</td></tr>
+<tr><td><b>Azimuth, range</b></td><td>The two axes of a radar image: along the flight direction, and away from the satellite.</td></tr>
+<tr><td><b>Doppler band</b></td><td>The spread of echo pitches collected during the pass. Each pitch corresponds to a moment in the pass.</td></tr>
+<tr><td><b>Sub-look</b></td><td>An image re-made from part of the Doppler band. Master and slave are the paper's names for the two in a pair.</td></tr>
+<tr><td><b>Speckle</b></td><td>The grainy texture of radar images of rough ground. It is random, and it differs slightly between sub-looks.</td></tr>
+<tr><td><b>Tomogram</b></td><td>A cross-section image. Here, the chain's output.</td></tr>
+<tr><td><b>Control</b></td><td>The same measurement made where no effect can exist, for comparison.</td></tr>
+<tr><td><b>p</b></td><td>How often chance alone would give a result at least this strong. Small is notable; 0.4 is not.</td></tr>
+<tr><td><b>dB</b></td><td>A ratio on a log scale. 10 dB is ten times the power, 50 dB a hundred thousand times.</td></tr>
+</table>
+<p class="small">Sources for every number: <code>README.md</code>, <code>PREREG.md</code> and <code>docs/forward-model.md</code> in the repository, at github.com/NeanderthalMan/biondi-protocol. Open radar data: Umbra Lab Inc., Capella Space and ICEYE, CC BY 4.0.</p>
+</section>
+
+</body>
+</html>
