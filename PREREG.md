@@ -16,7 +16,7 @@ separates ground over a void from ground beside it, and repeats on a second date
 | 5 | Third scan of Khufu on ICEYE. `experiments/repeat_third.py` | ba5298f | Same statistic on Khufu only, against both Capella dates. | 8640cc7 | Fail. r = -0.01, p = 0.52. |
 | 6 | Blind height test on a new site (bp-ng9) | in progress | Set by that session before the image is opened. | | |
 | 7 | Forward model: expected motion over a void against the detection floor. `docs/forward-model.md` | 9b5ef1c | Gate from the plan: stop if the signal is below any reachable floor on every candidate site. | 9b5ef1c | Passive voids: below the best-case floor by 1,000 to 100,000. Tunnels with traffic: below it by 1.4 to 14. |
-| 8 | Phase detector (bp-qiv.3) | 9b5ef1c | Planted 30 µm motion at 1 to 50 Hz found at 80% of sites with 5% false alarms, on two scenes. | | Not run. Test 7 says 30 µm needs a point of about 51 dB. |
+| 8 | Phase detector (bp-qiv.3) | 9b5ef1c | Planted 30 µm motion at 1 to 50 Hz found at 80% of sites with 5% false alarms, on two scenes. | | Not run. The plan stopped at the gate of test 7 on 2026-12-23; see `docs/negative-result.md`. Test 7 says 30 µm needs a point of about 51 dB. |
 
 ## Post hoc
 

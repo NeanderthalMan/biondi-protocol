@@ -10,6 +10,13 @@ The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The
 cites "serious methodological flaws and statistical errors" without listing them, and
 says the authors disagree.
 
+## Verdict
+
+The chain as published does not detect voids, and a single-pass method of this kind
+cannot: see [docs/negative-result.md](docs/negative-result.md). For a step-by-step
+account written for a general reader, see
+[docs/biondi-protocol-explained.pdf](docs/biondi-protocol-explained.pdf).
+
 ## What can and cannot be reproduced
 
 The paper's images cannot be regenerated. Its inputs are COSMO-SkyMed Second Generation
