@@ -31,6 +31,21 @@ Two precursor papers were read for the missing parameters (Remote Sens. 14, 3828
 numbers that conflict with each other (128 × 128 against 48 × 48 windows, 64× against
 200× oversampling).
 
+## Could any version of this detect a void?
+
+The test this repo is working towards is a blind detection of mapped voids. Every preset
+test so far and its outcome is in [PREREG.md](PREREG.md).
+
+[docs/forward-model.md](docs/forward-model.md) works out how far the ground over a void
+moves and compares it with the smallest motion one radar pass can register.
+
+![forward model](experiments/out/forward_model.png)
+
+A passive void, including the chambers in Khufu, moves the surface by a thousandth of a
+micrometre or less. The best floor a single pass could reach is a few micrometres, and
+the floors measured here are 400 to 1,000. Only a tunnel with trains in it comes within a
+factor of ten.
+
 ## Results
 
 All of this is simulated data. Numbers are in `experiments/out/results.json`.
