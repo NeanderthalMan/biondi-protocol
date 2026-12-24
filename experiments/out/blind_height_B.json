@@ -1,0 +1,92 @@
+{
+ "site": {
+  "item": "CAPELLA_C10_SP_SLC_HH_20240801012607_20240801012639",
+  "lat": 30.529,
+  "lon": -9.673,
+  "score": 0.424,
+  "relief_m": 48.4,
+  "height_range_m": 324.0,
+  "peak_width_m": 114.0,
+  "steep": 0.046,
+  "tree": 0.002,
+  "water": 0.026,
+  "built": 0.08,
+  "incidence_deg": 51.2,
+  "duration_s": 32.0,
+  "azimuth_spacing_m": 0.0463
+ },
+ "real": {
+  "cells": 156,
+  "of": 8379,
+  "offset_and_tilt_per_km": [
+   [
+    58.9,
+    -36.5
+   ],
+   [
+    70.6,
+    -27.5
+   ]
+  ],
+  "raw_median_abs_error_m": 100.49081313516945,
+  "held_out_median_abs_error_m": 9.74924496515223,
+  "held_out_within_15m": 0.6987179487179487,
+  "no_scan_median_abs_error_m": 17.60849123007887,
+  "metres_per_metre": 1.054788782670727,
+  "metres_per_metre_95": [
+   0.656209814117386,
+   1.2783769672995677
+  ],
+  "spearman_after_removing_position": 0.5626527160942612,
+  "offsets": 80,
+  "p": 0.012345679012345678,
+  "null_95": [
+   -0.09430779343569576,
+   0.07866268900070429
+  ],
+  "surface_guess_m": 11.380233235807168,
+  "marks": {
+   "responds": true,
+   "calibrated": true,
+   "useful": true
+  },
+  "passed": true
+ },
+ "shuffled": {
+  "cells": 134,
+  "of": 8379,
+  "offset_and_tilt_per_km": [
+   [
+    72.6,
+    -41.3
+   ],
+   [
+    85.6,
+    -32.7
+   ]
+  ],
+  "raw_median_abs_error_m": 119.63111495878547,
+  "held_out_median_abs_error_m": 12.191879668889435,
+  "held_out_within_15m": 0.6044776119402985,
+  "no_scan_median_abs_error_m": 15.806582666026586,
+  "metres_per_metre": 0.4091352709392294,
+  "metres_per_metre_95": [
+   0.22888792064611,
+   0.7244046931418414
+  ],
+  "spearman_after_removing_position": 0.3567550717589995,
+  "offsets": 80,
+  "p": 0.012345679012345678,
+  "null_95": [
+   -0.053913318948117454,
+   0.17180257541074997
+  ],
+  "surface_guess_m": 9.925294669013319,
+  "marks": {
+   "responds": true,
+   "calibrated": false,
+   "useful": false
+  },
+  "passed": false
+ }
+}

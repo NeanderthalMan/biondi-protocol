@@ -14,7 +14,7 @@ separates ground over a void from ground beside it, and repeats on a second date
 | 3 | Injection: smallest planted vibration found. `experiments/injection.py` | 8f30b5a (plan and score in one commit) | Detection rate over 24 desert sites at a 5 percent false-alarm threshold. | 8f30b5a | 1 mm and below: not found on the 5 s image. 3 mm: found by our chain. |
 | 4 | Repeatability, two Capella scans. `experiments/repeat.py` | c08235b | Correlation of depth profiles between dates at 96 positions in 4 areas. p < 0.0125. | 6a8c091 | Fail on both pyramids. Khufu closest, p = 0.050. Planted 3 mm passes. |
 | 5 | Third scan of Khufu on ICEYE. `experiments/repeat_third.py` | ba5298f | Same statistic on Khufu only, against both Capella dates. | 8640cc7 | Fail. r = -0.01, p = 0.52. |
-| 6 | Blind height test of `scan.heights` on two new sites (bp-ng9). `experiments/blind_height.py`, `blind_height_candidates.csv` | the commit that adds this row | Response to terrain p < 0.05 against displaced elevation models; 0.75 to 1.25 metres per metre; held-out error below the better of two guesses made without the scan. All three at a site in Syria (A) and one in Morocco (B). | | |
+| 6 | Blind height test of `scan.heights` on two new sites (bp-ng9). `experiments/blind_height.py`, `blind_height_candidates.csv` | a1ffbd7 | Response to terrain p < 0.05 against displaced elevation models; 0.75 to 1.25 metres per metre; held-out error below the better of two guesses made without the scan. All three at a site in Syria (A) and one in Morocco (B). | the commit after a1ffbd7 | Fail: both sites had to pass. A: 13 usable cells, 100 needed. B: pass, 1.05 metres per metre, p = 0.012, error 9.7 m against 11.4 m. `docs/blind-height.md` |
 | 7 | Forward model: expected motion over a void against the detection floor. `docs/forward-model.md` | 9b5ef1c | Gate from the plan: stop if the signal is below any reachable floor on every candidate site. | 9b5ef1c | Passive voids: below the best-case floor by 1,000 to 100,000. Tunnels with traffic: below it by 1.4 to 14. |
 | 8 | Phase detector (bp-qiv.3) | 9b5ef1c | Planted 30 µm motion at 1 to 50 Hz found at 80% of sites with 5% false alarms, on two scenes. | | Not run. Test 7 says 30 µm needs a point of about 51 dB. |
 
@@ -27,3 +27,5 @@ separates ground over a void from ground beside it, and repeats on a second date
   seeing Giza data, so nothing in that work is a preset test. Test 6 is its fair trial.
 - Test 3 has no separate plan commit. The README says the scores and threshold were fixed
   first; the history cannot show it.
+- Test 6, site A: at a correlation threshold of 0.12 instead of 0.22 it has 140 cells and follows
+  the terrain (0.85 metres per metre, p = 0.011).

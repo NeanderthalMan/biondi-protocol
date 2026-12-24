@@ -359,6 +359,7 @@ of 150 bright points as phase. The test is weak: its limit is about 0.4 mm on Kh
 
 The height method was changed after seeing the data. The first version, fixed beforehand, failed
 on Khufu and Menkaure by about 200 m; the steps since are listed in `experiments/giza_heights.py`.
+A blind test on two other sites then failed its preset rule, one site passing: [docs/blind-height.md](docs/blind-height.md).
 
 ## Real data
 

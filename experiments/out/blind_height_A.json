@@ -1,0 +1,26 @@
+{
+ "site": {
+  "item": "CAPELLA_C21_SP_SLC_HH_20261124060830_20261124060904",
+  "lat": 33.817,
+  "lon": 37.149,
+  "score": 0.505,
+  "relief_m": 49.7,
+  "height_range_m": 355.0,
+  "peak_width_m": 98.0,
+  "steep": 0.015,
+  "tree": 0.0,
+  "water": 0.0,
+  "built": 0.001,
+  "incidence_deg": 42.7,
+  "duration_s": 33.6,
+  "azimuth_spacing_m": 0.0423
+ },
+ "real": {
+  "cells": 13,
+  "passed": false
+ },
+ "shuffled": {
+  "cells": 12,
+  "passed": false
+ }
+}

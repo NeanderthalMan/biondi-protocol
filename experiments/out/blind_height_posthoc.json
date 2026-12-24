@@ -1,0 +1,105 @@
+{
+ "A": {
+  "peak_percentiles_50_90_99": [
+   0.028,
+   0.061,
+   0.136
+  ],
+  "shuffled_peak_percentiles": [
+   0.037,
+   0.061,
+   0.125
+  ],
+  "band_fraction": [
+   -0.415,
+   0.415
+  ],
+  "out_of_band_power": 0.0,
+  "thresholds": {
+   "0.1": {
+    "cells": 237,
+    "metres_per_metre": 0.865,
+    "spearman": 0.712,
+    "p": 0.0114
+   },
+   "0.12": {
+    "cells": 140,
+    "metres_per_metre": 0.854,
+    "spearman": 0.748,
+    "p": 0.0114
+   },
+   "0.15": {
+    "cells": 66,
+    "metres_per_metre": 0.885,
+    "spearman": 0.731,
+    "p": 0.0114
+   },
+   "0.22": {
+    "cells": 13
+   }
+  }
+ },
+ "B": {
+  "peak_percentiles_50_90_99": [
+   0.038,
+   0.092,
+   0.311
+  ],
+  "shuffled_peak_percentiles": [
+   0.05,
+   0.099,
+   0.265
+  ],
+  "band_fraction": [
+   -0.41,
+   0.41
+  ],
+  "out_of_band_power": 0.0,
+  "thresholds": {
+   "0.1": {
+    "cells": 685,
+    "metres_per_metre": 1.043,
+    "spearman": 0.61,
+    "p": 0.0123
+   },
+   "0.12": {
+    "cells": 457,
+    "metres_per_metre": 1.083,
+    "spearman": 0.615,
+    "p": 0.0123
+   },
+   "0.15": {
+    "cells": 278,
+    "metres_per_metre": 1.133,
+    "spearman": 0.605,
+    "p": 0.0123
+   },
+   "0.22": {
+    "cells": 156,
+    "metres_per_metre": 1.055,
+    "spearman": 0.563,
+    "p": 0.0123
+   }
+  },
+  "strips": 6,
+  "cells_per_strip": {
+   "-3": 7,
+   "-2": 17,
+   "-1": 46,
+   "0": 55,
+   "1": 24,
+   "2": 7
+  },
+  "margin_m": 1.6309907460543656,
+  "margin_95": [
+   -0.5,
+   18.9
+  ],
+  "share_of_resamples_where_scan_loses": 0.068,
+  "range_km": [
+   -1.86,
+   -1.08,
+   1.62
+  ]
+ }
+}
