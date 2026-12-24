@@ -17,6 +17,7 @@ separates ground over a void from ground beside it, and repeats on a second date
 | 6 | Blind height test of `scan.heights` on two new sites (bp-ng9). `experiments/blind_height.py`, `blind_height_candidates.csv` | a1ffbd7 | Response to terrain p < 0.05 against displaced elevation models; 0.75 to 1.25 metres per metre; held-out error below the better of two guesses made without the scan. All three at a site in Syria (A) and one in Morocco (B). | the commit after a1ffbd7 | Fail: both sites had to pass. A: 13 usable cells, 100 needed. B: pass, 1.05 metres per metre, p = 0.012, error 9.7 m against 11.4 m. `docs/blind-height.md` |
 | 7 | Forward model: expected motion over a void against the detection floor. `docs/forward-model.md` | 9b5ef1c | Gate from the plan: stop if the signal is below any reachable floor on every candidate site. | 9b5ef1c | Passive voids: below the best-case floor by 1,000 to 100,000. Tunnels with traffic: below it by 1.4 to 14. |
 | 8 | Phase detector (bp-qiv.3) | 9b5ef1c | Planted 30 µm motion at 1 to 50 Hz found at 80% of sites with 5% false alarms, on two scenes. | | Not run. The plan stopped at the gate of test 7 on 2026-12-23; see `docs/negative-result.md`. Test 7 says 30 µm needs a point of about 51 dB. |
+| 9 | Bridge check (bp-qiv.7): two Nile bridges under traffic, no void. `experiments/bridge.py`, `bridge_map.json` | d93aa66 | Motion shared by neighbouring deck points, 0.5 to 4 Hz, as z against random phase. Z of the 6 October and 15 May decks together above 2, and p < 0.05 against the same outlines moved to 195 places on land. Fail only if 1 mm rms planted on the decks would have been found; otherwise inconclusive. | the commit after d93aa66 | Fail. Z = -0.07, p = 0.49. Planted motion of 200 µm rms on the decks is found, and 1 mm in 98 % of controls. `docs/bridge-check.md` |
 
 ## Post hoc
 
@@ -29,3 +30,6 @@ separates ground over a void from ground beside it, and repeats on a second date
   first; the history cannot show it.
 - Test 6, site A: at a correlation threshold of 0.12 instead of 0.22 it has 140 cells and follows
   the terrain (0.85 metres per metre, p = 0.011).
+- Test 9: the outlines mostly held smeared echo, probably from water, and missed one parapet of
+  each bridge. The four parapets measured alone show no clear motion (highest z = 1.7,
+  p = 0.06). `experiments/bridge_posthoc.py`.
