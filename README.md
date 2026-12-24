@@ -242,6 +242,36 @@ its look-alike's. That remainder is unexplained.
 Limits: one image, 24 desert sites per cell, and motion uniform across the disc. The
 3,200-look settings were not tested.
 
+## Do the tomograms repeat?
+
+Voids do not move, so a real detection must recur at the same place on another date.
+Capella's archive has two long scans of Giza, 16 September 2024 (31.9 s) and 4 October
+2024 (32.9 s). `experiments/repeat.py` compares depth profiles at 96 matched positions on
+the east faces of Khufu and Khafre and in two areas of desert. Areas, scores and the
+threshold (p < 0.0125 on four tests) were committed in c08235b before scoring.
+
+![repeat](experiments/out/repeat.png)
+
+| Area | Our chain, r (p) | Seyfzadeh's score, r (p) |
+|---|---|---|
+| Khufu | 0.09 (0.050) | 0.06 (0.19) |
+| Khafre | 0.07 (0.20) | -0.12 (0.95) |
+| Desert B | 0.06 (0.15) | 0.21 (0.013) |
+| Desert C | 0.04 (0.20) | 0.01 (0.43) |
+| Desert B, 3 mm vibration planted | 0.53 (0.008) | 0.29 (0.008) |
+
+**No pyramid profile repeats at the threshold set beforehand.** The test does respond to
+motion: 3 mm planted at 1 Hz repeats clearly. Khufu in our chain comes closest, and is not
+far from chance; a third scan could settle it. The best match in unaltered data with
+Seyfzadeh's score is empty desert.
+
+The longer aperture does help. At 1 Hz our chain now finds 1 mm at 82% of sites, where it
+found almost none at 5 s. At 0.3 mm and below, nothing is found at 0.2, 1, 5 or 20 Hz.
+
+Limits: the two scans look from different directions, so motion that is not vertical would
+differ between them. Neighbouring positions are averaged, so features under about 20 m
+across are blurred. 400 looks were used, not 50, to reach 50 m of depth without aliasing.
+
 ## Real data
 
 The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
@@ -251,7 +281,7 @@ over the same site is:
 |---|---|---|
 | Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
 | Umbra Open Data, task "Hoover Dam, NV" | One spotlight collect, 14 June 2023, VV, SICD and CPHD, 2.4 s aperture. | Same bucket, `.../ad hoc/Hoover Dam, NV/` |
-| Capella Open Data | Two spotlight collects of Giza: 16 September 2024 (31.8 s) and 4 October 2024 (32.9 s), HH, X-band, each as SLC, SICD (5.0 and 5.9 GB) and CPHD. Not yet processed. | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/`, items `CAPELLA_C13_SP_*` |
+| Capella Open Data | Two spotlight collects of Giza: 16 September 2024 (31.8 s) and 4 October 2024 (32.9 s), HH, X-band, each as SLC, SICD (5.0 and 5.9 GB) and CPHD. Used by `experiments/repeat.py`, from the SLCs (3.1 and 3.6 GB). | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/`, items `CAPELLA_C13_SP_*` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
 The Umbra apertures are 1.2 to 5 s against the paper's 15 s, so the sub-looks are
@@ -271,6 +301,8 @@ python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytes
 .venv/bin/python experiments/seyfzadeh.py               # about 2 minutes on 10 cores
 .venv/bin/python experiments/seyfzadeh_persistence.py   # about 30 seconds
 .venv/bin/python experiments/injection.py               # about 2 minutes on 8 cores
+PYTHONPATH=. .venv/bin/python experiments/repeat.py     # about 2.5 minutes; Capella SLCs and a Copernicus DEM tile
+.venv/bin/python experiments/repeat_figure.py
 ```
 
 ## Problems in the paper found while reading it
