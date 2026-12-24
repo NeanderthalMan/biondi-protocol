@@ -1,0 +1,98 @@
+{
+ "2024-09-16/real": {
+  "cells": 683,
+  "of": 7222,
+  "offset_and_tilt_per_km": [
+   [
+    29.5,
+    -43.3
+   ],
+   [
+    25.2,
+    -44.1
+   ]
+  ],
+  "raw_median_abs_error_m": 61.48657512664795,
+  "held_out_median_abs_error_m": 20.70429596650881,
+  "held_out_within_15m": 0.3967789165446559,
+  "no_scan_median_abs_error_m": 11.213905256842125,
+  "metres_per_metre": 1.1183861282032321,
+  "metres_per_metre_95": [
+   0.9179187585807788,
+   1.2355048975414062
+  ],
+  "spearman_after_removing_position": 0.2940174024710686
+ },
+ "2024-09-16/shuffled": {
+  "cells": 613,
+  "of": 7222,
+  "offset_and_tilt_per_km": [
+   [
+    34.9,
+    -14.1
+   ],
+   [
+    33.1,
+    -16.6
+   ]
+  ],
+  "raw_median_abs_error_m": 39.9126935005188,
+  "held_out_median_abs_error_m": 15.88224462502793,
+  "held_out_within_15m": 0.48776508972267535,
+  "no_scan_median_abs_error_m": 10.187223816817578,
+  "metres_per_metre": 0.7194842671993696,
+  "metres_per_metre_95": [
+   0.5764383332163592,
+   0.8333044665886826
+  ],
+  "spearman_after_removing_position": 0.3136220804458049
+ },
+ "2024-10-04/real": {
+  "cells": 745,
+  "of": 8660,
+  "offset_and_tilt_per_km": [
+   [
+    21.2,
+    -39.6
+   ],
+   [
+    22.4,
+    -44.8
+   ]
+  ],
+  "raw_median_abs_error_m": 30.795818328857422,
+  "held_out_median_abs_error_m": 16.102893618186666,
+  "held_out_within_15m": 0.4738255033557047,
+  "no_scan_median_abs_error_m": 8.497650677491102,
+  "metres_per_metre": 0.9182058927837565,
+  "metres_per_metre_95": [
+   0.6595596994400109,
+   1.125743770232177
+  ],
+  "spearman_after_removing_position": 0.2722993440660937
+ },
+ "2024-10-04/shuffled": {
+  "cells": 618,
+  "of": 8660,
+  "offset_and_tilt_per_km": [
+   [
+    17.2,
+    -5.6
+   ],
+   [
+    26.8,
+    -10.6
+   ]
+  ],
+  "raw_median_abs_error_m": 19.97604465484619,
+  "held_out_median_abs_error_m": 15.775382162287034,
+  "held_out_within_15m": 0.4773462783171521,
+  "no_scan_median_abs_error_m": 8.8736252006616,
+  "metres_per_metre": 0.5822961026226033,
+  "metres_per_metre_95": [
+   0.46758459184787415,
+   0.7143264529969726
+  ],
+  "spearman_after_removing_position": 0.24592048481078213
+ }
+}

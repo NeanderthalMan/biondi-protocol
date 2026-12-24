@@ -3,7 +3,7 @@
 A re-implementation of the processing chain in Biondi & Malanga, "Synthetic Aperture
 Radar Doppler Tomography Reveals Details of Undiscovered High-Resolution Internal
 Structure of the Great Pyramid of Giza", Remote Sens. 2022, 14(20), 5231
-(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data, on two open
+(<https://www.mdpi.com/2072-4292/14/20/5231>), run on simulated data, on four open
 real images of Giza, and as a blind test over mapped tunnels at Hoover Dam.
 
 The paper was retracted on 10 August 2026 (Remote Sens. 2026, 18(16), 2679). The notice
@@ -272,6 +272,58 @@ Limits: the two scans look from different directions, so motion that is not vert
 differ between them. Neighbouring positions are averaged, so features under about 20 m
 across are blurred. 400 looks were used, not 50, to reach 50 m of depth without aliasing.
 
+## 5,000 looks on 32-second data
+
+Capella's open archive holds two spotlight collects of Giza, 16 September and 4 October 2024,
+with apertures of 31.9 and 32.9 s. That is twice the paper's 15 s, and enough Doppler
+bandwidth for 5,000 distinct look positions. `biondi/scan.py` runs at that count.
+
+![5000 looks](experiments/out/giza_5000.png)
+
+**As published, it still does not single out the pyramid.** (`experiments/giza_5000.py`,
+one line per input.) The tracker no longer has a step size, so no shift is exactly zero.
+
+| Input | Tomogram contrast |
+|---|---|
+| Khufu, west face | 21.6 |
+| Open desert | 18.5 |
+| White noise | 16.0 |
+| Khufu, look order shuffled | 2.8 |
+
+Most of the image comes from neighbouring looks sharing nearly all their data: noise gives it
+too. Khufu is highest, on one line, which is not enough to call a difference. Shaking the whole
+Khufu chip by 1 mm at 30 Hz moves the tracked position by 0.00001 pixel.
+
+**With a height axis taken from the orbit, the scan responds to real terrain, imprecisely.**
+Over 16 to 18 degrees of view the orbit leaves its plane slightly, so a scatterer's height shifts
+it between looks by a known amount. `scan.heights` averages the correlation of 5,000 look pairs
+and reads height from that shift.
+
+- Against the Copernicus elevation model the response is 1.12 (95% 0.92 to 1.24) and 0.92
+  (0.66 to 1.13) metres per metre, after removing a quadratic surface in image position.
+  Sliding the elevation model to any of 78 and 87 wrong positions never does as well (p = 0.01).
+- It is not a usable elevation map. Only 9% of cells pass the correlation threshold. An offset of
+  21 to 30 m and a tilt of about -43 m per km of slant range, both unexplained, had to be fitted. Held-out
+  median error is then 21 and 16 m, worse than guessing height from range alone (11 and 8 m).
+- On the pyramids' west faces in October the median absolute error is 12 to 17 m; with the pairing
+  scrambled it is 25 to 52 m. The other nine faces range from 16 to 133 m, and on several the scrambled
+  version does better. They are steeper to the radar, so one window spans much of the pyramid's height.
+- Scrambling is a leaky control: it keeps the average look separation, so some height survives.
+- The height peaks are roughly 200 m tall (top row of the figure). A single surface can be placed more
+  finely than that, but two layers closer together would merge into one.
+- 128 pairs give the same answer as 5,000. The extra looks overlap and add no information.
+
+**Nothing was seen below ground.** Echoes added 40 m under the flat ground west of Khufu pull
+the peak down once they reach about -6 dB of the surface return, so a strong one would show. This
+says nothing about weaker ones, and X-band is not expected to return from depth in rock.
+
+**No vibration was found from 0.5 to 76 Hz** on Khufu, desert or city, reading 5,000 separate looks
+of 150 bright points as phase. The test is weak: its limit is about 0.4 mm on Khufu, and it missed a
+30 micrometre vibration that was added on purpose.
+
+The height method was changed after seeing the data. The first version, fixed beforehand, failed
+on Khufu and Menkaure by about 200 m; the steps since are listed in `experiments/giza_heights.py`.
+
 ## Real data
 
 The paper's COSMO-SkyMed scenes are not public. Open X-band spotlight complex data
@@ -281,7 +333,8 @@ over the same site is:
 |---|---|---|
 | Umbra Open Data, task "Pyramids of Giza" | Four spotlight collects, 7, 8 and 10 February and 8 March 2023, VV. Three have SICD (complex image) and two also CPHD (phase history). Apertures run from 1.2 s (8 February) to 5.0 s (8 March). | Anonymous S3, CC BY 4.0. `s3://umbra-open-data-catalog/sar-data/tasks/ad hoc/Pyramids of Giza/` |
 | Umbra Open Data, task "Hoover Dam, NV" | One spotlight collect, 14 June 2023, VV, SICD and CPHD, 2.4 s aperture. | Same bucket, `.../ad hoc/Hoover Dam, NV/` |
-| Capella Open Data | Two spotlight collects of Giza: 16 September 2024 (31.8 s) and 4 October 2024 (32.9 s), HH, X-band, each as SLC, SICD (5.0 and 5.9 GB) and CPHD. Used by `experiments/repeat.py`, from the SLCs (3.1 and 3.6 GB). | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/`, items `CAPELLA_C13_SP_*` |
+| Capella Open Data | Two spotlight collects of Giza: 16 September 2024 (31.9 s) and 4 October 2024 (32.9 s), HH, X-band, each as SLC, SICD (5.0 and 5.9 GB) and CPHD. Used by `experiments/repeat.py` and `experiments/giza_*.py`, from the SLCs (3.1 and 3.6 GB). | Anonymous S3 with a STAC catalog, CC BY 4.0. `s3://capella-open-data/data/2024/9/16/` and `.../2024/10/4/`, items `CAPELLA_C13_SP_*` |
+| ICEYE Open Data | One 17.8 s dwell of Giza, 2 June 2025, 10 GB SLC. Not used yet. Dwells elsewhere reach 30 s. | Anonymous S3 with a STAC catalog. `s3://iceye-open-data-catalog/data/dwell-precise/` |
 | COSMO-SkyMed, first and second generation | The sensor the paper used. | By approved research proposal: ASI's Open Call for Science, or ESA's Third Party Missions programme. Not a download. |
 
 The Umbra apertures are 1.2 to 5 s against the paper's 15 s, so the sub-looks are
@@ -292,7 +345,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 13 tests, about a second
+.venv/bin/python -m pytest -q            # 23 tests, about ten seconds
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -303,6 +356,12 @@ python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytes
 .venv/bin/python experiments/injection.py               # about 2 minutes on 8 cores
 PYTHONPATH=. .venv/bin/python experiments/repeat.py     # about 2.5 minutes; Capella SLCs and a Copernicus DEM tile
 .venv/bin/python experiments/repeat_figure.py
+export PYTHONPATH=.                                     # the rest need the Capella SLCs and tifffile, imagecodecs
+.venv/bin/python experiments/giza_5000.py
+.venv/bin/python experiments/giza_terrain.py            # also the Copernicus tile it names
+.venv/bin/python experiments/giza_terrain_null.py
+.venv/bin/python experiments/giza_heights.py
+.venv/bin/python experiments/giza_figure.py
 ```
 
 ## Problems in the paper found while reading it
