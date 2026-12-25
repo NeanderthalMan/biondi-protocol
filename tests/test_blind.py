@@ -36,3 +36,11 @@ def test_match_counts_and_controls():
     far = np.random.default_rng(5).uniform((47.5, 9.7), (54.5, 10.3), (60, 2))
     r, _, _ = blind.match(picks, ctrl, at(far))
     assert r["p"] > 0.01
+
+
+def test_ruled_out_inside_near_and_far():
+    import blind_ruled
+    ring = np.array([(10.0, 51.0), (10.2, 51.0), (10.2, 51.1), (10.0, 51.1)])          # lon, lat
+    p = np.array([(51.05, 10.1), (50.98, 10.1), (50.96, 10.1), (51.05, 10.3)])
+    assert blind_ruled.ruled_out(p, [ring]).tolist() == [True, True, False, False]
+    assert abs(blind_ruled.area(ring) - 0.2 * 70.0 * 11.12) < 1

@@ -41,3 +41,16 @@ Looked at afterwards, with BGR's map of energy deposits (BSK1000):
 - Of the other 6, 4 are hits. A fifth, near Zielitz, is 5.8 km from the nearest shaft on the map, so by the rule it is a miss.
 
 The rule had no way to tell a pit from a hidden mine. The excluded area holds little lignite mining, so building the method there did not show it.
+
+# Second blind search: other causes ruled out first
+
+Test 14, frozen 25 December 2026 after test 13 failed. The change was prompted by that failure, so only places not yet checked count.
+
+- **Ruled out:** everything within 3 km of a lignite, peat or oil and gas field (BGR, BSK1000), or of a pit or quarry of 1 km² or more (OpenStreetMap). Also
+  everything north of 53 degrees, where the marsh coast sinks by itself.
+- **Not used again:** the area within 25 km of the stores of test 12, and everything within 10 km of the 20 earlier picks.
+- **The rest as before:** score, 20 picks at least 10 km apart, a mapped mine within 5 km, controls that obey the same limits.
+- **Pass:** p < 0.01 against the controls, and at least 10 hits of 20. The picks are committed before the check, which runs once.
+
+In the excluded area, with the known cavern stores left out, this rule gives 11 of 20, 4.3 expected. The mine map of Germany is on disk since test 13,
+but has only been compared with the first 20 picks. Leaving those out takes away the strongest mines, so this is the harder test.
