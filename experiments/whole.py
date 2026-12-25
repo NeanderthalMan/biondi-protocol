@@ -290,8 +290,8 @@ def main():
                     s = f(join("shake", amp, rate)[i])
                     hit = (s.max(axis=1) > cut) & (np.abs(RATES[s.argmax(axis=1)] - rate) <= .25)
                     q[name][f"{amp * 1e3:g} mm at {rate:g} Hz"] = round(float(hit.mean()), 2)
+    (o.OUT / "whole_dev.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
-    return out
 
 
 if __name__ == "__main__":

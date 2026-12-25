@@ -248,6 +248,13 @@ same map (rank correlation 0.87), but the cluster over the shaft is missing from
 scan (p = 0.79) and moves from 14 m to 6 m when the filter is widened. See
 [`docs/osiris.md`](docs/osiris.md).
 
+### A vibration detector from the whole scan
+
+`experiments/whole.py` separates motion from still clutter by the two ghosts a vibrating point
+leaves. It finds planted 1 mm motion at every desert spot tried, where pixel shifts find 0 to 31%,
+with the right rate and size. It finds no vibration at the Osiris Shaft or on Khufu. See
+[`docs/whole-scan.md`](docs/whole-scan.md).
+
 ## How small a vibration could be detected?
 
 `experiments/injection.py` makes a disc of real desert in the 5 s Giza image move by a
