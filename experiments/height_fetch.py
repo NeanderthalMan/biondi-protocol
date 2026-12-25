@@ -69,10 +69,10 @@ def surveys(path):
         r = dict(zip(names, row))
         g = r.get("geom") or r.get("shape")
         if "p_method" in r:
-            lidar, a, b, name = "lidar" in str(r["p_method"]).lower(), str(r["collect_start"])[:10], str(r["collect_end"])[:10], r["workpackage"]
+            lidar, a, b, name = "lidar" in str(r["p_method"]).lower(), str(r.get("collect_start"))[:10], str(r.get("collect_end"))[:10], r.get("workpackage")
         else:
-            y = str(r["s_date"])[:4]
-            lidar, a, b, name = str(r["pmethod"]) == "7", y + "-01-01", y + "-12-31", None
+            y = str(r.get("s_date"))[:4]
+            lidar, a, b, name = str(r.get("pmethod")) == "7", y + "-01-01", y + "-12-31", None
         if not (lidar and g and re.match(r"(19|20)\d\d-", a) and re.match(r"(19|20)\d\d-", b)):
             continue
         head = 8 + (0, 32, 48, 48, 64)[g[3] >> 1 & 7]
@@ -126,34 +126,40 @@ def fetch(box, work):
         n, w = int(tile[1:3]), int(tile[4:])
         here = rasterize([(shapely.transform(shapely.segmentize(shapely.box(-w, n - 1, -w + 1, n), .05), lambda p: np.column_stack(to.transform(*p.T))), 1)],
                          shape, transform=t).astype(bool)
+        if not here.any():
+            continue
+        cut = tuple(slice(np.flatnonzero(here.any(k))[0], np.flatnonzero(here.any(k))[-1] + 1) for k in (1, 0))
+        part = here[cut].shape
         eds, first, last, ids = editions(tile), [], [], []
         for name, _, u in eds:
             p = work / (name + ".gpkg")
             if not p.exists():
                 p.write_bytes(get(u))
-            m = np.full(shape, -1, "i2")
-            a, b = np.zeros(shape, "i4"), np.zeros(shape, "i4")
+            m = np.full(part, -1, "i2")
+            a, b = np.zeros(part, "i4"), np.zeros(part, "i4")
             for geom, label, d0, d1 in surveys(p):
-                q = rasterize([(shapely.transform(geom, lambda v: np.column_stack(to.transform(*v.T))), 1)], shape, transform=t).astype(bool) & here
+                q = rasterize([(shapely.transform(geom, lambda v: np.column_stack(to.transform(*v.T))), 1)], shape, transform=t).astype(bool)[cut] & here[cut]
                 if q.any():
                     s = (label, str(d0), str(d1))
                     if s not in used:
                         used.append(s)
                     m[q], a[q], b[q] = used.index(s), d0.toordinal(), d1.toordinal()
             ids.append(m), first.append(a), last.append(b)
+        if not eds:
+            continue
         ids, first, last = np.array(ids), np.array(first), np.array(last)
         eo, en = choose(last, 1), choose(first, -1)
         take = lambda a, e: np.take_along_axis(a, np.maximum(e, 0)[None].astype("i8"), 0)[0]
         ok = (eo >= 0) & (en >= 0) & (take(first, en) - take(last, eo) >= GAP)
         for e, z, k in ((eo, old, 0), (en, new, 1)):
-            which[k][ok] = take(ids, e)[ok]
+            which[k][cut][ok] = take(ids, e)[ok]
             for v in np.unique(e[ok]):
                 q = ok & (e == v)
                 if q.sum() * CELL ** 2 < 1e6:           # not worth a download
                     continue
                 files.append((("old", "new")[k], eds[v][0], round(q.sum() * CELL ** 2 / 1e6)))
                 print(*files[-1], "km2", flush=True)
-                z[q] = heights(eds[v][1], g, work / f"{eds[v][0]}_{shape[0]}_{shape[1]}_{int(t.c)}_{int(t.f)}.npy")[q]
+                z[cut][q] = heights(eds[v][1], g, work / f"{eds[v][0]}_{shape[0]}_{shape[1]}_{int(t.c)}_{int(t.f)}.npy")[cut][q]
     bad = ~(np.isfinite(old) & np.isfinite(new))
     old[bad] = new[bad] = np.nan
     which[:, bad] = -1

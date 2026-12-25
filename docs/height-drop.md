@@ -62,8 +62,50 @@ Indiana's coal mines are room and pillar, taken as standing, so little should fa
 ### First look, 25 December 2026: bad
 
 Picks at efe87b5, compared once. Four places, as many as expected; 2 lie within 1 km of an outline, 1.0 expected. But by the second condition the look was **bad**: all four sit
-beside filled or dug pits, and the ground that fell there by about 0.7 m is most likely spoil settling. The first is 3 km² of it.
+beside filled or dug pits, and the ground that fell there by about 0.7 m is most likely spoil settling. The first is 3 km² of it. (Judged from the heights; no map of surface mines was read.)
 
 Illinois has the same thing once. Of 56 patches in the south, the one at 37.768 N, 88.415 W lies on a surface mine; it dropped 0.68 m with 0.7 km² of fill beside it. The state's
 longwall panels fell by 1.07 m or more, some of them with more than 1 km² of fill beside them. So the rule on digging was added to step 3, with its numbers taken from Illinois. The same four conditions
 hold for the second look, which is the last.
+
+### Second look, 25 December 2026: fewer false places, still bad by the letter
+
+Rule at ec9a39e, picks at 65e14c6, compared once. One place, 1,046 m from the nearest outline, so a miss. It is what remains of the third pick of the first look: 0.27 km² of ground that
+fell 0.67 m beside a pit, with 0.09 km² of digging near it where the rule asks for 0.1. The first condition is met (1 false place, 3 allowed). The second is not, because it is the first on
+the list. Changing the rule again would be tuning on Indiana, so it stands. Settling spoil can still produce a false place, with a small drop.
+
+## Practice on Illinois
+
+Everything here was used to build the rule. None of it is a preset test. Counted by mine; "any" means any underground outline, "longwall" only longwall and high-extraction panels.
+
+| Area | Places listed | Within 1 km of a mine, any | Separate mines, any | Expected | p | Longwall mines | Expected | p |
+|---|---|---|---|---|---|---|---|---|
+| South, 8,900 km² | 8 | 8 | 5 of 5 | 2.3 | 0.007 | 5 of 5 | 1.4 | 0.0006 |
+| Macoupin and Montgomery, 4,700 km² | 3 | 3 | 3 of 3 | 1.4 | 0.07 | 1 of 3 | 0.06 | 0.06 |
+| Fulton, 4,800 km², no recent longwall, old surface mines | 0 | | | | | | | |
+
+![south Illinois](../experiments/out/height_south_illinois.png)
+
+South Illinois with the picks. The longwall and high-extraction outlines were drawn on afterwards. Many outlines show no drop; most of those mines are older than the first survey,
+but the years were not checked panel by panel.
+
+- The longwall drops are 1.15 to 1.85 m. Without collapse, 200 m squares scatter by about 0.06 m.
+- Dates: 2011, 2012 or April 2014 against February to December 2020 in the south; April 2017 against November 2024 to March 2026 at the mine in Montgomery County.
+- The two small places in Macoupin and Montgomery fell by 0.64 and 0.66 m over old room-and-pillar mines. Whether the mines are the cause was not checked.
+- The south passes the exam's mark, but not by much when every old mine on the map counts: 5 mines, each with a chance of 0.13 to 0.79 of being hit by accident.
+
+### Every version
+
+Places on a mine (any underground outline within 1 km) out of places listed. The scout's area is part of the south; the others were not used by the scout.
+
+| Version | Scout's area | North of it | Macoupin, Montgomery | West | Shawnee hills | Fulton |
+|---|---|---|---|---|---|---|
+| 0. The scout's rule: 200 m squares, 20 picks 2 km apart | 20 of 20, 5 mines | 17 of 20, 3 mines | 12 of 20, 7 mines | | | |
+| 1. Patches, water and land cover, places joined | 7 of 7 | 3 of 3 | 3 of 3 | 1 of 5 | 0 of 12 | |
+| 2. Version 1 with the sideways shift removed | 6 of 6, 4 mines | 3 of 3, 2 mines | 3 of 3, 3 mines | none listed | none listed | none listed |
+| 3. Version 2 with the rule on digging (frozen) | in the south | in the south | 3 of 3, 3 mines | not run again | in the south | none listed |
+
+Version 0 is the scout's rule written anew, at 20 m; counted the scout's way (100 m, longwall only) it gives 18 of 20 with 3.9 expected, as the scout found. Those 18 lie in 3 mines.
+In Macoupin and Montgomery its 20 picks count as 15 separate places, 7 of them on a mine, 2.7 expected.
+Version 2 over the whole south listed 9 places, all within 1 km of a mine. One of them was the spoil described above, a hit by luck; version 3 drops it.
+A slip in the first try at version 2 left most of the shift in place and gave 11 false places in the Shawnee hills.
