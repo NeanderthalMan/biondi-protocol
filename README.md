@@ -241,6 +241,13 @@ zero at the tracker's 0.01 pixel step, and on 10 of 12 Khufu pixels all of them 
 Limits: Umbra data, not his Capella or ICEYE scenes; one image per aperture length; the
 unstated choices could matter; the high-count run has 12 pixels per input.
 
+### The one published repeat, rebuilt
+
+P. Canini reproduced Seyfzadeh's figure of the Osiris Shaft from an open ICEYE scan. We get the
+same map (rank correlation 0.87), but the cluster over the shaft is missing from 8 other slices of the same
+scan (p = 0.79) and moves from 14 m to 6 m when the filter is widened. See
+[`docs/osiris.md`](docs/osiris.md).
+
 ## How small a vibration could be detected?
 
 `experiments/injection.py` makes a disc of real desert in the 5 s Giza image move by a
