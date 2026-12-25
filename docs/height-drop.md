@@ -113,6 +113,37 @@ Program at d320c41. All of this ground was seen while building. Illinois counts 
 - The refusal counts mines that no search could find, because they closed long before the first flight. If the map has years, limiting the outlines to mines worked between the flights makes
   the limit of 5 mean something.
 
+## The exam, 25 December 2026: passed, with a flaw
+
+Searched once and scored once by the referee, in a private copy of this repo at e4b6fc7. The settings were written down before the search (SHA-256 40c52f4df7d75745192b74afcc0520dc8f83bd07448393090c14a2f3c2eaf15a).
+Picks at 68c55f7, score at 34cfb89.
+
+**Region:** the longwall coalfield of southwest Pennsylvania, 2,826 km² searched. Heights of 2007 against November 2019 to May 2020 on 99 percent of it. Counted: panels completed from 2008 to 2020.
+
+| Counted by | Separate places | Hits | Expected by chance | p |
+|---|---|---|---|---|
+| Mine name (decides) | 8 | 8, of 8 mines in reach | 1.23 | 1.3e-7 |
+| Outlines within 500 m joined | 13 | 13, of 14 in reach | 1.78 | 1.7e-12 |
+
+The program listed 14 places and all 14 were hits; 6 of them repeat a mine already hit.
+
+![exam](../experiments/out/height_exam1.png)
+
+Red ground fell, black outlines are all panels on the state's map, drawn afterwards, and the numbers are the program's places.
+
+**The flaw.** The session that coordinated the work had read this mine map that morning, while looking for sites: mine names, panel counts and typical panel size. It could also guess which region was sealed.
+No heights there had been opened, and nothing from the map was in the instructions to the builder. The referee found no sign that it shaped the rule. That rests on logs, so this does not count as a
+clean sealed test.
+
+Looked at afterwards:
+
+- Place 8 lies on a panel completed in 2006, 660 m from one that counts. As a miss it leaves 7 of 8, p about 8e-6.
+- Of 118 counted panels with enough searchable ground, 95 were at least a tenth covered by listed ground. Of the other 23, 5 were completed in 2020 and had hardly moved, 9 fell by less than 0.9 m, and 9 fell by 0.94 to
+  1.12 m and were lost at a step that was not traced.
+- By completion year, separate mines hit: 3 of 14 before 2007 (4.0 expected), 2 of 5 in 2007 (0.35), 8 of 8 from 2008 to 2020 (1.23), 2 of 7 later (1.3).
+
+A second region that nobody has seen is still needed. The known limits above have not changed: this coalfield held none of the look-alikes the reviewer planted, so it did not test them.
+
 ## Practice under the older rule (0.6 m)
 
 The programs and results of this section are in commit 10278d6.

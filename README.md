@@ -443,6 +443,19 @@ The mines were already known to sink, so this shows that the motion follows the 
 
 ![carlsbad](experiments/out/carlsbad.png)
 
+## Collapsed mines, from two height surveys
+
+The first search here that finds underground workings without being told where they are ([docs/height-drop.md](docs/height-drop.md)). It is not
+radar. It subtracts an old public lidar height model from a newer one and lists ground that fell by 0.9 m or more, using no mine map.
+
+- **Exam:** a coalfield in southwest Pennsylvania, chosen by a separate referee and searched once. All 14 places listed were at longwall mines, and all 8
+  mines that counted were found, with 1.2 expected by chance (p = 1.3e-7).
+- **Flaw:** the session coordinating the work had read that region's mine map beforehand, though none of its heights. A clean second region is still needed.
+- **Limits:** it finds ground that fell in between the two surveys. It cannot see voids that still stand, and gives no depth or size. Settling fill, landslides
+  or pumping could fool it.
+
+![height exam](experiments/out/height_exam1.png)
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -484,7 +497,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 53 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 76 tests, about half a minute
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -516,6 +529,7 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/caverns_figure.py
 .venv/bin/python experiments/carlsbad.py develop        # downloads 70 MB; the mine map is linked in docs/carlsbad.md. `score` refuses if carlsbad.json exists
 .venv/bin/python experiments/carlsbad_after.py          # then carlsbad_figure.py
+.venv/bin/python experiments/height_drop.py NAME WEST SOUTH EAST NORTH    # United States, two lidar surveys needed; then height_score.py
 ```
 
 ## Problems in the paper found while reading it
