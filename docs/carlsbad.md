@@ -41,3 +41,32 @@ blocks, which behaved alike.
 - The two directions are separate scans of the same ground. They rule out radar error, not another cause that follows the same outline. Brine wells, oil and gas,
   salt dissolving on its own and waste piles at the mines all move ground here.
 - Mining went on after 2007. New workings beside the outline make the ring sink too, which works against a pass.
+
+## Outcome, 25 December 2026
+
+**It passed.** Rule at 8aab139, scored once. The text above is as frozen.
+
+| | Ascending | Descending |
+|---|---|---|
+| Score, mm per year | -2.14 | -1.97 |
+| Lowest of 2,000 wrong places | -1.15 | -1.00 |
+| p | 0.0005 | 0.0005 |
+| Best fit of the slid outline | true position | true position |
+| Blocks where the workings sink more than the ring | 47 of 51 | 48 of 51 |
+
+p is the smallest that 2,000 copies can give.
+
+![carlsbad](../experiments/out/carlsbad.png)
+
+Looked at afterwards (`experiments/carlsbad_after.py`):
+
+- No single spot carries the result. Without the 5 strongest blocks the scores are -1.65 and -1.48, and each of the 5 large mine areas sinks more than its own ring
+  from both directions.
+- The step falls within about 200 m of the mapped edge.
+- The two directions agree on the pattern inside the workings (correlation 0.91).
+- Much of the mined area hardly moves. In about a third of the blocks the difference is under 1 mm per year.
+- Some strong sinking lies just outside the outline. Mining after 2007 could explain it; that has not been checked.
+- Only differences mean anything here. NASA removes broad motion from the data, which lifts the ground around a sinking area, so the positive values outside are
+  not evidence of rising.
+
+The site was known to sink before the test, and the map was in hand. An unknown void has still not been found.
