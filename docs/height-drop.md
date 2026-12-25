@@ -17,37 +17,50 @@ Some older surveys are dated only to the year, and USGS survey names and dates a
 
 ## The rule
 
-1. Subtract the old heights from the new. For each pair of surveys remove a plane, a smooth surface some 4 km wide, and a sideways shift of one survey against the other.
+1. Subtract the old heights from the new. For each pair of surveys remove a plane, a surface smoothed with a Gaussian of 4 km sigma (it follows changes
+   some 10 km wide and up), and a sideways shift of one survey against the other.
    The shift matters: in the Shawnee hills one survey lies about 4 m to the side of the other, and slopes seemed to fall or rise by 0.7 m.
 2. Leave out missing ground, lakes (levelled by the survey, or water in NLCD), bare ground in NLCD, a strip of 100 m along the border between two surveys, and 500 m at the
    edge of the box.
-3. Keep patches that fell by 0.4 to 3 m, at least 120 m wide and 0.15 km² in area, and whose small shapes survived (roughness of the change under 0.25 m).
-   Dug ground fails this. Drop a patch if it is as level as a lake bed (relief under 0.5 m) or if more than a tenth of the ground within 300 m changed by over 4 m.
-   Beside digging, where more than 0.1 km² within 1 km changed by over 4 m, a patch must have dropped 0.9 m or more, because spoil settles.
-4. Patches within 1 km of each other are one place. A place counts if one of its patches has a median drop of 0.6 m or more.
+3. Keep patches that fell by 0.4 to 3 m, at least 120 m wide and 0.15 km² in area, whose small shapes survived (roughness of the change under 0.25 m) and whose
+   **median drop is 0.9 m or more**. Dug ground fails on roughness. Drop a patch if it is as level as a lake bed (relief under 0.5 m) or if more than a tenth of the ground
+   within 300 m changed by over 4 m.
+4. Patches within 1 km of each other are one place. Each pick also shows how much ground within 1 km changed by over 4 m (`dug`), a warning that spoil may be near.
 5. Rank by volume lost and list the first 20. **If fewer qualify, fewer are listed.** The list is never filled up.
 
 ## Scoring
 
 `experiments/height_score.py` is a separate program. It refuses picks that are not committed, and refuses to score twice.
 
-- **Hit:** the pick lies within 1 km of a mapped underground outline.
-- **Count by mine:** each pick belongs to the mine nearest to it. A second pick on the same mine is set aside, neither hit nor miss.
-- **Chance:** 1,000 places per pick, drawn 2 to 15 km from it, from ground the search could also have picked and at least 2 km from every pick. The share of them within 1 km of an outline is the
+- **What counts:** only outlines worked by a method that brings the roof down, such as longwall or high extraction. Old room-and-pillar workings lie near surface mines, so counting them
+  lets settling spoil pass. The scorer also filters on other fields and on years.
+- **Hit:** the pick lies within 1 km of such an outline. If the map gives no method, every underground outline counts but the distance is 250 m.
+- **Count by mine:** each pick belongs to the mine nearest to it, by the map's mine number. A second pick on the same mine is set aside, neither hit nor miss. The scorer also prints the
+  count with outlines within 500 m joined into one mine. The verdict uses the mine number if the map has one.
+- **Chance:** 1,000 places per pick, drawn 2 to 15 km from it, from ground the search could also have picked and at least 2 km from every pick. The share of them near a counted outline is the
   chance for that pick. p is the probability of at least as many hits if every pick had only its chance.
+- **Ground off the map:** given the area that the map covers, picks and control places outside it are left out.
+- **Refusal:** the scorer first prints the number of counted mines in reach and the share of searchable ground near one. With fewer than 5 mines or more than 20 percent it stops, without
+  saying anything about the picks. That is neither a pass nor a fail; the region cannot answer the question.
 - **Pass, all three:** at least 3 separate mines hit; hits on at least half of the separate places; p < 0.01 divided by the number of sealed attempts so far.
-- An empty list, or one with fewer than 3 mines, is a fail, not a missing result.
+- An empty list, or one with fewer than 3 mines, is a fail.
+- **By year, for information:** if the map has years, the same score for mines that closed before the first flight, worked between, and opened after the last. Real finds should be in the
+  middle group.
 
-The region is sealed and chosen by the referee. Before the search runs, the referee writes down the box, the map and which outlines on it count as underground.
-If the map tells how or when a mine worked, limiting the outlines to workings that collapse, or that were active between the surveys, is a fair choice, but only then.
+The region is sealed and chosen by the referee. Before the search runs, the referee writes down the box, the map and the options of the scorer.
 
 ## What a pass would not mean
 
 - It finds only ground that collapsed **between the two surveys**. Standing voids, and workings that fell in before the first flight, cannot be seen.
 - It says "ground here fell in". It does not give the depth or the size of what is below.
-- With few mines in the box the count by mine cannot reach p < 0.01, however good the picks are. In a field where most ground is already near old workings, control places hit too, and more
-  mines are needed.
-- A drop can still have another cause: spoil that settles, a drained slurry pond, peat, pumping. Small drops of 0.6 to 0.7 m are the least certain.
+
+## Known limits
+
+- **Thin seams are missed.** The ground usually falls by less than the height taken out, so drops under 0.9 m over thin or narrow workings are not listed.
+- **The 0.9 m rule has no independent check for false alarms.** It was set after both Illinois and Indiana had been seen.
+- **Other things that fall evenly by 0.9 m or more are listed.** An independent reviewer planted these changes and the program picked them: settling fill with no digging nearby, spoil that settles 1 m or
+  more beside a pit, bowls from pumping or in peat, landslides, even stripping of a surface, and scour on a flood plain. No filter was added, because the practice areas hold no
+  example to set one on. The planted depths began at 0.7 m; the 0.9 m rule stops only the weakest.
 
 ## Check on Indiana: what is expected, written before the first look
 
@@ -74,7 +87,35 @@ Rule at ec9a39e, picks at 65e14c6, compared once. One place, 1,046 m from the ne
 fell 0.67 m beside a pit, with 0.09 km² of digging near it where the rule asks for 0.1. The first condition is met (1 false place, 3 allowed). The second is not, because it is the first on
 the list. Changing the rule again would be tuning on Indiana, so it stands. Settling spoil can still produce a false place, with a small drop.
 
-## Practice on Illinois
+## Independent review, and the frozen rule
+
+A reviewer who had not built the program found it fit for the exam only after changes. The minimum drop was raised to 0.9 m everywhere, which replaces the rule on digging. The scorer now counts
+only collapsing methods, prints both ways of counting mines, handles years and the map's cover, and refuses regions that cannot answer. In south Illinois, with every outline counted,
+the older scoring gave p = 0.007 by mine number and 0.022 with outlines joined, and random picks near surface mines passed 9.5 percent of the time (the reviewer's figure).
+
+Indiana was no longer a check by then; it is now a practice area like Illinois.
+
+### Practice under the frozen rule
+
+Program at d320c41. All of this ground was seen while building. Illinois counts longwall and high-extraction outlines within 1 km; the Indiana map gives no method, so 250 m.
+
+| Area | Places, before | Places, 0.9 m rule | Counted mines in reach | Ground near one | Result |
+|---|---|---|---|---|---|
+| South Illinois | 8 | 8 | 22, or 27 joined | 10.4% | 5 of 5 separate mines, 1.4 expected, p = 0.0006 by either count. Would pass. |
+| Macoupin and Montgomery | 3 | 1 | 2, or 3 joined | 1.5% | Refused, too few mines. The one place is on the longwall mine there. |
+| Fulton | 0 | 0 | 0 | 0% | Refused, no counted mines. |
+| West Illinois, box moved to stay inside the state | 0 | 0 | 7, or 5 joined | 4.9% | Nothing listed. By the letter a fail; all 7 mines closed before the first flight. |
+| Indiana | 1 | 0 | 620, or 174 joined | 11.5% | Nothing listed, as hoped. By the letter a fail. |
+
+- **By year, south Illinois:** 5 mines worked between the flights and all 5 were found (1.0 expected, p = 0.0001). 17 had closed before, and none of those was hit.
+- **What got worse:** the two places of 0.64 and 0.66 m over old room-and-pillar mines are gone. Whether they were real collapse was never settled.
+- Of 300 random lists of 8 places in south Illinois, none passes the new scoring.
+- The refusal counts mines that no search could find, because they closed long before the first flight. If the map has years, limiting the outlines to mines worked between the flights makes
+  the limit of 5 mean something.
+
+## Practice under the older rule (0.6 m)
+
+The programs and results of this section are in commit 10278d6.
 
 Everything here was used to build the rule. None of it is a preset test. Counted by mine; "any" means any underground outline, "longwall" only longwall and high-extraction panels.
 
@@ -103,7 +144,8 @@ Places on a mine (any underground outline within 1 km) out of places listed. The
 | 0. The scout's rule: 200 m squares, 20 picks 2 km apart | 20 of 20, 5 mines | 17 of 20, 3 mines | 12 of 20, 7 mines | | | |
 | 1. Patches, water and land cover, places joined | 7 of 7 | 3 of 3 | 3 of 3 | 1 of 5 | 0 of 12 | |
 | 2. Version 1 with the sideways shift removed | 6 of 6, 4 mines | 3 of 3, 2 mines | 3 of 3, 3 mines | none listed | none listed | none listed |
-| 3. Version 2 with the rule on digging (frozen) | in the south | in the south | 3 of 3, 3 mines | not run again | in the south | none listed |
+| 3. Version 2 with the rule on digging (frozen first) | in the south | in the south | 3 of 3, 3 mines | not run again | in the south | none listed |
+| 4. 0.9 m everywhere, no separate rule on digging (now frozen) | in the south | in the south | 1 of 1, 1 mine | none listed, smaller box | in the south | none listed |
 
 Version 0 is the scout's rule written anew, at 20 m; counted the scout's way (100 m, longwall only) it gives 18 of 20 with 3.9 expected, as the scout found. Those 18 lie in 3 mines.
 In Macoupin and Montgomery its 20 picks count as 15 separate places, 7 of them on a mine, 2.7 expected.
