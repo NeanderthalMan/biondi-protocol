@@ -403,6 +403,13 @@ Height error after the correction, fitting only one offset per scene, on held-ou
 - Refocusing needs bright points. Plain ground still has no height in a single image.
 - This is exploratory. The blind height test keeps its result.
 
+## Locking on to bare ground
+
+Two ways work, both exploratory ([docs/lock-on.md](docs/lock-on.md)). Two scans from the same orbit
+position keep a median coherence of 0.49 to 0.54 over a desert mine for up to 20 days, where noise gives 0.035.
+In a single scan, averaging the height curves of 9 x 9 neighbouring windows takes the Syrian scene from
+7 usable windows to 3,315 overlapping patches, with a median error of 7.5 m. Neither sees underground.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -444,7 +451,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 34 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 41 tests, about ten seconds
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -464,6 +471,9 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/giza_figure.py
 .venv/bin/python experiments/height_tilt.py             # about 5 minutes; fetches strips of 11 scenes
 .venv/bin/python experiments/pooling.py                 # about 30 seconds
+.venv/bin/python experiments/height_pooling.py          # needs 12 GB of scratch space
+.venv/bin/python experiments/west_angelas.py /tmp/wa    # about 90 seconds, after a 1.5 GB download; the folder must exist
+.venv/bin/python experiments/west_angelas_figure.py /tmp/wa
 ```
 
 ## Problems in the paper found while reading it
