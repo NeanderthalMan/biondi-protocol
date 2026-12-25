@@ -23,6 +23,7 @@ WIDE, AREA = 60, 0.15        # half the least width of a patch, metres; its leas
 ROUGH = 0.25                 # metres; sunken ground keeps its small shapes, dug ground does not
 LEVEL = 0.5                  # metres; ground this level is a lake bed or a lake
 WILD = 0.1                   # part of the ground within 300 m that changed by more than 4 m
+DUG = (1000, 0.1, 0.9)       # with this much ground, km2, changed by over 4 m this near, metres, a patch must drop this much, metres: spoil settles
 LINK, MOST = 1000, 20        # patches this close, metres, are one place; places listed
 EDGE = 500                   # metres at the border of the area, left out
 YEARS = (2011, 2016, 2021)   # land cover
@@ -128,15 +129,18 @@ def patches(old, new, group, water=None, bare=None):
         area = (lab[at] == q).sum() * CELL ** 2 / 1e6
         if area < AREA:
             continue
-        at = tuple(slice(max(s.start - 15, 0), s.stop + 15) for s in at)
+        at = tuple(slice(max(s.start - DUG[0] // CELL, 0), s.stop + DUG[0] // CELL) for s in at)
         me = lab[at] == q
+        away = far(me)
         relief = min(np.ptp(np.percentile(z[at][me], [5, 95])) for z in (old, new))
-        wild = (abs(d[at][far(me) <= 300]) > 4).mean()
-        if relief < LEVEL or wild > WILD:
+        wild = (abs(d[at][away <= 300]) > 4).mean()
+        dug = (abs(mid[at][away <= DUG[0]]) > 4).sum() * CELL ** 2 / 1e6
+        drop = -np.median(mid[at][me])
+        if relief < LEVEL or wild > WILD or (dug > DUG[1] and drop < DUG[2]):
             continue
         i, j = np.unravel_index(np.argmax(np.where(me, far(~me), 0)), me.shape)
-        out.append(dict(i=int(i + at[0].start), j=int(j + at[1].start), km2=round(float(area), 2), drop=round(float(-np.median(mid[at][me])), 2),
-                        relief=round(float(relief), 1), rough=round(float(np.median(rough[at][me])), 3), wild=round(float(wild), 3), label=q))
+        out.append(dict(i=int(i + at[0].start), j=int(j + at[1].start), km2=round(float(area), 2), drop=round(float(drop), 2),
+                        relief=round(float(relief), 1), rough=round(float(np.median(rough[at][me])), 3), wild=round(float(wild), 3), dug=round(float(dug), 2), label=q))
     return out, free, lab
 
 
@@ -192,7 +196,7 @@ def main(name, *box):
     print(json.dumps(out["surveys"], indent=1))
     print(out["searched_km2"], "km2 searched")
     for k, p in enumerate(out["picks"], 1):
-        print(k, *(f"{a}={p[a]}" for a in ("lat", "lon", "drop", "km2", "all_km2", "patches", "volume", "relief", "rough", "wild", "i", "j")))
+        print(k, *(f"{a}={p[a]}" for a in ("lat", "lon", "drop", "km2", "all_km2", "patches", "volume", "relief", "rough", "wild", "dug", "i", "j")))
 
 
 if __name__ == "__main__":

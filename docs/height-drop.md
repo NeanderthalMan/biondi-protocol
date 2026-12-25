@@ -23,6 +23,7 @@ Some older surveys are dated only to the year, and USGS survey names and dates a
    edge of the box.
 3. Keep patches that fell by 0.4 to 3 m, at least 120 m wide and 0.15 km² in area, and whose small shapes survived (roughness of the change under 0.25 m).
    Dug ground fails this. Drop a patch if it is as level as a lake bed (relief under 0.5 m) or if more than a tenth of the ground within 300 m changed by over 4 m.
+   Beside digging, where more than 0.1 km² within 1 km changed by over 4 m, a patch must have dropped 0.9 m or more, because spoil settles.
 4. Patches within 1 km of each other are one place. A place counts if one of its patches has a median drop of 0.6 m or more.
 5. Rank by volume lost and list the first 20. **If fewer qualify, fewer are listed.** The list is never filled up.
 
@@ -57,3 +58,12 @@ Indiana's coal mines are room and pillar, taken as standing, so little should fa
 - **Bad:** more than 3 places farther than 1 km from every underground outline, or a place on a surface pit, a waste pile or water among the first three.
 - The exam's pass mark is not expected to be met here. A few drops within 1 km of an outline would be allowed, not counted as success.
 - If it goes badly, the cause may be fixed on Illinois ground only, and there is one second look. Both are logged here.
+
+### First look, 25 December 2026: bad
+
+Picks at efe87b5, compared once. Four places, as many as expected; 2 lie within 1 km of an outline, 1.0 expected. But by the second condition the look was **bad**: all four sit
+beside filled or dug pits, and the ground that fell there by about 0.7 m is most likely spoil settling. The first is 3 km² of it.
+
+Illinois has the same thing once. Of 56 patches in the south, the one at 37.768 N, 88.415 W lies on a surface mine; it dropped 0.68 m with 0.7 km² of fill beside it. The state's
+longwall panels fell by 1.07 m or more, some of them with more than 1 km² of fill beside them. So the rule on digging was added to step 3, with its numbers taken from Illinois. The same four conditions
+hold for the second look, which is the last.

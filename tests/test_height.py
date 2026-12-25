@@ -99,6 +99,15 @@ def test_pits_and_cuts_are_left_out(land):
     assert picks(old, new, g) == []
 
 
+def test_settling_spoil_beside_a_pit_is_left_out_but_collapse_there_is_kept(land):
+    old, new, g = land
+    new = new.copy()
+    new[230:260, 150:200] += 12
+    assert picks(old, panel(new, (200, 150), .7), g) == []
+    assert len(picks(old, panel(new, (200, 150)), g)) == 1
+    assert len(picks(old, panel(new, (400, 150), .7), g)) == 1
+
+
 def test_missing_ground_is_left_out(land):
     old, new, g = land
     old, g = old.copy(), g.copy()
