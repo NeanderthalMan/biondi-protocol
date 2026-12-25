@@ -95,7 +95,7 @@ def score(at, free, shapes, mines, seed=0):
         (k,), (d,) = tree.query_nearest(shapely.Point(x), return_distance=True, all_matches=False)
         c = free[np.hypot(*(free - x).T) <= AROUND[1]]
         c = c[rng.permutation(len(c))[:COPIES]]
-        near = np.unique(tree.query(shapely.points(c), "dwithin", HIT)[0]).size / len(c) if len(c) >= 50 else 1.0
+        near = (1 + np.unique(tree.query(shapely.points(c), "dwithin", HIT)[0]).size) / (1 + len(c)) if len(c) >= 50 else 1.0
         hit = d <= HIT
         rows.append(dict(metres=round(float(d)), hit=bool(hit), mine=mines[k] if hit else None, repeat=bool(hit and mines[k] in used), chance=round(near, 3)))
         if hit:
