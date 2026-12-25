@@ -1,0 +1,47 @@
+{
+ "box": [
+  -90.4,
+  40.2,
+  -89.5,
+  40.8
+ ],
+ "epsg": 26916,
+ "x0": 210600.0,
+ "y1": 4522120.0,
+ "searched_km2": 4797,
+ "surveys": {
+  "old: unnamed lidar 2011 2011-01-01 2011-12-31": 0.157,
+  "old: unnamed lidar 2013 2013-01-01 2013-12-31": 0.026,
+  "old: Contributed_ILDOT_District_4_QL3 2018-01-01 2018-12-31": 0.402,
+  "old: Contributed_ILDOT_District_4_QL3 2011-04-05 2012-02-12": 0.237,
+  "old: IL_West_Central_Lidar_2017_D17 2017-12-03 2017-12-13": 0.178,
+  "old: Contributed_ILDOT_District_4_QL3 2018-01-12 2018-01-12": 0.0,
+  "new: IL_MidNorth_D22 2022-03-21 2022-06-28": 0.789,
+  "new: IL_10CountyNRCS_D23 2023-12-07 2024-03-29": 0.025,
+  "new: IL_19County_D24 2024-11-23 2026-03-28": 0.186
+ },
+ "editions": [
+  [
+   "old",
+   "USGS_13_n41w090_20230303",
+   2996
+  ],
+  [
+   "new",
+   "USGS_13_n41w090",
+   2996
+  ],
+  [
+   "old",
+   "USGS_13_n41w091_20230303",
+   2433
+  ],
+  [
+   "new",
+   "USGS_13_n41w091",
+   2433
+  ]
+ ],
+ "picks": [],
+ "code": "ec9a39e"
+}
