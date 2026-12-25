@@ -44,7 +44,7 @@ class Strip:
         return p[..., 0] + 1j * p[..., 1]
 
 
-def ground(scene):
+def ground():
     """Elevation model points (lat, lon, ellipsoidal height) under the frame."""
     import tifffile
     z = tifffile.imread(ROOT / "data/dem" / f"{dem_tile(LAT, LON)}.tif").astype(float)
@@ -55,10 +55,10 @@ def ground(scene):
     return a.ravel(), o.ravel(), z[np.ix_(i, j)].ravel() + geoid(LAT, LON)
 
 
-def solve(a, b):
-    """Align b to a. Returns the azimuth and range offsets as quadratics in range, the
+def solve(a, b, points):
+    """Align b to a, given ground points (lat, lon, height). Returns the azimuth and range offsets as quadratics in range, the
     range shear and azimuth stretch per azimuth pixel, and the checks."""
-    pa, pb, phase = pair.geometry(a.scene, b.scene, *ground(a.scene))
+    pa, pb, phase = pair.geometry(a.scene, b.scene, *points)
     keep = (pa[:, 1] > a.first - 1500) & (pa[:, 1] < a.first + len(a.x) + 1500)
     pa, pb, phase = pa[keep], pb[keep], phase[keep]
     at = np.arange(300, a.x.shape[1] - 300 - CHUNK, 700)
@@ -105,9 +105,8 @@ def fringe(x, step):
     return float(np.fft.fftfreq(1 << 16, step)[s.argmax()])
 
 
-def run(one, two, sign=1.0):                      # sign -1 is the check that the geometry's sign is right
-    a, b = Strip(one), Strip(two)
-    pa, phase, az, rg, shear, stretch, info = solve(a, b)
+def run(a, b, points, sign=1.0):                  # sign -1 is the check that the geometry's sign is right
+    pa, phase, az, rg, shear, stretch, info = solve(a, b, points)
     c0, r0 = a.first + len(a.x) / 2, a.x.shape[1] / 2
     terms = lambda c, r: [0 * c + 0 * r + 1, r, r ** 2, r ** 3, c, c * r]
     scaled = lambda c, r: terms((c - c0) / 5e3, (r - r0) / 5e3)
@@ -214,7 +213,7 @@ def bowl(ifg, g, wavelength, across=12):
 
 def one(pair_days, folder=None):
     days = tuple(pair_days)
-    a, ifg, p, q, floor, topo, c, r, info = run(*days)
+    a, ifg, p, q, floor, topo, c, r, info = run(Strip(days[0]), Strip(days[1]), ground())
     b = Scene(ROOT / "data/strips" / (ITEM + SCANS[days[1]]))
     g, cut = pair.coherence(ifg, p, q), float(np.percentile(floor, 99))
     (scale, fit), flat, null = terrain(ifg, topo)
