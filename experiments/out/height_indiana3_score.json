@@ -1,0 +1,70 @@
+{
+ "options": {
+  "name": "indiana3",
+  "map": "data/team/referee/maps/indiana_underground_2016.geojson",
+  "mine": "Mine_Numbe",
+  "years": "Year_Start,Year_End",
+  "covered": null,
+  "method": null,
+  "no_method": true,
+  "only": [],
+  "drop": [],
+  "since": [],
+  "until": [],
+  "attempt": 1
+ },
+ "hit_metres": 250,
+ "outside_map": 0,
+ "counted_by": "mines by Mine_Numbe",
+ "mines by Mine_Numbe": {
+  "places": 0,
+  "mines_hit": 0,
+  "expected": 0.0,
+  "p": 1.0,
+  "repeats": 0,
+  "rows": []
+ },
+ "mines within 500 m joined": {
+  "places": 0,
+  "mines_hit": 0,
+  "expected": 0.0,
+  "p": 1.0,
+  "repeats": 0,
+  "rows": []
+ },
+ "passed": false,
+ "years": {
+  "flights": [
+   2010,
+   2020
+  ],
+  "before": {
+   "mines_in_reach": 450,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "during": {
+   "mines_in_reach": 14,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "after": {
+   "mines_in_reach": 0,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "unknown": {
+   "mines_in_reach": 163,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  }
+ }
+}

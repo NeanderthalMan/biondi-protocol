@@ -1,0 +1,23 @@
+{
+ "places": 1,
+ "mines_hit": 0,
+ "expected": 0.3,
+ "p": 1.0,
+ "repeats": 0,
+ "rows": [
+  {
+   "metres": 1046,
+   "hit": false,
+   "mine": null,
+   "repeat": false,
+   "chance": 0.296
+  }
+ ],
+ "attempt": 1,
+ "passed": false,
+ "options": [
+  null,
+  null,
+  null
+ ]
+}

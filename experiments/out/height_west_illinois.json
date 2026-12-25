@@ -1,0 +1,67 @@
+{
+ "box": [
+  -89.7,
+  37.95,
+  -89.0,
+  38.5
+ ],
+ "epsg": 26916,
+ "x0": 262760.0,
+ "y1": 4264740.0,
+ "searched_km2": 3355,
+ "surveys": {
+  "old: no pair of lidar surveys": 0.058,
+  "old: unnamed lidar 2014 2014-01-01 2014-12-31": 0.411,
+  "old: Contributed_IL_Franklin_Jackson_Perry_Counties_QL3 2014-04-02 2014-04-30": 0.006,
+  "old: unnamed lidar 2015 2015-01-01 2015-12-31": 0.521,
+  "old: IL_5_County_2014_15 2015-01-24 2015-02-06": 0.0,
+  "old: Illinois_Contributed_3County_QL3_15 2015-01-24 2016-02-06": 0.005,
+  "new: no pair of lidar surveys": 0.058,
+  "new: IL_HicksDome_FluorsparDistrict_2019_D19 2020-02-29 2020-12-11": 0.081,
+  "new: IL_SouthCentral_2021_D21 2021-03-06 2021-04-12": 0.861
+ },
+ "editions": [
+  [
+   "old",
+   "USGS_13_n38w089_20211007",
+   7
+  ],
+  [
+   "new",
+   "USGS_13_n38w089",
+   7
+  ],
+  [
+   "old",
+   "USGS_13_n38w090_20190129",
+   339
+  ],
+  [
+   "new",
+   "USGS_13_n38w090",
+   339
+  ],
+  [
+   "old",
+   "USGS_13_n39w089_20211227",
+   34
+  ],
+  [
+   "new",
+   "USGS_13_n39w089",
+   34
+  ],
+  [
+   "old",
+   "USGS_13_n39w090_20190129",
+   3327
+  ],
+  [
+   "new",
+   "USGS_13_n39w090",
+   3327
+  ]
+ ],
+ "picks": [],
+ "code": "d320c41-dirty"
+}
