@@ -29,3 +29,15 @@ map. The number of picks (30, then 20) and the 5 km distance (from 2, 3 and 5) w
 **What a pass would not mean.** Sinking also comes from peat, pumping, gas fields and open pits. A hit says a mine is near, not that the sinking is its doing. Each
 pick will be looked up by hand afterwards; that part is not blind and does not change the outcome.
 I know in general where Germany's mining districts are. The program does not.
+
+## Outcome, 25 December 2026
+
+**It failed.** 5 of the 20 picks have a mapped mine within 5 km, and 4.2 were expected by chance (p = 0.40). At least 10 were needed.
+Picks at 742dade, checked once. The text above is as frozen.
+
+Looked at afterwards, with BGR's map of energy deposits (BSK1000):
+
+- 14 of the 20 lie inside a lignite field or within 1.2 km of one. Open pits and the pumping around them sink the ground by up to 45 mm per year.
+- Of the other 6, 4 are hits. A fifth, near Zielitz, is 5.8 km from the nearest shaft on the map, so by the rule it is a miss.
+
+The rule had no way to tell a pit from a hidden mine. The excluded area holds little lignite mining, so building the method there did not show it.
