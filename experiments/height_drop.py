@@ -15,7 +15,7 @@ from scipy import ndimage as nd
 import height_fetch as hf
 from giza_heights import OUT, ROOT
 
-WORK = ROOT / "data/height"
+WORK = ROOT / "data/team/height/work"
 CELL = hf.CELL
 DROP = (0.4, 3.0)            # metres; less is noise and crops, more is digging
 STRONG = 0.6                 # metres; a place needs one patch with a median drop of this
