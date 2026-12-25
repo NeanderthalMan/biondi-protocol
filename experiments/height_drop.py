@@ -18,12 +18,12 @@ from giza_heights import OUT, ROOT
 WORK = ROOT / "data/team/height/work"
 CELL = hf.CELL
 DROP = (0.4, 3.0)            # metres; less is noise and crops, more is digging
-STRONG = 0.6                 # metres; a place needs one patch with a median drop of this
+STRONG = 0.9                 # metres; least median drop of a patch. Weaker ones in practice were spoil or unexplained
 WIDE, AREA = 60, 0.15        # half the least width of a patch, metres; its least area, km2
 ROUGH = 0.25                 # metres; sunken ground keeps its small shapes, dug ground does not
 LEVEL = 0.5                  # metres; ground this level is a lake bed or a lake
 WILD = 0.1                   # part of the ground within 300 m that changed by more than 4 m
-DUG = (1000, 0.1, 0.9)       # with this much ground, km2, changed by over 4 m this near, metres, a patch must drop this much, metres: spoil settles
+DUG = 1000                   # metres; ground this near that changed by over 4 m is reported with each pick
 LINK, MOST = 1000, 20        # patches this close, metres, are one place; places listed
 EDGE = 500                   # metres at the border of the area, left out
 YEARS = (2011, 2016, 2021)   # land cover
@@ -47,7 +47,7 @@ def plane(a, k):
 
 
 def background(d, group):
-    """The height change of still ground: per pair of surveys a plane, then a smooth surface 4 km wide, blind to what stands out."""
+    """The height change of still ground: per pair of surveys a plane, then a surface smoothed with a 4 km sigma, blind to what stands out."""
     s = 5
     a, g = d[::s, ::s], group[::s, ::s]
     low = np.zeros(a.shape, "f4")
@@ -129,14 +129,14 @@ def patches(old, new, group, water=None, bare=None):
         area = (lab[at] == q).sum() * CELL ** 2 / 1e6
         if area < AREA:
             continue
-        at = tuple(slice(max(s.start - DUG[0] // CELL, 0), s.stop + DUG[0] // CELL) for s in at)
+        at = tuple(slice(max(s.start - DUG // CELL, 0), s.stop + DUG // CELL) for s in at)
         me = lab[at] == q
         away = far(me)
         relief = min(np.ptp(np.percentile(z[at][me], [5, 95])) for z in (old, new))
         wild = (abs(d[at][away <= 300]) > 4).mean()
-        dug = (abs(mid[at][away <= DUG[0]]) > 4).sum() * CELL ** 2 / 1e6
+        dug = (abs(mid[at][away <= DUG]) > 4).sum() * CELL ** 2 / 1e6
         drop = -np.median(mid[at][me])
-        if relief < LEVEL or wild > WILD or (dug > DUG[1] and drop < DUG[2]):
+        if relief < LEVEL or wild > WILD or drop < STRONG:
             continue
         i, j = np.unravel_index(np.argmax(np.where(me, far(~me), 0)), me.shape)
         out.append(dict(i=int(i + at[0].start), j=int(j + at[1].start), km2=round(float(area), 2), drop=round(float(drop), 2),
@@ -155,9 +155,7 @@ def places(found, lab):
         out.setdefault(int(group[p["i"], p["j"]]), []).append(p)
     rows = []
     for ps in out.values():
-        if max(p["drop"] for p in ps) < STRONG:
-            continue
-        top = max(ps, key=lambda p: p["km2"] * p["drop"] * (p["drop"] >= STRONG))
+        top = max(ps, key=lambda p: p["km2"] * p["drop"])
         rows.append(dict(top, patches=len(ps), all_km2=round(sum(p["km2"] for p in ps), 2),
                          volume=round(sum(p["km2"] * p["drop"] for p in ps), 2)))
     return sorted(rows, key=lambda p: -p["volume"])[:MOST]
