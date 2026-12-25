@@ -1,8 +1,9 @@
 # Measuring vibration from a whole scan
 
 **We now have a detector that reports the rate and size of ground vibration correctly, down
-to 1 mm at a single spot and 0.2 to 0.4 mm over a group. It finds none at the Osiris Shaft or on
-Khufu. It measures the surface, not what is under it.**
+to 1 mm at a single spot and 0.2 to 0.4 mm over a group, as long as the ground around each spot is
+still. It finds none at the Osiris Shaft or on Khufu. If all the ground there moved together it
+would miss even 2 mm. It measures the surface, not what is under it.**
 
 ## Why it was needed
 
@@ -50,17 +51,24 @@ Without the two-halves rule, 0.2 mm is found on Khufu and on both deserts.
 
 ## What this does and does not say
 
-- Khufu's east face was not moving as one piece by 0.4 mm or more at 3 or 9 Hz during this pass.
-  The planted motion moved all the boxes together. Boxes moving separately with the same rate
-  would be found too; boxes with different rates might not be.
-- The shaft result is weak at low rates: the area is small and one side of it is much brighter.
+- No set of small patches on Khufu's east face was moving by 0.4 mm or more at 3 or 9 Hz during
+  this pass. The planted motion moved a patch 36 pixels wide under each box and left the ground
+  between still. Patches with different rates might be missed.
+- **Correction, 25 December 2026.** This page first said the test ruled out the face moving as one
+  piece. It does not. When a point and its neighbour move together, the ghost each puts on the
+  other cancels. With all the ground moved, 0.4, 1 and 2 mm all fail the rule on both targets and
+  both deserts (`experiments/whole_solid.py`). The shaft's weakness at 3 Hz is probably the same effect: its
+  boxes nearly touch, so its patches formed one moving piece.
+- [known-motion.md](known-motion.md) has a version that handles a deck moving as one piece, because
+  the deck's outline is known. Even ground with no bright points or edges, moving as one piece,
+  cannot be detected this way at all: speckle shaken as a whole is still speckle.
 - The motion expected over an empty chamber is 0.001 µm or less
   ([forward-model.md](forward-model.md)), at least 200,000 times below what this finds. No amount
   of tuning closes that.
 - Four of 50 quiet desert patches fell below p = 0.025, a little more than chance, which is why
   the limit is strict.
-- All vibration so far was planted. The detector has not yet been tried on something known to
-  vibrate, such as a bridge or a machine.
+- All vibration found so far was planted. Bridges and an ore plant gave none either
+  ([known-motion.md](known-motion.md)).
 
 ## Running it
 
