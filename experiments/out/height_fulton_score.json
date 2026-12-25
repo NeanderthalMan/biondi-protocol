@@ -1,0 +1,15 @@
+{
+ "places": 0,
+ "mines_hit": 0,
+ "expected": 0,
+ "p": 1.0,
+ "repeats": 0,
+ "rows": [],
+ "attempt": 1,
+ "passed": false,
+ "options": [
+  null,
+  "METHOD_LAB=Surface Mine,Stripped Out,Disturbed Ground",
+  "M_INDEX"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "places": 3,
+ "mines_hit": 3,
+ "expected": 1.36,
+ "p": 0.071962506,
+ "repeats": 0,
+ "rows": [
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1048",
+   "repeat": false,
+   "chance": 0.231
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "933",
+   "repeat": false,
+   "chance": 0.641
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "503",
+   "repeat": false,
+   "chance": 0.486
+  }
+ ],
+ "attempt": 1,
+ "passed": false,
+ "options": [
+  null,
+  "METHOD_LAB=Surface Mine,Stripped Out,Disturbed Ground",
+  "M_INDEX"
+ ]
+}
