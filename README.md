@@ -17,6 +17,9 @@ cannot: see [docs/negative-result.md](docs/negative-result.md). For a step-by-st
 account written for a general reader, see
 [docs/biondi-protocol-explained.pdf](docs/biondi-protocol-explained.pdf).
 
+A different and ordinary method does find voids that make the ground sink: many radar passes over years.
+A preset test over Germany's salt caverns passed on 24 December 2026 ([below](#salt-caverns-from-many-passes)).
+
 ## What can and cannot be reproduced
 
 The paper's images cannot be regenerated. Its inputs are COSMO-SkyMed Second Generation
@@ -414,6 +417,18 @@ A preset test of real motion failed ([docs/kilauea.md](docs/kilauea.md)). GPS re
 sinking at Kilauea in August 2025. The scored pair gave 0.15 of it, and a repeat gave 0.73 but missed the second
 pass rule. Weather delays of 10 to 20 mm across the frame are the likely reason.
 
+## Salt caverns, from many passes
+
+The first preset void test here to pass ([docs/caverns.md](docs/caverns.md)). It uses the vertical ground motion that
+Germany's BGR publishes from years of Sentinel-1 data, not the single-image chain.
+
+- 9 of 16 mapped cavern sites sink more than 95% of random places nearby. Chance gives about 1. Two halves of the
+  sites each pass alone (p = 6e-6 and 5e-6).
+- 2 of 10 stores in porous rock, with the same plant and no cavity, were flagged too. The caverns rank lower (p = 0.030).
+- Seven real cavern sites gave nothing. A void that does not move the surface stays invisible, and sinking ground alone does not prove a void.
+
+![caverns](experiments/out/caverns.png)
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -455,7 +470,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 41 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 45 tests, about ten seconds
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -482,6 +497,9 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/kilauea_fetch.py 0816 0819 0825 0820 0823    # 9 GB, about 25 minutes
 .venv/bin/python experiments/kilauea.py quiet           # then episode, during, skip19; a minute each. Needs USGS_13_n20w156.tif in data/dem
 .venv/bin/python experiments/kilauea_figure.py
+.venv/bin/python experiments/caverns.py develop         # Epe and Etzel; `score` refuses if caverns.json exists
+.venv/bin/python experiments/caverns_check.py
+.venv/bin/python experiments/caverns_figure.py
 ```
 
 ## Problems in the paper found while reading it
