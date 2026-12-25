@@ -54,3 +54,28 @@ Test 14, frozen 25 December 2026 after test 13 failed. The change was prompted b
 
 In the excluded area, with the known cavern stores left out, this rule gives 11 of 20, 4.3 expected. The mine map of Germany is on disk since test 13,
 but has only been compared with the first 20 picks. Leaving those out takes away the strongest mines, so this is the harder test.
+
+## Outcome, 25 December 2026
+
+**It failed, more narrowly.** 10 of 20 picks have a mapped mine within 5 km, which meets the second condition. But 6.8 were expected by chance
+(p = 0.068, where below 0.01 was needed). Frozen at 667bb60, picks at b5c3bfb, checked once.
+
+Looked at afterwards (`experiments/blind_after.py`):
+
+- **Eleven picks of the two searches lie near a named deep mine:** Holungen, Sollstedt, Auguste Victoria and Heinrich Robert in the first; Lohberg, Heiligenmuehle,
+  Salzdetfurth, Rossleben, Moltkeshall, Haus Aden and Asse II in the second. Distances are 0.4 to 4.2 km. Whether each mine causes the sinking was not checked.
+- **Some hits are weak.** At (52.268, 11.291) the only mapped mine within 5 km is one adit entrance.
+- **The strongest picks do better.** The first 10 give 8 hits, 4.6 expected, p = 0.014. The last 10 give 2 hits, 2.2 expected.
+- **The lead depends on the distance.** At 3 km there are 5 hits with 4.0 expected, at 7 km 10 with 9.5.
+- Both searches together, without the 14 lignite picks, give 14 of 26 with 9.2 expected, p = 0.024.
+
+## What it means
+
+Ranking the ground by how fast it sinks does lead to real mines, but not reliably enough to say that a given spot has a void under it. Two things limit the test:
+
+- **The motion does not name its cause.** Lignite pits took the first search. In the second, picks without a mapped mine were left over, some of them
+  in the Alpine foreland, and were not traced.
+- **The mine map is coarse.** It marks shafts, not workings, and in a mining district a random place is often near a shaft too. Outlines of the
+  workings would be a sharper answer key.
+
+All of Germany has now been used. A third try needs another country's data or another kind of evidence, such as the shape of the sinking or its change over time.
