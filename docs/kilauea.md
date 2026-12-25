@@ -1,5 +1,8 @@
 # Does a pair of scans recover a motion of known size? Kilauea, August 2025
 
+**It failed its preset rule on both pairs.** The motion does appear in the images, but on this volcano the weather is about as large,
+and one bad day was enough to cancel it. Details are under Outcome.
+
 Test 11 in [PREREG.md](../PREREG.md), bead bp-qiv.12. West Angelas showed that bare ground can be
 compared between two scans ([lock-on.md](lock-on.md)). It did not show that a real motion comes out
 at its real size. Episode 31 of the Kilauea summit eruption can: the ground sank and drew inward while GPS
@@ -49,3 +52,33 @@ again, and that will be said here.
 
 A pass means the processor measures real ground motion of a few centimetres. It would say nothing about
 voids that do not move the surface.
+
+## Outcome, 24 December 2026
+
+Everything above this heading except the bold opening paragraph is as frozen in f3b197b. Each pair was run once at that method.
+
+| Pair | Scale (0.5 to 1.5 needed) | Variance explained | Misplaced sources that did better (0 needed) | Verdict |
+|---|---|---|---|---|
+| episode | 0.15 | 4% | 16 of 36 | Fail |
+| during | 0.73 | 45% | 1 of 36 | Fail, on the second rule |
+| 16 to 25 August, chosen afterwards | 0.76 | 40% | 0 of 36 | Not a test |
+
+![GPS and radar](../experiments/out/kilauea.png)
+
+**Why `episode` failed (worked out afterwards).** The northern strips follow the GPS curve. The southern ones are flat where GPS
+says the ground moved by up to 50 mm. In the quiet pair the same southern strips have a false wave of the
+opposite shape. Both pairs use the scan of 19 August, once as the second scan and once as the first, so a
+weather pattern on that day would add motion to one and take it away from the other. Comparing 16 August with
+25 August directly leaves that scan out, and the motion comes back at 0.76. No weather data was checked.
+
+**What this supports.** Two independent pairs, from two directions, give about three quarters of the GPS motion. That is
+good evidence that the processor sees real motion. It is not a pass: one pair missed the rule and the other was chosen
+after the failure. The shortfall from 1 is within the error of a quarter seen in the quiet pair, and could also come from the simple source.
+
+**What went wrong in the plan.** The error from weather was estimated from one pair of days. 19 August was worse than that,
+and the plan had no way to notice a bad scan.
+
+**For voids.** A single pair cannot be trusted for motion spread over a kilometre or more unless it is well above
+20 mm. Small patches are a different matter, because this weather is smooth: West Angelas found 0.3 to 0.5 mm of scatter between a
+55 by 85 m patch and its surround, in a dry place. Several scans on each side of an event would average the weather down and
+expose a bad day, and a new test should require that.

@@ -410,6 +410,10 @@ position keep a median coherence of 0.49 to 0.54 over a desert mine for up to 20
 In a single scan, averaging the height curves of 9 x 9 neighbouring windows takes the Syrian scene from
 7 usable windows to 3,315 overlapping patches, with a median error of 7.5 m. Neither sees underground.
 
+A preset test of real motion failed ([docs/kilauea.md](docs/kilauea.md)). GPS recorded several centimetres of
+sinking at Kilauea in August 2025. The scored pair gave 0.15 of it, and a repeat gave 0.73 but missed the second
+pass rule. Weather delays of 10 to 20 mm across the frame are the likely reason.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -474,6 +478,10 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/height_pooling.py          # needs 12 GB of scratch space
 .venv/bin/python experiments/west_angelas.py /tmp/wa    # about 90 seconds, after a 1.5 GB download; the folder must exist
 .venv/bin/python experiments/west_angelas_figure.py /tmp/wa
+.venv/bin/python experiments/kilauea_gps.py             # GPS prediction, downloads 0.1 GB
+.venv/bin/python experiments/kilauea_fetch.py 0816 0819 0825 0820 0823    # 9 GB, about 25 minutes
+.venv/bin/python experiments/kilauea.py quiet           # then episode, during, skip19; a minute each. Needs USGS_13_n20w156.tif in data/dem
+.venv/bin/python experiments/kilauea_figure.py
 ```
 
 ## Problems in the paper found while reading it

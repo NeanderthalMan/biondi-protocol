@@ -127,5 +127,92 @@
    "variance_explained": 0.83,
    "moved_sources_explaining_more": 0
   }
+ },
+ "episode": {
+  "pattern": "episode",
+  "cells": 624,
+  "pieces": 17,
+  "coherence_10_50_90": [
+   0.038,
+   0.225,
+   0.499
+  ],
+  "floor_50_99": [
+   0.035,
+   0.091
+  ],
+  "predicted_mm": [
+   -54.8,
+   9.3
+  ],
+  "scale": 0.148,
+  "variance_explained": 0.04,
+  "residual_sd_mm": 4.3,
+  "moved_sources_explaining_more": 16,
+  "moved_sources": 36,
+  "moved_scales_5_50_95": [
+   -0.3,
+   0.07,
+   0.45
+  ],
+  "best_moved": 0.57
+ },
+ "skip19": {
+  "pattern": "skip19",
+  "cells": 538,
+  "pieces": 19,
+  "coherence_10_50_90": [
+   0.034,
+   0.192,
+   0.488
+  ],
+  "floor_50_99": [
+   0.035,
+   0.091
+  ],
+  "predicted_mm": [
+   -41.6,
+   6.9
+  ],
+  "scale": 0.756,
+  "variance_explained": 0.402,
+  "residual_sd_mm": 2.8,
+  "moved_sources_explaining_more": 0,
+  "moved_sources": 36,
+  "moved_scales_5_50_95": [
+   -0.81,
+   -0.01,
+   0.41
+  ],
+  "best_moved": 0.31
+ },
+ "during": {
+  "pattern": "during",
+  "cells": 428,
+  "pieces": 18,
+  "coherence_10_50_90": [
+   0.029,
+   0.138,
+   0.35
+  ],
+  "floor_50_99": [
+   0.035,
+   0.091
+  ],
+  "predicted_mm": [
+   -44.1,
+   12.2
+  ],
+  "scale": 0.729,
+  "variance_explained": 0.45,
+  "residual_sd_mm": 2.8,
+  "moved_sources_explaining_more": 1,
+  "moved_sources": 36,
+  "moved_scales_5_50_95": [
+   -0.68,
+   0.14,
+   0.6
+  ],
+  "best_moved": 0.512
  }
 }

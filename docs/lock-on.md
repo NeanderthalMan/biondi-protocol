@@ -42,7 +42,7 @@ Aligning these images took four corrections: a timing offset per scan, a rotatio
 pixels across the strip), a pixel-size difference (0.05% for 14 August), and a focus difference
 between scans. Leaving any out lowers coherence and can look like disturbed ground.
 
-Not shown yet: that a motion of known size is recovered. That is the Kilauea step of bp-qiv.12.
+A motion of known size was tried next, at Kilauea. The preset test failed, mostly because of weather: [kilauea.md](kilauea.md).
 
 ## Adding weak patches of one scan
 

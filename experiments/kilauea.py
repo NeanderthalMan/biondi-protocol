@@ -124,8 +124,13 @@ def fit(c, los):
     return s, float((x @ y) ** 2 / (x @ x) / (y @ y)), float(np.std(y - s * x))
 
 
+PAIRS = PAIRS | {"skip19": ("0816", "0825")}          # post hoc: leaves out the scan the first two pairs share
+
+
 def predicted(name, at, shift=(0, 0)):
     """East, north, up motion from GPS at (east, north) km, mm; with the source moved, for the null."""
+    if name == "skip19":
+        return predicted("quiet", at, shift) + predicted("episode", at, shift)
     j = json.loads((OUT / "kilauea_gps.json").read_text())
     p = np.array(j["episode" if name == "during" else name]["sources_1"]["p"])
     if name == "during":

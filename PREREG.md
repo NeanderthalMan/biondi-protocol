@@ -17,7 +17,7 @@ separates ground over a void from ground beside it, and repeats on a second date
 | 6 | Blind height test of `scan.heights` on two new sites (bp-ng9). `experiments/blind_height.py`, `blind_height_candidates.csv` | a1ffbd7 | Response to terrain p < 0.05 against displaced elevation models; 0.75 to 1.25 metres per metre; held-out error below the better of two guesses made without the scan. All three at a site in Syria (A) and one in Morocco (B). | the commit after a1ffbd7 | Fail: both sites had to pass. A: 13 usable cells, 100 needed. B: pass, 1.05 metres per metre, p = 0.012, error 9.7 m against 11.4 m. `docs/blind-height.md` |
 | 7 | Forward model: expected motion over a void against the detection floor. `docs/forward-model.md` | 9b5ef1c | Gate from the plan: stop if the signal is below any reachable floor on every candidate site. | 9b5ef1c | Passive voids: below the best-case floor by 1,000 to 100,000. Tunnels with traffic: below it by 1.4 to 14. |
 | 8 | Phase detector (bp-qiv.3) | 9b5ef1c | Planted 30 µm motion at 1 to 50 Hz found at 80% of sites with 5% false alarms, on two scenes. | | Not run. The plan stopped at the gate of test 7 on 2026-12-23; see `docs/negative-result.md`. Test 7 says 30 µm needs a point of about 51 dB. |
-| 11 | Motion of known size, Kilauea episode 31 (bp-qiv.12). Two scans compared; no void. `docs/kilauea.md`, `experiments/kilauea.py` | the commit that adds this row; GPS prediction 98a033d | Scale of the GPS motion between 0.5 and 1.5, and more variance explained than by any of 36 misplaced sources. Tests 9 and 10 are in open pull requests. | | Not yet scored. |
+| 11 | Motion of known size, Kilauea episode 31 (bp-qiv.12). Two scans compared; no void. `docs/kilauea.md`, `experiments/kilauea.py` | f3b197b; GPS prediction 98a033d | Scale of the GPS motion between 0.5 and 1.5, and more variance explained than by any of 36 misplaced sources. Tests 9 and 10 are in open pull requests. | the commit after f3b197b | Fail on both pairs. 19 to 25 August: scale 0.15, 16 of 36 better. 20 to 23 August: scale 0.73, 1 of 36 better, none allowed. |
 
 ## Post hoc
 
@@ -30,3 +30,5 @@ separates ground over a void from ground beside it, and repeats on a second date
   first; the history cannot show it.
 - Test 6, site A: at a correlation threshold of 0.12 instead of 0.22 it has 140 cells and follows
   the terrain (0.85 metres per metre, p = 0.011).
+- Test 11: 16 to 25 August, which leaves out the scan shared by the quiet pair and the failed one,
+  gives a scale of 0.76 with none of 36 better. It was chosen after the failure.

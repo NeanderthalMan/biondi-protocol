@@ -15,6 +15,9 @@ import gzip
 import json
 import pathlib
 import re
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
 import numpy as np
@@ -31,6 +34,27 @@ SCANS = {"0816": "CAPELLA_C13_SP_SLC_VV_20250816203133_20250816203212",
          "0823": "CAPELLA_C13_SP_SLC_VV_20250823082049_20250823082131"}
 PAIRS = {"quiet": ("0816", "0819"), "episode": ("0819", "0825"), "during": ("0820", "0823")}
 LAT0, LON0 = 19.409, -155.282
+
+
+def download():
+    """Station list, daily positions within about 20 km, and 2025's five-minute positions near the summit."""
+    GPS.mkdir(parents=True, exist_ok=True)
+    site = "https://geodesy.unr.edu/"
+    get = lambda path: urllib.request.urlopen(site + path, timeout=200).read()
+    rows = [l.split() for l in get("NGLStationPages/llh.out").decode().splitlines()]
+    rows = [(r[0], r[1], float(r[2]) + 360 * (float(r[2]) < -180), r[3]) for r in rows]
+    rows = [r for r in rows if 19.25 < float(r[1]) < 19.55 and -155.5 < r[2] < -155.05]
+
+    def one(name):
+        (GPS / f"{name}.tenv3").write_bytes(get(f"gps_timeseries/IGS20/tenv3/IGS20/{name}.tenv3"))
+        if name in "BYRL CRIM OUTL UWEV CNPK AHUP KOSM DVLT PUHI PUHR".split():
+            path = GPS / f"{name}.2025.kenv.zip"
+            path.write_bytes(get(f"gps_timeseries/IGS20/kenv/{name}/{path.name}"))
+            zipfile.ZipFile(path).extractall(GPS / f"k5_{name}")
+
+    with ThreadPoolExecutor(10) as ex:
+        list(ex.map(one, [r[0] for r in rows]))
+    (GPS / "wide.txt").write_text("".join(f"{r[0]} {r[1]} {r[2]} {r[3]}\n" for r in rows))
 
 
 def when(day):
@@ -130,6 +154,8 @@ def fit(e, n, d, s, sources=1):
 
 
 def main():
+    if not (GPS / "wide.txt").exists():
+        download()
     near = [l.split() for l in open(GPS / "wide.txt")]
     out = {}
     for pair in PAIRS:
