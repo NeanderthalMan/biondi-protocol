@@ -1,0 +1,79 @@
+{
+ "places": 6,
+ "mines_hit": 6,
+ "expected": 2.78,
+ "p": 0.003514311378658081,
+ "repeats": 3,
+ "rows": [
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1039",
+   "repeat": false,
+   "chance": 0.787
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1047",
+   "repeat": false,
+   "chance": 0.22
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1052",
+   "repeat": false,
+   "chance": 0.127
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1032",
+   "repeat": false,
+   "chance": 0.658
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1001",
+   "repeat": false,
+   "chance": 0.468
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1047",
+   "repeat": true,
+   "chance": 0.194
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1032",
+   "repeat": true,
+   "chance": 0.759
+  },
+  {
+   "metres": 0,
+   "hit": true,
+   "mine": "1039",
+   "repeat": true,
+   "chance": 0.744
+  },
+  {
+   "metres": 306,
+   "hit": true,
+   "mine": "1021",
+   "repeat": false,
+   "chance": 0.519
+  }
+ ],
+ "attempt": 1,
+ "passed": true,
+ "options": [
+  null,
+  "METHOD_LAB=Surface Mine,Stripped Out,Disturbed Ground",
+  "M_INDEX"
+ ]
+}
