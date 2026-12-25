@@ -18,7 +18,8 @@ account written for a general reader, see
 [docs/biondi-protocol-explained.pdf](docs/biondi-protocol-explained.pdf).
 
 A different and ordinary method does find voids that make the ground sink: many radar passes over years.
-A preset test over Germany's salt caverns passed on 24 December 2026 ([below](#salt-caverns-from-many-passes)).
+A preset test over Germany's salt caverns passed on 24 December 2026 ([below](#salt-caverns-from-many-passes)),
+and another over mapped potash mines in New Mexico on 25 December ([below](#mapped-mine-workings-from-many-passes)).
 
 ## What can and cannot be reproduced
 
@@ -433,6 +434,28 @@ Searching without knowing the sites did not pass ([docs/blind.md](docs/blind.md)
 Germany, 5 had a mapped mine within 5 km and 4.2 were expected; most were lignite pits. With pits and similar causes ruled out, 20 new
 picks gave 10 hits with 6.8 expected (p = 0.068). Several are at real deep mines, but sinking alone does not point reliably to a void.
 
+## Mapped mine workings, from many passes
+
+At Carlsbad, New Mexico, a preset test compared NASA's Sentinel-1 ground velocities with the government's outlines of the potash
+workings ([docs/carlsbad.md](docs/carlsbad.md)). It passed from both viewing directions. The mined ground sinks about 2 mm per year more
+than the ground beside it, more than at any of 2,000 wrong places, and the outline fits best exactly where the map puts it.
+The mines were already known to sink, so this shows that the motion follows the voids, not that unknown ones can be found.
+
+![carlsbad](experiments/out/carlsbad.png)
+
+## Collapsed mines, from two height surveys
+
+The first search here that finds underground workings without being told where they are ([docs/height-drop.md](docs/height-drop.md)). It is not
+radar. It subtracts an old public lidar height model from a newer one and lists ground that fell by 0.9 m or more, using no mine map.
+
+- **Exam:** a coalfield in southwest Pennsylvania, chosen by a separate referee and searched once. All 14 places listed were at longwall mines, and all 8
+  mines that counted were found, with 1.2 expected by chance (p = 1.3e-7).
+- **Flaw:** the session coordinating the work had read that region's mine map beforehand, though none of its heights. A clean second region is still needed.
+- **Limits:** it finds ground that fell in between the two surveys. It cannot see voids that still stand, and gives no depth or size. Settling fill, landslides
+  or pumping could fool it.
+
+![height exam](experiments/out/height_exam1.png)
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -474,7 +497,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 49 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 76 tests, about half a minute
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -504,6 +527,9 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/caverns.py develop         # Epe and Etzel; `score` refuses if caverns.json exists
 .venv/bin/python experiments/caverns_check.py
 .venv/bin/python experiments/caverns_figure.py
+.venv/bin/python experiments/carlsbad.py develop        # downloads 70 MB; the mine map is linked in docs/carlsbad.md. `score` refuses if carlsbad.json exists
+.venv/bin/python experiments/carlsbad_after.py          # then carlsbad_figure.py
+.venv/bin/python experiments/height_drop.py NAME WEST SOUTH EAST NORTH    # United States, two lidar surveys needed; then height_score.py
 ```
 
 ## Problems in the paper found while reading it

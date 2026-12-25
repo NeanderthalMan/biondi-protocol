@@ -1,0 +1,70 @@
+{
+ "options": {
+  "name": "west_illinois",
+  "map": "/Users/adammorgan/neadamthal.projects/biondi-protocol/.claude/worktrees/agent-a1169d908158595f4/data/team/outsider/dl/il/x/all_coal_mines_py.shp",
+  "mine": "M_INDEX",
+  "years": "OpenYear,AbdYear",
+  "covered": null,
+  "method": "METHOD_LAB=Mechanical Longwall,High Extraction Retreat",
+  "no_method": false,
+  "only": [],
+  "drop": [],
+  "since": [],
+  "until": [],
+  "attempt": 1
+ },
+ "hit_metres": 1000,
+ "outside_map": 0,
+ "counted_by": "mines by M_INDEX",
+ "mines by M_INDEX": {
+  "places": 0,
+  "mines_hit": 0,
+  "expected": 0.0,
+  "p": 1.0,
+  "repeats": 0,
+  "rows": []
+ },
+ "mines within 500 m joined": {
+  "places": 0,
+  "mines_hit": 0,
+  "expected": 0.0,
+  "p": 1.0,
+  "repeats": 0,
+  "rows": []
+ },
+ "passed": false,
+ "years": {
+  "flights": [
+   2014,
+   2021
+  ],
+  "before": {
+   "mines_in_reach": 7,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "during": {
+   "mines_in_reach": 0,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "after": {
+   "mines_in_reach": 0,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "unknown": {
+   "mines_in_reach": 0,
+   "places": 0,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  }
+ }
+}
