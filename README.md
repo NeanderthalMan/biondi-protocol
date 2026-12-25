@@ -429,6 +429,10 @@ Germany's BGR publishes from years of Sentinel-1 data, not the single-image chai
 
 ![caverns](experiments/out/caverns.png)
 
+Searching without knowing the sites did not pass ([docs/blind.md](docs/blind.md)). Of the 20 strongest sinking places in the rest of
+Germany, 5 had a mapped mine within 5 km and 4.2 were expected; most were lignite pits. With pits and similar causes ruled out, 20 new
+picks gave 10 hits with 6.8 expected (p = 0.068). Several are at real deep mines, but sinking alone does not point reliably to a void.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -470,7 +474,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 45 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 49 tests, about ten seconds
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
