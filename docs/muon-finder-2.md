@@ -42,3 +42,13 @@ It met the rule set beforehand: a clear rise in tunnels found beside a shaft, an
 - Weak rock can still pass for a tunnel.
 
 It needs a sealed test on maps nobody here has seen before any of this counts.
+
+## A second site was looked at and turned down
+
+The other open muon data over confirmed voids is from the [Esztramos mine](https://hdl.handle.net/21.15109/ARP/8T3GWW), Hungary (bp-qiv.42). A referee agent stopped before any map was downloaded. No finder was run.
+
+- **The four maps share one answer.** The detectors stand within about 45 m of each other. Turned together, even perfect candidates reach only p = 0.013. Turned separately, naming the biggest void alone would pass.
+- **The compass direction of the maps cannot be checked** from any published source.
+- **About 100 to 130 m of rock** lies above the detectors, by the referee's estimate. The finder was built for 15 to 80 m.
+
+A fair test needs maps from several separate places with different voids, a stated way of finding north, and an error for each direction. No open data found so far has that.

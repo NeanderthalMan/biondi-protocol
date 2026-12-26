@@ -76,7 +76,9 @@ So a stable, empty shaft can be found from the sky's own radiation by a program 
 
 - **It was an easy target.** The main shaft runs from the detector's level to the surface and is plain to the eye in all four maps.
 - **The key leans toward the shaft.** The referee placed the detectors partly by how well the predicted voids, the shaft above all, matched the measured maps. The small offsets, 0 to 1.5 degrees, are therefore not a measure of accuracy.
-- **p treats the maps as independent.** They share one laboratory and one shaft.
+- **p treats the maps as independent, and they are not.** They share one laboratory and one shaft. Turning all four together by one angle gives **p = 0.065**, not 0.0021 (`experiments/muon_joint_chance.py`, worked out afterwards).
+  Every turn that scores as well lies within about 23 degrees of the true direction, so the finder did point the right way. But one wide shaft cannot give better odds than that.
+  By the frozen rule the test passed. By this fairer count it would not have, and the 0.0021 should not be quoted alone.
 - The freeze and the candidates are seconds apart in git. That the builder had not opened the maps rests on its own report.
 
 ### Looked at afterwards
