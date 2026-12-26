@@ -1,0 +1,137 @@
+{
+ "A": [
+  [
+   -0.1,
+   8.2
+  ],
+  [
+   20.4,
+   -11.9
+  ]
+ ],
+ "B": [
+  [
+   -20.1,
+   0.2
+  ]
+ ],
+ "C": [
+  [
+   -8.4,
+   8.3
+  ]
+ ],
+ "D": [
+  [
+   11.8,
+   20.0
+  ]
+ ],
+ "details": {
+  "maps": {
+   "A": {
+    "candidates": [
+     {
+      "u": -0.1,
+      "v": 8.2,
+      "significance": 16.52,
+      "missing_rock_m": 4.18,
+      "joint_m": 2.52,
+      "shape": "round",
+      "bins": 21,
+      "extent": {
+       "long_deg": 8.7,
+       "short_deg": 8.7,
+       "direction_deg": 0.0
+      }
+     },
+     {
+      "u": 20.4,
+      "v": -11.9,
+      "significance": 10.59,
+      "missing_rock_m": 2.68,
+      "joint_m": 1.47,
+      "shape": "round",
+      "bins": 21,
+      "extent": {
+       "long_deg": 8.7,
+       "short_deg": 8.7,
+       "direction_deg": 90.0
+      }
+     }
+    ],
+    "bins": 1790,
+    "sha256": "f51cf804320f6048475a66928392181b00bbace471836d69771b1aa3edca30ab"
+   },
+   "B": {
+    "candidates": [
+     {
+      "u": -20.1,
+      "v": 0.2,
+      "significance": 16.82,
+      "missing_rock_m": 2.8,
+      "joint_m": 1.52,
+      "shape": "short",
+      "bins": 102,
+      "extent": {
+       "long_deg": 34.0,
+       "short_deg": 11.2,
+       "direction_deg": 58.7
+      }
+     }
+    ],
+    "bins": 1767,
+    "sha256": "69b0702c19cb37393d1ef4ca61e0cb7059b54dd8e2132c80e034363478ffc84a"
+   },
+   "C": {
+    "candidates": [
+     {
+      "u": -8.4,
+      "v": 8.3,
+      "significance": 18.64,
+      "missing_rock_m": 4.67,
+      "joint_m": 2.68,
+      "shape": "round",
+      "bins": 21,
+      "extent": {
+       "long_deg": 8.7,
+       "short_deg": 8.7,
+       "direction_deg": 0.0
+      }
+     }
+    ],
+    "bins": 1778,
+    "sha256": "1eea17a7e06501b998aba360a4db8970c94a2a562d9a7067d1c6ab88a84f36f1"
+   },
+   "D": {
+    "candidates": [
+     {
+      "u": 11.8,
+      "v": 20.0,
+      "significance": 12.53,
+      "missing_rock_m": 3.29,
+      "joint_m": 2.66,
+      "shape": "round",
+      "bins": 21,
+      "extent": {
+       "long_deg": 8.7,
+       "short_deg": 8.7,
+       "direction_deg": 0.0
+      }
+     }
+    ],
+    "bins": 2167,
+    "sha256": "127a680ada7f3d2def0e26e34a5772fd9f6ba4e6be10db083d99f3b87586e833"
+   }
+  },
+  "settings": {
+   "z_min": 6.5,
+   "metres_min": 1.2,
+   "max_candidates": 5,
+   "max_zenith": 60.0,
+   "edge_margin": 5.0,
+   "steps": 12
+  },
+  "finder_sha256": "c59e008baeedf668eb8500f9e09ca1dcc5413105863c16e91dff2f775b63f766"
+ }
+}

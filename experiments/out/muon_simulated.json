@@ -1,0 +1,341 @@
+{
+ "settings": {
+  "z_min": 6.5,
+  "metres_min": 1.2,
+  "max_candidates": 5,
+  "max_zenith": 60.0,
+  "edge_margin": 5.0,
+  "steps": 12
+ },
+ "first_seed": 1000000,
+ "voids": {
+  "all": {
+   "maps": 240,
+   "candidates_per_map": 1.304,
+   "hits_per_map": 1.179,
+   "false_per_map": 0.004,
+   "maps_with_a_false_alarm": 0.004,
+   "visible_voids_per_map": 2.658,
+   "blind_guess_hit_rate": 0.332,
+   "maps_with_a_hit": 0.817,
+   "by_bins": {
+    "1-20": {
+     "voids": 27,
+     "found": 0.074
+    },
+    "20-60": {
+     "voids": 91,
+     "found": 0.462
+    },
+    "60-150": {
+     "voids": 202,
+     "found": 0.47
+    },
+    "150-400": {
+     "voids": 218,
+     "found": 0.477
+    },
+    "400-9999": {
+     "voids": 100,
+     "found": 0.4
+    }
+   },
+   "by_missing_metres": {
+    "0-1": {
+     "voids": 7,
+     "found": 0.0
+    },
+    "1-1.5": {
+     "voids": 37,
+     "found": 0.081
+    },
+    "1.5-2.5": {
+     "voids": 300,
+     "found": 0.357
+    },
+    "2.5-4": {
+     "voids": 233,
+     "found": 0.562
+    },
+    "4-99": {
+     "voids": 61,
+     "found": 0.689
+    }
+   },
+   "by_height_above_detector_m": {
+    "0-6": {
+     "voids": 69,
+     "found": 0.333
+    },
+    "6-12": {
+     "voids": 265,
+     "found": 0.43
+    },
+    "12-18": {
+     "voids": 153,
+     "found": 0.503
+    },
+    "18-40": {
+     "voids": 151,
+     "found": 0.457
+    }
+   },
+   "by_kind": {
+    "tunnel": {
+     "voids": 327,
+     "found": 0.37
+    },
+    "chamber": {
+     "voids": 226,
+     "found": 0.469
+    },
+    "shaft": {
+     "voids": 85,
+     "found": 0.659
+    }
+   }
+  },
+  "A": {
+   "maps": 60,
+   "candidates_per_map": 1.5,
+   "hits_per_map": 1.3,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0,
+   "visible_voids_per_map": 2.733,
+   "blind_guess_hit_rate": 0.316,
+   "maps_with_a_hit": 0.883
+  },
+  "B": {
+   "maps": 60,
+   "candidates_per_map": 1.1,
+   "hits_per_map": 1.033,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0,
+   "visible_voids_per_map": 2.7,
+   "blind_guess_hit_rate": 0.407,
+   "maps_with_a_hit": 0.783
+  },
+  "C": {
+   "maps": 60,
+   "candidates_per_map": 1.383,
+   "hits_per_map": 1.25,
+   "false_per_map": 0.017,
+   "maps_with_a_false_alarm": 0.017,
+   "visible_voids_per_map": 2.733,
+   "blind_guess_hit_rate": 0.336,
+   "maps_with_a_hit": 0.817
+  },
+  "D": {
+   "maps": 60,
+   "candidates_per_map": 1.233,
+   "hits_per_map": 1.133,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0,
+   "visible_voids_per_map": 2.467,
+   "blind_guess_hit_rate": 0.27,
+   "maps_with_a_hit": 0.783
+  }
+ },
+ "no_voids": {
+  "all": {
+   "maps": 240,
+   "candidates_per_map": 0.0,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0
+  },
+  "A": {
+   "maps": 60,
+   "candidates_per_map": 0.0,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0
+  },
+  "B": {
+   "maps": 60,
+   "candidates_per_map": 0.0,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0
+  },
+  "C": {
+   "maps": 60,
+   "candidates_per_map": 0.0,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0
+  },
+  "D": {
+   "maps": 60,
+   "candidates_per_map": 0.0,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.0,
+   "maps_with_a_false_alarm": 0.0
+  }
+ },
+ "voids_stress_x2": {
+  "all": {
+   "maps": 240,
+   "candidates_per_map": 1.479,
+   "hits_per_map": 1.258,
+   "false_per_map": 0.096,
+   "maps_with_a_false_alarm": 0.092,
+   "visible_voids_per_map": 2.679,
+   "blind_guess_hit_rate": 0.346,
+   "maps_with_a_hit": 0.829,
+   "by_bins": {
+    "1-20": {
+     "voids": 40,
+     "found": 0.175
+    },
+    "20-60": {
+     "voids": 88,
+     "found": 0.466
+    },
+    "60-150": {
+     "voids": 174,
+     "found": 0.477
+    },
+    "150-400": {
+     "voids": 244,
+     "found": 0.525
+    },
+    "400-9999": {
+     "voids": 97,
+     "found": 0.443
+    }
+   },
+   "by_missing_metres": {
+    "0-1": {
+     "voids": 5,
+     "found": 0.0
+    },
+    "1-1.5": {
+     "voids": 32,
+     "found": 0.125
+    },
+    "1.5-2.5": {
+     "voids": 317,
+     "found": 0.363
+    },
+    "2.5-4": {
+     "voids": 232,
+     "found": 0.634
+    },
+    "4-99": {
+     "voids": 57,
+     "found": 0.632
+    }
+   },
+   "by_height_above_detector_m": {
+    "0-6": {
+     "voids": 85,
+     "found": 0.306
+    },
+    "6-12": {
+     "voids": 245,
+     "found": 0.506
+    },
+    "12-18": {
+     "voids": 164,
+     "found": 0.555
+    },
+    "18-40": {
+     "voids": 149,
+     "found": 0.409
+    }
+   },
+   "by_kind": {
+    "tunnel": {
+     "voids": 314,
+     "found": 0.424
+    },
+    "chamber": {
+     "voids": 230,
+     "found": 0.535
+    },
+    "shaft": {
+     "voids": 99,
+     "found": 0.465
+    }
+   }
+  },
+  "A": {
+   "maps": 60,
+   "candidates_per_map": 1.333,
+   "hits_per_map": 1.233,
+   "false_per_map": 0.05,
+   "maps_with_a_false_alarm": 0.05,
+   "visible_voids_per_map": 2.583,
+   "blind_guess_hit_rate": 0.306,
+   "maps_with_a_hit": 0.867
+  },
+  "B": {
+   "maps": 60,
+   "candidates_per_map": 1.867,
+   "hits_per_map": 1.567,
+   "false_per_map": 0.133,
+   "maps_with_a_false_alarm": 0.133,
+   "visible_voids_per_map": 2.933,
+   "blind_guess_hit_rate": 0.477,
+   "maps_with_a_hit": 0.967
+  },
+  "C": {
+   "maps": 60,
+   "candidates_per_map": 1.383,
+   "hits_per_map": 1.15,
+   "false_per_map": 0.117,
+   "maps_with_a_false_alarm": 0.1,
+   "visible_voids_per_map": 2.483,
+   "blind_guess_hit_rate": 0.298,
+   "maps_with_a_hit": 0.717
+  },
+  "D": {
+   "maps": 60,
+   "candidates_per_map": 1.333,
+   "hits_per_map": 1.083,
+   "false_per_map": 0.083,
+   "maps_with_a_false_alarm": 0.083,
+   "visible_voids_per_map": 2.717,
+   "blind_guess_hit_rate": 0.302,
+   "maps_with_a_hit": 0.767
+  }
+ },
+ "no_voids_stress_x2": {
+  "all": {
+   "maps": 240,
+   "candidates_per_map": 0.25,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.25,
+   "maps_with_a_false_alarm": 0.2
+  },
+  "A": {
+   "maps": 60,
+   "candidates_per_map": 0.133,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.133,
+   "maps_with_a_false_alarm": 0.133
+  },
+  "B": {
+   "maps": 60,
+   "candidates_per_map": 0.35,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.35,
+   "maps_with_a_false_alarm": 0.283
+  },
+  "C": {
+   "maps": 60,
+   "candidates_per_map": 0.2,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.2,
+   "maps_with_a_false_alarm": 0.167
+  },
+  "D": {
+   "maps": 60,
+   "candidates_per_map": 0.317,
+   "hits_per_map": 0.0,
+   "false_per_map": 0.317,
+   "maps_with_a_false_alarm": 0.217
+  }
+ }
+}
