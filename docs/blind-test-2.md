@@ -1,6 +1,6 @@
 # Second sealed test of the height-drop rule: design
 
-**Reviewed once and changed; not frozen. No region has been chosen.** Bead bp-qiv.35.
+**Reviewed three times; the reviewer calls it fit to freeze. Not frozen yet. No region has been chosen.** Bead bp-qiv.35.
 
 ## The question
 
@@ -47,15 +47,18 @@ The quiet region is new. The first exam's coalfield held none of the look-alikes
 
 1. **The referee** is a fresh session, given only this document and the list of regions not allowed. It lists every region that meets the conditions, from
    survey dates, map fields and mine counts. It opens no heights. It checks the list against the logs of what earlier sessions opened and removes any region on them.
-   It needs at least 4 of each kind; with fewer it stops and says only that.
-2. It writes one sealed file: the numbered list, the boxes, the map files with their hashes, the exact scorer command for every region (with `--attempt 2`,
-   `--method`, `--mine`, `--years`, and `--from` and `--to` set to the two flights), the look-alike maps, a named public random source with a time in the future, and the formula from
-   its number to a region. It publishes the file's SHA-256 and the two list lengths, **before that time**.
+   It needs at least 4 of each kind, each in a different coalfield or district and none overlapping; with fewer it stops and says only that.
+2. It writes one sealed file: the numbered list, the boxes, the map files with their hashes, the exact scorer command for every region, one file of look-alikes for every region, a named public random source with a time in the future, and the formula from
+   its number to a region, and 32 random characters so that the hash cannot be tested against guesses. It publishes the file's SHA-256 and the two list lengths, **before that time**.
+   - **Scorer command:** `--attempt 2`, `--method`, `--mine` and `--years`, with `--from` on the field of the last year worked (the year of the older flight) and `--to` on the field of the first year worked
+     (the year of the newer flight). An outline with an unknown year is dropped by the scorer, so mines still open and without a closing year get the newer flight's year in a copy of the map, which is sealed too.
+   - **Look-alikes:** pits, spoil, slides and pumping areas that were active between the flights, from named public layers with their filters written down. The shafts, refuse and yards of the counted mines themselves are
+     left out. Nothing may be added after the picks are seen.
 3. When the source publishes, the referee takes the two regions the formula gives. The number is published at once; the file is published after scoring.
 4. **The runner**, a second fresh session, gets the two boxes in random order without being told which is which. In a private clone it runs `height_drop.py` once on each and commits the
    picks there. The coordinator sees nothing until step 6.
-5. The referee runs the sealed scorer command once on the mined region, and commits its output even if it refuses. Then it marks every hit that lies within 300 m of a look-alike active between
-   the flights, on the maps named in the sealed file, and runs `height_strike.py` with those numbers.
+5. The referee runs the sealed scorer command once on the mined region, and commits its output even if it refuses. Then it runs
+   `height_strike.py` with the sealed file of look-alikes, which turns every hit within 300 m of one into a miss.
 6. Picks, scores and the sealed file are published together, whatever they say.
 
 If a program crashes, the runner reports the error message without place names or coordinates. After a fix, both regions are run again from the start.
@@ -69,7 +72,8 @@ All of these:
 2. **Quiet region:** at most 1 place listed.
 
 An empty list on the mined region is a fail. If the scorer refuses because there are too few mines or too much mined ground, no pick has been judged. The referee then takes the next region by the
-formula and the attempt stays 2. After two refusals the test is void.
+formula and the attempt stays 2. The same goes for a region
+where under 6,000 km² turns out to be searchable, whatever it lists. After two such regions of one kind the test is void.
 
 ## What the numbers can and cannot show
 

@@ -1,8 +1,13 @@
 {
  "quiet": {
-  "places": 130,
-  "found": 0,
-  "below_005": 2
+  "pieces": 391,
+  "candidates": 0,
+  "below_005": 10
+ },
+ "quiet, outline known": {
+  "pieces": 391,
+  "candidates": 0,
+  "below_005": 8
  },
  "patches": {
   "0.2 mm, 2 Hz": {

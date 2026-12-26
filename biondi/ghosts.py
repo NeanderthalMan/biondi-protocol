@@ -11,10 +11,14 @@ seconds-per-hertz to either side, in opposite phase. `spectra` measures them in 
 
 Both return a motion channel and a still channel with equal power when nothing moves. `verdict` swaps
 the channels at random to get p, which assumes that the phase between a point and its still neighbour is random
-from place to place. Two things break that, and `detect` checks for both:
+from place to place. Two things break that:
 
-  even spacing      a still row of posts or railings whose spacing equals the ghost distance (`spacing`)
-  the whole scene   the radar or its timing shakes, not the ground: the rate is there in distant ground too (`elsewhere`)
+  even spacing      a still row of posts whose spacing equals the ghost distance. One scan cannot tell it from motion, because
+                    strong motion makes evenly spaced copies too. `spacing` only warns.
+  the whole scene   the radar or its timing shakes, not the ground. The rate is then in distant ground too (`elsewhere`).
+
+So one scan gives a candidate at most. `confirmed` needs the same rate in a second scan whose ghosts move a different distance
+on the ground per hertz: the false rate of a row of posts changes with that distance and a real one does not.
 
 x is a complex image (range, azimuth), t the slow time in seconds of each
 azimuth frequency in numpy.fft order.
@@ -23,7 +27,6 @@ import numpy as np
 from scipy import fft
 from scipy.ndimage import uniform_filter
 
-EVEN = .5                                                   # excess share of bright points with a partner that counts as even spacing
 EDGE = .40                                                  # cycles per pixel used either side of the band centre
 
 
@@ -40,9 +43,9 @@ def per_hertz(t):
 
 
 def spacing(x, lag):
-    """Are the bright points of any row evenly spaced at `lag` pixels? Share of them with a partner there, less the
-    share at nearby distances, greatest over rows. A partner is at least 0.35 times as bright: a ghost never is,
-    whatever the motion, because J1 squared stays below 0.34.
+    """Warning sign, 0 to 1: are the bright points of some row evenly spaced at `lag` pixels? The share of them with a partner
+    there at least 0.35 times as bright, less the share at nearby distances, greatest over rows. On quiet land in Cairo it
+    stays under 0.5 at 98 percent of places. Other bright points in the row hide a real row of posts, and real motion raises it, so it decides nothing.
     """
     v, lag = uniform_filter(np.abs(x) ** 2, (1, 3)), abs(int(round(lag)))
     near = [k for k in range(lag - 16, lag + 17) if abs(k - lag) >= 6 and k > 5]
@@ -121,21 +124,52 @@ def at_rate(g, i, draws=2000, seed=0):
     return float((1 + (b.sum() + swap @ (a - b) >= a.sum()).sum()) / (1 + draws))
 
 
-def detect(x, t, rates, wavelength, limit=.002, elsewhere=(), **how):
-    """Both ways of looking. Found needs all of: p < limit / 2, because there are two ways; p < 0.05 in each half of the
-    scan; no even spacing at the ghost distance; and p >= 0.05 at that rate in every piece of `elsewhere`, images of
-    ground far away in the same scan. Without `elsewhere` a find may be the radar's own motion.
+def shared(way, rate, mm, t, rates, wavelength, elsewhere, **how):
+    """Is the rate in distant ground too? True, False, or None if no piece there could have shown it.
+
+    A piece counts only if the measured motion, planted in all of it, comes out at p < 0.05 divided by the number of pieces. Plain ground often cannot show it.
     """
+    near = [f for f in rates if abs(f - rate) < 1]
+    i, able, limit = near.index(rate), 0, .05 / len(elsewhere)
+    for y in elsewhere:
+        if at_rate(spectra(y, t, near, **how)[way], i) < limit:
+            return True
+        able += at_rate(spectra(move(y, t, wavelength, max(mm, .05) * 1e-3, rate), t, near, **how)[way], i) < limit
+    return False if able else None
+
+
+def detect(x, t, rates, wavelength, limit=.002, elsewhere=(), **how):
+    """Both ways of looking. A candidate needs p < limit / 2, because there are two ways, p < 0.05 in each half of the scan,
+    and must not be `shared` with distant ground, given as images in `elsewhere`. shared None means not known.
+    """
+    rates = [float(f) for f in rates]
     out = {k: verdict(g, rates, wavelength) for k, g in spectra(x, t, rates, **how).items()}
+    size = {k: v for k, v in how.items() if k != "moving"}
     for k, v in out.items():
         v["passes"] = v["p"] < limit / 2 and max(v["half_p"]) < .05
-        v["spacing"] = v["shared"] = None
-        if v["passes"]:
-            v["spacing"] = spacing(x, v["rate_hz"] * per_hertz(t))
-            v["shared"] = any(at_rate(spectra(y, t, [f for f in rates if abs(f - v["rate_hz"]) < 1])[k],
-                                      [f for f in rates if abs(f - v["rate_hz"]) < 1].index(v["rate_hz"])) < .05 for y in elsewhere)
-        v["found"] = bool(v["passes"] and v["spacing"] < EVEN and not v["shared"])
-    return out | {"found": any(v["found"] for v in out.values())}
+        v["spacing"] = spacing(x, v["rate_hz"] * per_hertz(t)) if v["passes"] else None
+        v["shared"] = shared(k, v["rate_hz"], v["size_mm"], t, rates, wavelength, elsewhere, **size) if v["passes"] and elsewhere else None
+        v["candidate"] = bool(v["passes"] and not v["shared"])
+    return out | {"candidate": any(v["candidate"] for v in out.values()), "per_hertz": float(per_hertz(t))}
+
+
+def confirmed(one, two, pixels, step):
+    """The rate that two scans of the same place agree on within `step` hertz, or None. `one` and `two` come from `detect`,
+    `pixels` holds their azimuth pixel sizes in metres.
+
+    Both must have been checked against distant ground that could show the rate: shared False, not None. A still row of posts
+    has a fixed spacing in metres and gives false rates at that spacing and its multiples. If the ghost distances
+    in metres per hertz are such that posts could agree in both scans, up to 4 spacings, this raises ValueError.
+    """
+    ratio = abs(one["per_hertz"] * pixels[0] / (two["per_hertz"] * pixels[1]))
+    for k in ("apart", "together"):
+        a, b = one[k], two[k]
+        if a["candidate"] and b["candidate"] and a["shared"] is False and b["shared"] is False and abs(a["rate_hz"] - b["rate_hz"]) <= step:
+            f = (a["rate_hz"] + b["rate_hz"]) / 2
+            if any(abs(f * ratio * n / m - f) <= 2 * step for m in range(1, 5) for n in range(1, 5)):
+                raise ValueError("the two scans cannot tell motion from even spacing at this rate")
+            return f
+    return None
 
 
 def move(x, t, wavelength, amp, rate, where=None, phase=1., wander=0., seed=0):

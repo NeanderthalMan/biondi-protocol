@@ -1,3 +1,8 @@
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "experiments"))
+
 from experiments.height_strike import struck
 
 
