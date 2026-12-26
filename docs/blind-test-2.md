@@ -1,6 +1,6 @@
 # Second sealed test of the height-drop rule: design
 
-**Reviewed three times; the reviewer calls it fit to freeze. Not frozen yet. No region has been chosen.** Bead bp-qiv.35.
+**Frozen 25 December 2026, test 21 in [PREREG.md](../PREREG.md), bead bp-qiv.35.** No region had been chosen. An independent reviewer went through it three times.
 
 ## The question
 
@@ -26,7 +26,8 @@ tools for now.
 
 ## What is frozen
 
-- `height_fetch.py`, `height_drop.py`, `height_score.py` and `giza_heights.py`, which they import, as at d320c41, and the versions of the Python packages.
+- `height_fetch.py`, `height_drop.py`, `height_score.py` and `giza_heights.py`, which they import, as at d320c41, and the versions of the Python packages
+  (Python 3.14.0, numpy 2.4.6, scipy 1.17.1, shapely 2.2.0, pyproj 3.8.0, rasterio 1.5.2, pillow 12.2.0).
 - `height_strike.py`, which applies the look-alike check below to the scorer's output.
 - USGS replaces its files now and then. The runner saves the names of the editions used.
 
