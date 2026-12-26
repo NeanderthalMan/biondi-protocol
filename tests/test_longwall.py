@@ -72,3 +72,17 @@ def test_too_few_controls_gives_no_result_and_gaps_are_rejected():
     base = np.full((3,) + east.shape, np.nan)
     m = longwall.rect_mask(east, north, (770800, 6610800), 0.0, (0, 400), 150)
     assert longwall.area_stats(base, base, m) is None
+
+
+def test_the_second_mine_keeps_the_rules_of_the_first():
+    import json
+    import pathlib
+    d = pathlib.Path(__file__).parent.parent / "experiments" / "longwall"
+    a, b = (json.loads((d / f"{s}.json").read_text()) for s in ("narrabri", "ulan"))
+    assert all(a[k] == b[k] for k in ("alpha", "along_m", "job", "polarization"))
+    assert all(a["controls"][k] == b["controls"][k] for k in a["controls"] if k != "exclude_box")
+    from datetime import date
+    for c in (a, b):
+        for k in ("base_dates", "mine_dates"):
+            t = [date.fromisoformat(x) for x in c[k]]
+            assert len(t) == 15 and all((y - x).days == 12 for x, y in zip(t, t[1:]))
