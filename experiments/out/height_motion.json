@@ -1,0 +1,87 @@
+{
+ "asc": {
+  "valid_in_box": 0.073,
+  "tiles_served": 238,
+  "picks": [
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.02
+   ],
+   [
+    null,
+    0.01
+   ],
+   [
+    0.0,
+    0.17
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.01
+   ]
+  ],
+  "random_usable": 160,
+  "random_percentiles": [
+   -5.98,
+   -2.84,
+   0.0,
+   1.88
+  ]
+ },
+ "desc": {
+  "valid_in_box": 0.0,
+  "tiles_served": 0,
+  "picks": [
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ],
+   [
+    null,
+    0.0
+   ]
+  ],
+  "random_usable": 0,
+  "random_percentiles": []
+ }
+}
