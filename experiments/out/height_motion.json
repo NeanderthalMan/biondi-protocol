@@ -1,6 +1,7 @@
 {
  "asc": {
-  "valid": 0.06769048867105436,
+  "valid_in_box": 0.073,
+  "tiles_served": 238,
   "picks": [
    [
     null,
@@ -44,7 +45,8 @@
   ]
  },
  "desc": {
-  "valid": 0.0,
+  "valid_in_box": 0.0,
+  "tiles_served": 0,
   "picks": [
    [
     null,

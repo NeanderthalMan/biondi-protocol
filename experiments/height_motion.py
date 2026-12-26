@@ -24,7 +24,8 @@ for way in ("asc", "desc"):
     except OSError as err:
         print(way, err)
         continue
-    print(way, v.shape, "valid share", np.isfinite(v).mean().round(3))
+    (top, left), (low, right) = ((int(a) for a in opera.pixel(*q)) for q in ((n, w), (s, e)))
+    share = float(np.isfinite(v[top - 256 * r0:low - 256 * r0, left - 256 * c0:right - 256 * c0]).mean())
     yy, xx = np.mgrid[-int(4000 / M):int(4000 / M) + 1, -int(4000 / M):int(4000 / M) + 1]
     far = np.hypot(yy, xx) * M
 
@@ -40,7 +41,7 @@ for way in ("asc", "desc"):
     picks = [look(p["lat"], p["lon"]) for p in d["picks"]]
     rand = np.array([look(rng.uniform(s, n), rng.uniform(w, e)) for _ in range(400)])
     ok = rand[np.isfinite(rand[:, 0]), 0]
-    out[way] = dict(valid=float(np.isfinite(v).mean()), picks=[[None if np.isnan(x) else round(float(x), 2) for x in p] for p in picks],
+    out[way] = dict(valid_in_box=round(share, 3), tiles_served=sum(opera.fetch(way, x, y).stat().st_size > 0 for y in range(r0, r1 + 1) for x in range(c0, c1 + 1)), picks=[[None if np.isnan(x) else round(float(x), 2) for x in p] for p in picks],
                     random_usable=len(ok), random_percentiles=np.percentile(ok, [1, 5, 50, 95]).round(2).tolist() if len(ok) else [])
     print(json.dumps(out[way]))
 (OUT / "height_motion.json").write_text(json.dumps(out, indent=1) + "\n")

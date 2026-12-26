@@ -1,6 +1,6 @@
 # Second sealed test of the height-drop rule: design
 
-**Draft for review. Nothing is frozen and no region has been chosen.** Bead bp-qiv.35.
+**Reviewed once and changed; not frozen. No region has been chosen.** Bead bp-qiv.35.
 
 ## The question
 
@@ -15,58 +15,71 @@ it does not use a satellite: the heights come from aircraft.
 
 The plan was to combine sinking rate, bowl shape and height change. Three results from ground already open speak against it:
 
-- **Satellite sinking rate has no data where the height rule works.** In south Illinois NASA's product has a value on 7 percent of the ground from
-  ascending passes and none from descending. At the 8 places the height rule listed, at most 17 percent of the ground within 500 m
-  has a value, and 6 of the 8 have 1 percent or less (`experiments/height_motion.py`).
-- **Bowl shape does not separate causes well.** In the Permian Basin and Germany it told mines from other sinking only weakly (scouting, not a preset test).
-- **Old mines hardly move now.** The satellite search in southern Alberta hit 1 of 20, no better than chance.
+- **In south Illinois the satellite product has nothing to add.** NASA's product has a value on 7 percent of the ground from ascending passes, and no
+  tile was served for descending. Of the 8 places the height rule listed there, 7 have a value on 2 percent or less of the ground within 500 m and only one has enough to
+  compare with its surroundings (`experiments/height_motion.py`). Drier coalfields may do better; that was not tested.
+- **Bowl shape separates causes weakly.** That is from scouting in the Permian Basin and Germany, not a preset test.
+- **Old mines hardly move now.** Two looks with the satellite search in southern Alberta did no better than chance; the second hit 1 of 20.
 
 A new score would also have to be tuned again, and would start with no passes. So height and satellite motion stay separate
-tools. Motion suits dry, bare ground over slow-sinking salt or potash; height suits fast collapse in the United States.
+tools for now.
 
 ## What is frozen
 
-`height_fetch.py`, `height_drop.py` and `height_score.py` as at d320c41. They have not changed since. No threshold may be changed after this
-document is frozen. If a program crashes, only the crash may be fixed, the fix is logged, and no pick may be looked at first.
+- `height_fetch.py`, `height_drop.py`, `height_score.py` and `giza_heights.py`, which they import, as at d320c41, and the versions of the Python packages.
+- `height_strike.py`, which applies the look-alike check below to the scorer's output.
+- USGS replaces its files now and then. The runner saves the names of the editions used.
+
+No threshold may be changed after freezing.
 
 ## Two regions
 
 | | Mined region | Quiet region |
 |---|---|---|
-| Purpose | Does it find collapse? | Does it stay silent, or list false places? |
-| Must have | At least 5 separate mines worked by a collapsing method between the two flights, on a public map with method, year and mine name | No underground mine worked by a collapsing method since 5 years before the older flight. At least one surface coal pit of 1 km² or more, or a large landslide or pumping area |
-| Size | 1,500 to 9,000 km², two lidar surveys on at least 80 percent | 3,000 to 9,000 km², same |
+| Purpose | Does it find collapse? | Does it stay silent where the ground changes for other reasons? |
+| Must have | At least 5 separate mines worked by a collapsing method **between the two flights**, on a public map with method, year and mine name, on under 15 percent of the ground | No mine worked by a collapsing method from 5 years before the older flight onwards. At least 5 separate look-alikes that changed between the flights: pits, spoil, slides, or sinking from pumping |
+| Both | Box of 7,500 to 10,000 km² with two lidar surveys on at least 85 percent, so at least 6,000 km² can be searched. A public map of surface mines | The same |
 | Not allowed | Illinois, Indiana, Germany, Alberta, the Permian Basin, and the coalfield of the first exam across state lines | The same |
 
 The quiet region is new. The first exam's coalfield held none of the look-alikes that an earlier reviewer planted, so false alarms were not tested.
 
 ## Who does what
 
-1. **The referee** is a fresh session. It is not told what the coordinator or builders have opened beyond the list above. It lists every region that meets the
-   conditions, using only survey dates, the map's fields and mine counts. It opens no heights.
-2. It numbers the list and draws one region of each kind with a random number from a public source not yet published when the list is
-   fixed. It writes the list, the boxes, the maps and all scorer options to its sealed folder, and publishes only the SHA-256 of that file.
-3. The coordinator checks nothing except that the hash is committed. It does not ask which regions were listed.
-4. **The runner**, a second fresh session, gets only the two boxes, unlabelled and in random order. It runs `height_drop.py` once on each and commits the picks.
-5. The referee runs `height_score.py` once on the mined region with `--attempt 2`, and compares the quiet region's picks with maps of mines and pits.
-6. Anyone who knows one of the regions from earlier work says so before step 4, and the referee draws again.
+1. **The referee** is a fresh session, given only this document and the list of regions not allowed. It lists every region that meets the conditions, from
+   survey dates, map fields and mine counts. It opens no heights. It checks the list against the logs of what earlier sessions opened and removes any region on them.
+   It needs at least 4 of each kind; with fewer it stops and says only that.
+2. It writes one sealed file: the numbered list, the boxes, the map files with their hashes, the exact scorer command for every region (with `--attempt 2`,
+   `--method`, `--mine`, `--years`, and `--from` and `--to` set to the two flights), the look-alike maps, a named public random source with a time in the future, and the formula from
+   its number to a region. It publishes the file's SHA-256 and the two list lengths, **before that time**.
+3. When the source publishes, the referee takes the two regions the formula gives. The number is published at once; the file is published after scoring.
+4. **The runner**, a second fresh session, gets the two boxes in random order without being told which is which. In a private clone it runs `height_drop.py` once on each and commits the
+   picks there. The coordinator sees nothing until step 6.
+5. The referee runs the sealed scorer command once on the mined region, and commits its output even if it refuses. Then it marks every hit that lies within 300 m of a look-alike active between
+   the flights, on the maps named in the sealed file, and runs `height_strike.py` with those numbers.
+6. Picks, scores and the sealed file are published together, whatever they say.
+
+If a program crashes, the runner reports the error message without place names or coordinates. After a fix, both regions are run again from the start.
 
 ## Pass rule
 
 All of these:
 
-1. **Mined region:** the scorer's own rule. At least 3 separate mines hit, at least half of the separate places are hits, and p < 0.005 (0.01 divided by 2 attempts).
-2. **Quiet region:** at most 1 listed place per 3,000 km² searched, rounded down, that is not on a collapsing mine.
+1. **Mined region:** `height_strike.py` says passed. That needs at least 3 separate mines hit, hits on at least half of the separate places, and p < 0.005 (0.01 divided by 2 attempts), both before and after look-alikes are
+   struck.
+2. **Quiet region:** at most 1 place listed.
 
-If the scorer refuses the mined region for too few mines or too much mined ground, that region cannot answer. The referee draws once more
-and the attempt number goes to 3. An empty list on the mined region is a fail. Both results are published whatever they are.
+An empty list on the mined region is a fail. If the scorer refuses because there are too few mines or too much mined ground, no pick has been judged. The referee then takes the next region by the
+formula and the attempt stays 2. After two refusals the test is void.
 
-## What to expect
+## What the numbers can and cannot show
 
-- South Illinois: 5 of 5 mines worked between the flights. First exam: 8 of 8. Both are longwall fields with drops of about 1 to 2 m.
-- Indiana, 8,800 km²: 0 places under the frozen rule, but Indiana was used to set it.
-- Likely to fail on: thin seams, narrow panels, steep wooded ground, and survey pairs only a year or two apart. The referee must not avoid
-  regions for these reasons.
+- **Luck:** in the reviewer's simulation random picks never passed (150 runs). Picks on look-alikes that lie only within 2 km of mines passed 45 percent of the time under the old rule. That is why
+  hits on look-alikes are struck.
+- **Quiet region:** it is a check, not a measured false alarm rate. With 6,000 km² searched, a program that lists 0.8 false places per 1,000 km² would still pass 1 time in 20.
+- **It can fail although the method works.** With 3 hits of 3, the chance per pick must average under 0.17. With 3 of 5 it must be under 0.083. In south Illinois single picks had chances of 0.08 to 0.49.
+- South Illinois gave 5 of 5 mines worked between the flights, and the first exam 8 of 8. Both are longwall fields with drops of about 1 to 2 m. Indiana, 8,800 km², gave 0 places under the
+  final rule, but Indiana was used to set it.
+- **Likely to be missed:** thin seams, narrow panels, steep wooded ground, survey pairs only a year or two apart. The referee must not leave regions out for these reasons.
 
 ## After the test
 

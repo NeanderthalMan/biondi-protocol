@@ -1,6 +1,6 @@
 """What does the shared ghost detector find, for different shapes of motion planted on real ground?
 
-    PYTHONPATH=. python experiments/motion_shapes.py       # about 2 minutes on 5 cores
+    PYTHONPATH=. python experiments/motion_shapes.py       # about 5 minutes on 5 cores
 
 Ground: quiet land in the 35 s Capella scan of Cairo, pieces of 64 range by 2,048 azimuth pixels (16 by 86 m).
 """
@@ -47,22 +47,25 @@ def job(a):
     s = Scene(SCAN)
     x = s.chip(place[0], place[0] + ROWS, place[1], place[1] + COLS).astype(np.complex64)
     t = s.slow_time(np.clip(fft.fftfreq(COLS), -.45, .45))
-    if shape:
+    if amp:
         x = plant(x, t, s.wavelength, shape, amp, rate, seed)
-    d = ghosts.detect(x, t, RATES, s.wavelength, moving=BAND if "known" in shape else None, group=(5, 2) if "known" in shape else (1, 8))
-    right = {k: not shape or abs(d[k]["rate_hz"] - rate) < .1 for k in ("apart", "together")}
+    far = s.chip(place[0], place[0] + ROWS, (place[1] + 50000) % 100000, (place[1] + 50000) % 100000 + COLS).astype(np.complex64)
+    d = ghosts.detect(x, t, RATES, s.wavelength, elsewhere=[far], moving=BAND if "known" in shape else None, group=(5, 2) if "known" in shape else (1, 8))
+    right = {k: not amp or abs(d[k]["rate_hz"] - rate) < .1 for k in ("apart", "together")}
     return dict(shape=shape, mm=amp * 1e3, hz=rate, p=min(d["apart"]["p"], d["together"]["p"]), **{k: bool(d[k]["found"] and right[k]) for k in right})
 
 
 def main():
     land = [tuple(p) for p in MAP["land"] if 4000 < p[1] < 100000]
-    quiet, some = land[1::3], land[2::24]
-    todo = [(p, "", 0., 0., 0) for p in quiet] + [(p, s, a, f, i) for s in SHAPES for a in AMPS for f in TRY for i, p in enumerate(some)]
+    quiet, some = land, land[2::24]
+    todo = [(p, how, 0., 0., 0) for how in ("", "band, outline known") for p in quiet] + [(p, s, a, f, i) for s in SHAPES for a in AMPS for f in TRY for i, p in enumerate(some)]
     with concurrent.futures.ProcessPoolExecutor(5) as ex:
         got = list(ex.map(job, todo, chunksize=4))
-    still = [g for g in got if not g["shape"]]
-    out = {"quiet": dict(places=len(still), found=sum(g["apart"] or g["together"] for g in still), below_005=sum(g["p"] < .025 for g in still))}
-    print(out)
+    out = {}
+    for name, how in (("quiet", ""), ("quiet, outline known", "band, outline known")):
+        still = [g for g in got if g["shape"] == how and not g["mm"]]
+        out[name] = dict(pieces=len(still), found=sum(g["apart"] or g["together"] for g in still), below_005=sum(g["p"] < .025 for g in still))
+        print(name, out[name])
     for s in SHAPES:
         out[s] = {}
         for a in AMPS:

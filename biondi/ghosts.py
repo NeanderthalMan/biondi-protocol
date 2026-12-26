@@ -1,4 +1,4 @@
-"""The ghost detector: is the ground in a scan shaking at a steady rate, and how much?
+"""The ghost detector: does something in a scan shake at a steady rate, and how much?
 
 Motion A sin(2 pi f t) along the line of sight puts two faint ghosts of every point beside it, f
 seconds-per-hertz to either side, in opposite phase. `spectra` measures them in two ways:
@@ -10,19 +10,53 @@ seconds-per-hertz to either side, in opposite phase. `spectra` measures them in 
              the sign of the weight dropped. Featureless speckle moving as one piece cannot be seen by any method.
 
 Both return a motion channel and a still channel with equal power when nothing moves. `verdict` swaps
-the channels at random to get p. x is a complex image (range, azimuth), t the slow time in seconds of each
+the channels at random to get p, which assumes that the phase between a point and its still neighbour is random
+from place to place. Two things break that, and `detect` checks for both:
+
+  even spacing      a still row of posts or railings whose spacing equals the ghost distance (`spacing`)
+  the whole scene   the radar or its timing shakes, not the ground: the rate is there in distant ground too (`elsewhere`)
+
+x is a complex image (range, azimuth), t the slow time in seconds of each
 azimuth frequency in numpy.fft order.
 """
 import numpy as np
 from scipy import fft
 from scipy.ndimage import uniform_filter
 
+EVEN = .5                                                   # excess share of bright points with a partner that counts as even spacing
 EDGE = .40                                                  # cycles per pixel used either side of the band centre
 
 
 def _sum(v, box):
     r, c = v.shape[0] // box[0], v.shape[1] // box[1]
     return v[:r * box[0], :c * box[1]].reshape(r, box[0], c, box[1]).sum(axis=(1, 3))
+
+
+def per_hertz(t):
+    """Pixels a ghost moves per hertz, with its sign."""
+    nu = fft.fftfreq(len(t))
+    mid = np.abs(nu) < .1
+    return np.polyfit(nu[mid], t[mid], 1)[0]
+
+
+def spacing(x, lag):
+    """Are the bright points of any row evenly spaced at `lag` pixels? Share of them with a partner there, less the
+    share at nearby distances, greatest over rows. A partner is at least 0.35 times as bright: a ghost never is,
+    whatever the motion, because J1 squared stays below 0.34.
+    """
+    v, lag = uniform_filter(np.abs(x) ** 2, (1, 3)), abs(int(round(lag)))
+    near = [k for k in range(lag - 16, lag + 17) if abs(k - lag) >= 6 and k > 5]
+    best = 0.
+    for row in v:
+        at = np.flatnonzero(row > 8 * np.median(row))
+        if at.size < 12:
+            continue
+
+        def share(k):
+            some = [np.where((at + e >= 0) & (at + e < row.size), row[np.clip(at + e, 0, row.size - 1)], 0) for e in (-k, k)]
+            return (np.maximum(*some) >= .35 * row[at]).mean()
+        best = max(best, max(share(k) for k in range(lag - 2, lag + 3)) - float(np.mean([share(k) for k in near])))
+    return best
 
 
 def spectra(x, t, rates, box=(12, 32), group=(1, 8), edge=EDGE, moving=None):
@@ -36,9 +70,7 @@ def spectra(x, t, rates, box=(12, 32), group=(1, 8), edge=EDGE, moving=None):
     big = box[0] * group[0], box[1] * group[1]
     out = {"apart": [], "together": []}
     m = np.ones(x.shape, np.float32) if moving is None else np.asarray(moving, np.float32)
-    order = np.argsort(nu)
-    mid = np.abs(nu[order]) < .1
-    shift = np.polyfit(nu[order][mid], t[order][mid], 1)[0]             # pixels a ghost moves per hertz
+    shift = per_hertz(t)
     for s in (-1, 1):
         win = np.where((s * nu > 0) & (s * nu < edge), np.sin(np.pi * np.clip(s * nu / edge, 0, 1)) ** 2, 0).astype(np.float32)
         z0 = fft.ifft(spec * win, axis=1)
@@ -82,11 +114,27 @@ def verdict(g, rates, wavelength, draws=2000, seed=0):
                 size_mm=float(np.sqrt(max(0, a - b)) * wavelength / 2 / np.pi * 1e3))
 
 
-def detect(x, t, rates, wavelength, limit=.002, **how):
-    """Both ways of looking. Found needs p < limit / 2, because there are two, and p < 0.05 in each half of the scan."""
+def at_rate(g, i, draws=2000, seed=0):
+    """p of the motion channel at one given rate."""
+    a, b = scores(g)[:, i]
+    swap = np.random.default_rng(seed).random((draws, a.size)) < .5
+    return float((1 + (b.sum() + swap @ (a - b) >= a.sum()).sum()) / (1 + draws))
+
+
+def detect(x, t, rates, wavelength, limit=.002, elsewhere=(), **how):
+    """Both ways of looking. Found needs all of: p < limit / 2, because there are two ways; p < 0.05 in each half of the
+    scan; no even spacing at the ghost distance; and p >= 0.05 at that rate in every piece of `elsewhere`, images of
+    ground far away in the same scan. Without `elsewhere` a find may be the radar's own motion.
+    """
     out = {k: verdict(g, rates, wavelength) for k, g in spectra(x, t, rates, **how).items()}
-    for v in out.values():
-        v["found"] = v["p"] < limit / 2 and max(v["half_p"]) < .05
+    for k, v in out.items():
+        v["passes"] = v["p"] < limit / 2 and max(v["half_p"]) < .05
+        v["spacing"] = v["shared"] = None
+        if v["passes"]:
+            v["spacing"] = spacing(x, v["rate_hz"] * per_hertz(t))
+            v["shared"] = any(at_rate(spectra(y, t, [f for f in rates if abs(f - v["rate_hz"]) < 1])[k],
+                                      [f for f in rates if abs(f - v["rate_hz"]) < 1].index(v["rate_hz"])) < .05 for y in elsewhere)
+        v["found"] = bool(v["passes"] and v["spacing"] < EVEN and not v["shared"])
     return out | {"found": any(v["found"] for v in out.values())}
 
 
