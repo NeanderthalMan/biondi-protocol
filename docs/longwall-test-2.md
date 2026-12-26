@@ -64,3 +64,38 @@ All from Glencore's Ulan document pages: https://www.glencore.com.au/operations-
 - Ulan West Extraction Plan, LW1 to LW10, version 6: table 3-4 (dates), table 3-3 (sizes), Appendix H sheet 2 (plan).
 - SCT, 2024 Annual Review of Subsidence Monitoring at Ulan West and Ulan Underground Mines, 28 March 2025 (face position, sinking, angle of draw).
 - Ulan Coal Annual Reviews for 2023 and 2024, figure 4-1 (workings of both mines).
+
+## Outcome, 26 December 2026: pass
+
+Frozen at 63ed7aa, scored once. The text above is as frozen.
+
+| | Longwall 8A, being mined | Longwall 9A, not yet mined |
+|---|---|---|
+| Coherence, 2023 then 2024 | 0.97, then 0.76 | 0.95, then 0.87 |
+| Change | -0.22 | -0.09 |
+| Matched places, median change | -0.02 | -0.02 |
+| p | **0.006**: 3 of 676 matched places fell as far | 0.077, of 737 |
+
+The placebo did not pass, but it was close to the 0.05 limit.
+
+![ulan](../experiments/out/longwall_ulan.png)
+
+### Looked at afterwards
+
+`experiments/longwall_after.py ulan`. None of this was preset.
+
+- **The loss moves along the panel as the coal face does.** In the right-hand plot each column is one 12-day pair and each row 100 m of panel. The dark band starts at the north end in late May and reaches about 2,100 m by early November.
+  It passes through both face positions the mine reported in the window: 615 m on 13 August and 970 m at a meeting on 12 September. The ground behind the band becomes coherent again within one to two months.
+- **It stops for a month.** From 27 June to 21 July nothing on the panel changed. A halt in mining would do that. The filings searched mention none.
+- **Narrabri shows the same movement,** more faintly: from the south end in late August to about 800 m in late October.
+- **The placebo's drop is probably the edge of the same sinking.** The loss is strongest over the void and fades to the background about 250 to 300 m outside its edge. The placebo lies 93 to 383 m from that edge, and its three worst pairs are among the panel's worst.
+- **Three matched places fell further than the panel.** Two are the same oval patch 4 km to the north-west, about 1 km across, and the third is 10 km away. All three got worse steadily toward November and show no moving band. What they are was not checked.
+- **The previous panel shows in reverse.** The blue patch at the south is where longwall 7 was being mined during the baseline.
+
+### What it means
+
+- **The method has now worked at both mines tried,** with the rule fixed in advance each time. That was the condition set in the first plan.
+- Surface work is no longer a good explanation for most of the loss. Fence and crack repairs would not sweep down the panel at the pace of the face.
+- **What it finds is ground moving above a void while it is being dug.** The band is gone within about two months. An old mine, a stable cave or a sealed chamber would not show.
+- Both mines were known places. Three of 676 ordinary places also fell as far, so a search without a map needs a stricter sign than the drop alone. The moving band is the obvious candidate. It was found afterwards and has not been tested as a rule.
+- It uses many scans over months, and it is not the single-scan method of the paper.

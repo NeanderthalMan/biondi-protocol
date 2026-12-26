@@ -139,7 +139,7 @@ p is the smallest that 150 places can give.
 ### What it means
 
 - Radar scans from orbit, taken 12 days apart, can pick out ground over a panel while it is being mined, from ground beside it that looks the same.
-- **It is one mine at a known place.** The plan asks for a second mine before this counts.
+- **It is one mine at a known place.** The plan asks for a second mine before this counts. The second, Ulan West, passed later the same day: `docs/longwall-test-2.md`.
 - It shows that the ground surface changed, not by itself that it sank. Fencing, crack repair and the slot trial above longwall 204 are not ruled out as part of it.
 - It works only while the ground moves. An old or stable void would not show, and neither would one in woodland, where coherence is low to begin with.
 - It is not the single-scan method of the paper.
