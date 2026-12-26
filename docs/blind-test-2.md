@@ -2,6 +2,18 @@
 
 **Frozen 25 December 2026, test 21 in [PREREG.md](../PREREG.md), bead bp-qiv.35.** No region had been chosen. An independent reviewer went through it three times.
 
+## Outcome: not run
+
+The referee stopped at step 1, before any draw, so this is neither a pass nor a fail and no attempt was used. No heights were opened. The text below is as frozen.
+
+- **Mined regions that meet every condition: 0, where 4 were needed.** At most 2 have both 5 mines that may have collapsed between the flights and two surveys on 85 percent of the box. For
+  neither did the referee find a public map with method, year and mine name.
+- **Quiet regions:** at least 4 looked usable; not all checks were finished.
+- **Why:** in the United States, most districts with enough such mines have hardly any ground with two dated surveys in the elevation editions the program reads.
+- **How sure:** the mines came from federal accident and production records, which can miss some, and one federal map layer could not be read.
+
+The design was reviewed three times, but nobody first counted whether enough regions exist. That count should have come before freezing.
+
 ## The question
 
 Given only a box on the map, does the frozen program list places where underground mines have collapsed,
