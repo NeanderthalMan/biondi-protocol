@@ -7,7 +7,7 @@ It needs a detector below the void. It is not a satellite method and says nothin
 
 ## Who knows what
 
-- **Data:** open muon maps from the [Jánossy Underground Laboratory](https://hdl.handle.net/21.15109/ARP/WUX1TB) in Budapest, by Stefán and others, CC BY-NC 4.0. Its tunnels were surveyed by laser and are on drawings.
+- **Data:** open muon maps from the [Jánossy Underground Laboratory](https://hdl.handle.net/21.15109/ARP/WUX1TB) in Budapest, by Stefán, Balázs, Hamar, Surányi, Varga and Oláh, CC BY-NC 4.0. Its tunnels were surveyed by laser and are on drawings.
 - **Referee,** an agent. Downloaded the data, wrote four maps with neutral codes, each turned by a secret multiple of 90 degrees and perhaps mirrored, and sealed the answer key.
 - **Builder,** another agent. Read only the packet's description, had no web access by instruction, and wrote the finder on simulated maps. It reports that it never opened a measured map and did not recognise the site.
 - **I,** who dispatched both, know the site's name and that it has tunnels. I have not seen the maps, the key or the paper's figures.
@@ -49,3 +49,42 @@ The referee checked the pass mark with made-up candidates: a perfect finder alwa
 - **Four maps, three rooms, one site, one research group.** A pass would be a demonstration, not a success rate.
 - One map is rock height that the authors computed from their flux. The packet's errors are the referee's estimates.
 - The data is public, so "blind" rests on the agents having followed their instructions.
+
+## Outcome, 26 December 2026: pass by the rule, on two vertical shafts
+
+Frozen at 5b79102. Candidates committed at 5636057, then the key was opened and scored once. The text above is as frozen.
+
+| | Result | Needed |
+|---|---|---|
+| Hits | 5 of 5 candidates | at least as many as false alarms |
+| False alarms | 0 | |
+| p | **0.0021**; 1.6 hits expected by chance | 0.01 or below |
+| p without the strongest void in each map | 0.39 | reported only |
+| Share of confirmed voids found, over the four maps | 5 of 16 | reported only |
+
+![maps](../experiments/out/muon_maps.png)
+
+Red means less rock. Black circles are the finder's candidates.
+
+**What it found.** Four of the five hits are one object, the laboratory's main shaft, seen from four detector positions. The fifth is a narrow service shaft in map A. Neither moves the ground.
+
+**What it missed: every horizontal tunnel,** which were the voids the plan's title asks about, including one in map B that the referee expected to be strong. With the strongest void removed the score is no better than chance.
+
+So a stable, empty shaft can be found from the sky's own radiation by a program that was never told it was there. Tunnels were not found, and the pass should not be quoted as if they were.
+
+### Reasons for doubt
+
+- **It was an easy target.** The main shaft runs from the detector's level to the surface and is plain to the eye in all four maps.
+- **The key leans toward the shaft.** The referee placed the detectors partly by how well the predicted voids, the shaft above all, matched the measured maps. The small offsets, 0 to 1.5 degrees, are therefore not a measure of accuracy.
+- **p treats the maps as independent.** They share one laboratory and one shaft.
+- The freeze and the candidates are seconds apart in git. That the builder had not opened the maps rests on its own report.
+
+### Looked at afterwards
+
+- **Two tunnels were seen and then discarded.** The faint band in map B scored 5.9 and the one in map D 5.7, against the frozen cut-off of 6.5. Grey circles mark them.
+- **The shaft got in the way.** The finder knows only flat patches of missing rock. It needed most of its 12 steps to build up the shaft, whose missing rock changes with angle, so little was left for anything else.
+- Lowering the cut-off on these maps would prove nothing now. A finder that models a shaft properly needs maps it has not seen.
+
+The full key stays out of the repository because it holds approximate laboratory dimensions, which the source says are restricted.
+
+Data: "Jurlab Precision Muography 2026", Stefán and others, https://hdl.handle.net/21.15109/ARP/WUX1TB, CC BY-NC 4.0. Changes: four maps selected, turned or mirrored, and error estimates added. The maps in the picture come from that data and carry the same licence.
