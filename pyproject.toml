@@ -6,6 +6,9 @@ requires-python = ">=3.10"
 license = "MIT"
 dependencies = ["numpy", "scipy", "matplotlib"]
 
+[project.optional-dependencies]
+longwall = ["asf_search", "hyp3_sdk", "rasterio", "pyproj"]
+
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
