@@ -1,0 +1,273 @@
+{
+ "quiet": {
+  "places": 130,
+  "found": 0,
+  "below_005": 2
+ },
+ "patches": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 6,
+   "together": 0,
+   "either": 6
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 17,
+   "together": 0,
+   "either": 17
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 2,
+   "together": 0,
+   "either": 2
+  }
+ },
+ "patches, own phases": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 4,
+   "together": 0,
+   "either": 4
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 4,
+   "together": 0,
+   "either": 4
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 17,
+   "together": 0,
+   "either": 17
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 16,
+   "together": 0,
+   "either": 16
+  }
+ },
+ "band": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 3,
+   "together": 0,
+   "either": 3
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 1,
+   "together": 1,
+   "either": 2
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 2,
+   "together": 0,
+   "either": 2
+  }
+ },
+ "band, outline known": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 3,
+   "together": 0,
+   "either": 3
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 1,
+   "together": 3,
+   "either": 4
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 2,
+   "together": 2,
+   "either": 3
+  }
+ },
+ "everything": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 3,
+   "together": 9,
+   "either": 10
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 10,
+   "together": 10,
+   "either": 12
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 4,
+   "together": 16,
+   "either": 16
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 16,
+   "together": 16,
+   "either": 17
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 9,
+   "together": 16,
+   "either": 16
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 14,
+   "together": 17,
+   "either": 17
+  }
+ },
+ "everything, as a wave": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 3,
+   "either": 3
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 0,
+   "either": 0
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 6,
+   "together": 6,
+   "either": 10
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 1,
+   "together": 0,
+   "either": 1
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 5,
+   "together": 7,
+   "either": 8
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 1,
+   "together": 0,
+   "either": 1
+  }
+ },
+ "everything, rate drifts 2%": {
+  "0.2 mm, 2 Hz": {
+   "of": 17,
+   "apart": 0,
+   "together": 4,
+   "either": 4
+  },
+  "0.2 mm, 6 Hz": {
+   "of": 17,
+   "apart": 2,
+   "together": 1,
+   "either": 3
+  },
+  "0.4 mm, 2 Hz": {
+   "of": 17,
+   "apart": 4,
+   "together": 11,
+   "either": 11
+  },
+  "0.4 mm, 6 Hz": {
+   "of": 17,
+   "apart": 7,
+   "together": 8,
+   "either": 10
+  },
+  "1 mm, 2 Hz": {
+   "of": 17,
+   "apart": 9,
+   "together": 15,
+   "either": 16
+  },
+  "1 mm, 6 Hz": {
+   "of": 17,
+   "apart": 9,
+   "together": 11,
+   "either": 13
+  }
+ }
+}
