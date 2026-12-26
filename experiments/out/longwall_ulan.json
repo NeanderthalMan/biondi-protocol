@@ -1,0 +1,32 @@
+{
+ "controls_usable": 990,
+ "target": {
+  "result": "pass",
+  "p": 0.005908419497784343,
+  "tolerance": 0.05,
+  "matched": 676,
+  "target": {
+   "pixels": 82,
+   "base": 0.9738263487815857,
+   "mine": 0.7552515864372253,
+   "drop": -0.21857476234436035
+  },
+  "control_drop_median": -0.0236814022064209,
+  "control_drop_5pct": -0.09816710650920868
+ },
+ "placebo": {
+  "result": "fail",
+  "p": 0.07723577235772358,
+  "tolerance": 0.05,
+  "matched": 737,
+  "target": {
+   "pixels": 79,
+   "base": 0.9543008804321289,
+   "mine": 0.8690285086631775,
+   "drop": -0.08527237176895142
+  },
+  "control_drop_median": -0.024279892444610596,
+  "control_drop_5pct": -0.09815644025802613
+ },
+ "outcome": "pass"
+}
