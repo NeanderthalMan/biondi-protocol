@@ -110,3 +110,36 @@ mined strip and the test fails.
 - Whitehaven Coal, Extraction Plan LW 203 to LW 206 (24 January 2025), with Appendix H,
   Plans 1 to 8.
 - Both from the mine's document page: https://whitehavencoal.com.au/our-business/our-assets/narrabri-mine/
+
+## Outcome, 26 December 2026: pass
+
+Frozen at 2a174ad, scored once. The text above is as frozen. The 28 radar pairs were ordered on 24 December, after the freeze, and first opened for the score.
+
+| | Longwall 204, being mined | Longwall 205, not yet mined |
+|---|---|---|
+| Coherence, 2024 then 2025 | 0.81, then 0.64 | 0.59, then 0.65 |
+| Change | -0.16 | +0.06 |
+| Matched places, median change | 0.00 | +0.06 |
+| p | **0.007**, lowest of all 150 matched places | 0.55, of 132 |
+
+p is the smallest that 150 places can give.
+
+![narrabri](../experiments/out/longwall_narrabri.png)
+
+### Looked at afterwards
+
+`experiments/longwall_after.py`. None of this was preset.
+
+- **The change came and went.** The strip was much less coherent than the matched places in the five pairs from 21 August to 20 October, by 0.28 to 0.57. From 20 October on it was ordinary again.
+  Mining began on 14 June, and at the pace of the panel before it the face would pass the far end of the target about mid October. The actual position of the face was not checked.
+- **It has the shape of the panel.** On the map the loss fills the width of the panel over its first 700 m or so and is absent further north, where the face had not arrived at that pace.
+- **An area beside it did the opposite.** A block just east of longwall 204, about 2 km north of its southern end, was more coherent in 2025 than in 2024. Ground that settled in 2024 and then stopped would do that. It may be
+  longwall 203, but its outline was not drawn, so this is a guess.
+
+### What it means
+
+- Radar scans from orbit, taken 12 days apart, can pick out ground over a panel while it is being mined, from ground beside it that looks the same.
+- **It is one mine at a known place.** The plan asks for a second mine before this counts.
+- It shows that the ground surface changed, not by itself that it sank. Fencing, crack repair and the slot trial above longwall 204 are not ruled out as part of it.
+- It works only while the ground moves. An old or stable void would not show, and neither would one in woodland, where coherence is low to begin with.
+- It is not the single-scan method of the paper.
