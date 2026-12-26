@@ -31,9 +31,9 @@ It met the rule set beforehand: a clear rise in tunnels found beside a shaft, an
 
 `experiments/muon3d_after.py`. **This is not a blind result.** The weakness it fixes was learned from these maps.
 
-- 12 candidates: 11 hits, 1 neutral, no false alarm. The first finder gave 5 hits.
+- 12 candidates and no false alarm: 9 hits, 2 repeats on a void already found in the same map, 1 neutral. Test 23's rule does not count repeats. The first finder gave 5 hits.
 - It finds the horizontal tunnel 2B in three maps, A, C and D. The first finder found no tunnel.
-- The 11 hits are three separate voids: the main shaft, the service shaft and tunnel 2B. Tunnels 1A and 2A are still missed, though one hit in map B lies where 1A meets the shaft.
+- The 9 hits are three separate voids: the main shaft, the service shaft and tunnel 2B. Tunnels 1A and 2A are still missed, though one repeat in map B lies where 1A meets the shaft.
 
 ## Weaknesses
 
