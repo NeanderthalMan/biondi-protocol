@@ -9,8 +9,8 @@ This is a first look at known cases. No rule was set beforehand, so nothing here
 
 A separate agent collected 36 dated collapses since 2017 from public records, in 24 groups by place. A hash of each group's name put
 14 groups (21 events) in the open half and 10 groups (15 events) in a sealed half that has not been opened
-(SHA-256 `1c2648ccc41b0290274ea6135759df346961cdca2b62286ea5e456e432fc5aee`). Of the open events, the seven with a position good to
-150 m and a date good to a few days were measured.
+(SHA-256 `1c2648ccc41b0290274ea6135759df346961cdca2b62286ea5e456e432fc5aee`). Of the open events, eight have a position good to
+150 m and a date good to a few days. Seven were measured. For the eighth, a road at Carletonville in South Africa, no passes were found in the catalogue.
 
 ## The measurement
 
