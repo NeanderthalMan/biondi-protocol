@@ -43,7 +43,7 @@ Two searches read repository listings and landing pages. "Listed" means the file
 | Site | Method | Truth | State |
 |---|---|---|---|
 | [Jánossy laboratory, Budapest](https://hdl.handle.net/21.15109/ARP/WUX1TB) | muons, 8 runs | laser scans and drawings of tunnels | listed, non-commercial licence; run positions only described in words |
-| [Esztramos mine, Hungary](https://hdl.handle.net/21.15109/ARP/8T3GWW) | muons, 4 maps | mine maps over 60 years old | listed, non-commercial licence; maps already corrected |
+| [Esztramos mine, Hungary](https://hdl.handle.net/21.15109/ARP/8T3GWW) | muons, 4 maps | mine maps over 60 years old | turned down for a sealed test, see `muon-finder-2.md` |
 | [Ape Cave, Washington](https://zenodo.org/records/15136992) | gravity, 49 stations | [separate cave model](https://zenodo.org/records/14189358) | listed; corrected values only |
 | Lava Beds, California ([magnetics](https://doi.org/10.13016/ovqx-j09w), [radar](https://doi.org/10.5066/P14EAPJS)) | magnetics, ground radar | laser scans in separate files | listed; several caves in one lava field |
 | [A99 tunnel, Bavaria](https://doi.org/10.6084/m9.figshare.19354334) | seismic, 4 lines | operator estimates | listed |

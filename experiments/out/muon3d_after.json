@@ -1,0 +1,148 @@
+{
+ "A": [
+  {
+   "u": -0.8,
+   "v": 9.3,
+   "kind": "shaft",
+   "significance": 17.53,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "squirrel_lower": 1.4
+   }
+  },
+  {
+   "u": 21.9,
+   "v": -11.0,
+   "kind": "shaft",
+   "significance": 11.66,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "shaft": 1.0,
+    "sidech": 2.1
+   }
+  },
+  {
+   "u": 38.9,
+   "v": -5.6,
+   "kind": "tunnel",
+   "significance": 8.07,
+   "lead": false,
+   "result": "hit",
+   "within_3_deg": {
+    "2B": 1.0
+   }
+  },
+  {
+   "u": -25.8,
+   "v": 24.6,
+   "kind": "shaft",
+   "significance": 6.4,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "squirrel_lower": 1.4
+   }
+  }
+ ],
+ "B": [
+  {
+   "u": -19.3,
+   "v": 0.8,
+   "kind": "shaft",
+   "significance": 16.67,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "shaft": 1.1,
+    "sidech": 1.1
+   }
+  },
+  {
+   "u": -9.1,
+   "v": 1.0,
+   "kind": "shaft",
+   "significance": 7.67,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "shaft": 1.3,
+    "1A": 1.3
+   }
+  },
+  {
+   "u": 30.4,
+   "v": -22.3,
+   "kind": "tunnel",
+   "significance": 7.17,
+   "lead": false,
+   "result": "neutral",
+   "within_3_deg": {
+    "exit": 0.5
+   }
+  }
+ ],
+ "C": [
+  {
+   "u": -10.7,
+   "v": 9.6,
+   "kind": "shaft",
+   "significance": 22.66,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "shaft": 0.8,
+    "1A": 2.5
+   }
+  },
+  {
+   "u": -18.8,
+   "v": -8.8,
+   "kind": "tunnel",
+   "significance": 8.51,
+   "lead": false,
+   "result": "hit",
+   "within_3_deg": {
+    "2B": 1.1
+   }
+  },
+  {
+   "u": 29.2,
+   "v": -14.5,
+   "kind": "tunnel",
+   "significance": 7.59,
+   "lead": false,
+   "result": "hit",
+   "within_3_deg": {
+    "squirrel_lower": 0.9
+   }
+  }
+ ],
+ "D": [
+  {
+   "u": 11.5,
+   "v": 18.7,
+   "kind": "shaft",
+   "significance": 16.36,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "shaft": 0.9,
+    "1A": 2.6,
+    "sidech": 1.7
+   }
+  },
+  {
+   "u": -24.1,
+   "v": 22.6,
+   "kind": "tunnel",
+   "significance": 9.67,
+   "lead": true,
+   "result": "hit",
+   "within_3_deg": {
+    "2B": 0.6
+   }
+  }
+ ]
+}
