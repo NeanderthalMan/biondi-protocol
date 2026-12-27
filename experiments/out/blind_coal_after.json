@@ -1,0 +1,93 @@
+[
+ {
+  "panel": "A204",
+  "mine": "Ashton",
+  "width_m": 214,
+  "pairs": 14,
+  "metres_mined": 1118,
+  "usual_coherence": 0.84,
+  "loss_at_face": 0.219,
+  "places_nearby_with_more": 0.007,
+  "listed": false,
+  "weaker_finds": []
+ },
+ {
+  "panel": "A205",
+  "mine": "Ashton",
+  "width_m": 214,
+  "pairs": 10,
+  "metres_mined": 785,
+  "usual_coherence": 0.79,
+  "loss_at_face": 0.332,
+  "places_nearby_with_more": 0.0,
+  "listed": true,
+  "weaker_finds": [
+   [
+    0.527,
+    900
+   ]
+  ]
+ },
+ {
+  "panel": "I16",
+  "mine": "Integra Underground",
+  "width_m": 259,
+  "pairs": 14,
+  "metres_mined": 905,
+  "usual_coherence": 0.8,
+  "loss_at_face": 0.299,
+  "places_nearby_with_more": 0.01,
+  "listed": false,
+  "weaker_finds": [
+   [
+    0.211,
+    700
+   ],
+   [
+    0.209,
+    100
+   ]
+  ]
+ },
+ {
+  "panel": "I17",
+  "mine": "Integra Underground",
+  "width_m": 240,
+  "pairs": 12,
+  "metres_mined": 868,
+  "usual_coherence": 0.83,
+  "loss_at_face": 0.36,
+  "places_nearby_with_more": 0.0,
+  "listed": false,
+  "weaker_finds": [
+   [
+    0.267,
+    400
+   ]
+  ]
+ },
+ {
+  "panel": "W20",
+  "mine": "Wambo South Bates Extension",
+  "width_m": 262,
+  "pairs": 11,
+  "metres_mined": 739,
+  "usual_coherence": 0.62,
+  "loss_at_face": 0.15,
+  "places_nearby_with_more": 0.035,
+  "listed": false,
+  "weaker_finds": []
+ },
+ {
+  "panel": "W21",
+  "mine": "Wambo South Bates Extension",
+  "width_m": 258,
+  "pairs": 15,
+  "metres_mined": 816,
+  "usual_coherence": 0.6,
+  "loss_at_face": 0.053,
+  "places_nearby_with_more": 0.035,
+  "listed": false,
+  "weaker_finds": []
+ }
+]
