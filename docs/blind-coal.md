@@ -79,3 +79,44 @@ frozen. Two right finds and one wrong one can pass. It reported only "yes".
 
 Order of work: commit and push this plan, order the pairs, run `find` once, commit
 the finds, then open the sealed list.
+
+## Result: fail
+
+Plan frozen at 6bdaf05, finds committed at dfd1e02, then the list was opened and scored once.
+
+| Find | r | Path | Dates | What is there |
+|---|---|---|---|---|
+| 1 | 0.53 | 900 m | 26 May to 23 September 2021 | Ashton longwall 205, being worked at the time |
+| 2 | 0.46 | 700 m | 20 April to 23 September 2021 | No panel within 1.5 km. Inside a mapped coal mine site, probably the United Wambo open cut |
+
+One hit on one panel and one false alarm. The rule asked for two panels, so the search did not pass.
+Chance figures were p = 0.0046 in the burst and 0.039 within 5 km, both inside their limits.
+
+Find 1 lies wholly inside the panel, and its path stays 15 to 134 m from where the
+face stood, as interpolated from the company's dates. The program had no map. That is one
+correct find beside one wrong one, which is not a method anyone could rely on yet.
+
+### The panels it missed
+
+Six panels at three mines were worked in the window. This was measured after the list was opened, with
+`experiments/blind_coal_after.py`: the loss of coherence in the 200 m behind the known
+face, and the share of 400 random places 1.5 to 6 km away that lost at least as much.
+
+| Panel | Usual coherence | Loss at the face | Places nearby with as much | Best r in the search |
+|---|---|---|---|---|
+| Ashton 204 | 0.84 | 0.22 | 0.7% | no find |
+| Ashton 205 | 0.79 | 0.33 | none | 0.53, listed |
+| Integra 16 | 0.80 | 0.30 | 1.0% | 0.21 |
+| Integra 17 | 0.83 | 0.36 | none | 0.27 |
+| Wambo 20 | 0.62 | 0.15 | 3.5% | no find |
+| Wambo 21 | 0.60 | 0.05 | 3.5% | no find |
+
+At three of the five missed panels, Ashton 204 and both at Integra, at most 1 percent of nearby places
+lost as much. Integra 17 lost more than the panel that was found. The signal was in
+the maps and the search failed to pick it out. The two Wambo panels are the weakest, on ground
+with lower coherence.
+
+Any better search written from here has now seen this district. It needs a new sealed one.
+
+Panel names and dates come from the annual reviews of Yancoal (Ashton), Glencore (Integra) and
+Wambo. Their outlines are not published here, because some of the sources do not allow it.

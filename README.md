@@ -473,6 +473,17 @@ radar. It subtracts an old public lidar height model from a newer one and lists 
 
 ![height exam](experiments/out/height_exam1.png)
 
+## Coal being mined, from repeated passes
+
+A longwall coal face leaves a collapsing void behind it, and the ground above loses radar coherence as the
+face goes by. At two mines in New South Wales with the panel's position known, that loss was found on free
+Sentinel-1 data, p = 0.007 and 0.006 ([docs/longwall-test.md](docs/longwall-test.md), [docs/longwall-test-2.md](docs/longwall-test-2.md)).
+
+A search with no mine map then failed its preset rule ([docs/blind-coal.md](docs/blind-coal.md)). It listed two places in a district
+picked by a referee. One lies on a panel at the Ashton mine, within 134 m of where the coal face stood. The other
+is a false alarm, probably an open cut. Five more working panels were missed, though the loss was measurable at all of them once
+their positions were known.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -547,6 +558,8 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/carlsbad.py develop        # downloads 70 MB; the mine map is linked in docs/carlsbad.md. `score` refuses if carlsbad.json exists
 .venv/bin/python experiments/carlsbad_after.py          # then carlsbad_figure.py
 .venv/bin/python experiments/height_drop.py NAME WEST SOUTH EAST NORTH    # United States, two lidar surveys needed; then height_score.py
+.venv/bin/python experiments/longwall_site.py district fetch    # after `submit`; needs an Earthdata login in ~/.netrc
+.venv/bin/python experiments/blind_coal.py find district        # 30 seconds; refuses if blind_coal_district.json exists
 ```
 
 ## Problems in the paper found while reading it
