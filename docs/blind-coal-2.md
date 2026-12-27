@@ -76,3 +76,48 @@ As before, finds within 3 km of each other move together. The referee checked ag
 wrong one can pass.
 
 Order of work: push this plan, order the pairs, run `find` once per site, commit the finds, then open the lists.
+
+## Result: pass
+
+Plan frozen at fd4051d, finds committed at 47f89d6 and 56e2d25, then the lists were opened and scored once.
+The download of site 1 failed on a dropped connection, so its search was started, stopped for lack of data, and run after the download was repeated.
+
+| Listed place | Score | Path and dates | What is there |
+|---|---|---|---|
+| Montana 1 | 30.4 | 2,800 m, 3 May to 23 November 2021 | Bull Mountains Mine No. 1, the panel worked from June 2020 to 30 November 2021. All points inside it |
+| Utah 1 | 20.1 | 800 m, 13 March to 29 June 2018 | SUFCO mine, the panel worked from about 20 February to 30 June 2018. All points inside it |
+| Utah 2 | 16.1 | 700 m, 25 March to 9 September 2018 | False alarm. A forested mountainside 61 km from the mine; cause unknown |
+
+Two hits at two mines, one false alarm. p = 0.0002 in the bursts, the smallest that 5,000 trials can give, and 0.0008 within 5 km.
+The search had no mine map, and each path runs the way the coal was cut, and at the pace. Its distance from the face, as interpolated from public records,
+has a median of 110 m in Montana and 59 m in Utah. Most face positions are estimates; only one, in Montana, is printed on a map.
+
+The referee moved the start and end dates by up to 60 days in 81 combinations. The search passed in every one, with p within 5 km at most 0.0022.
+No find fell on the poorly dated panel, so leaving it out changed nothing.
+
+### What it missed
+
+Two of the four scored panels were not listed. Measured afterwards at the known faces, `experiments/blind_coal2_after.py`:
+
+| Panel | Worked | Loss at the face | Places nearby with as much | In the search |
+|---|---|---|---|---|
+| Bull Mountains, June 2020 to November 2021 | 19 pairs in the window | 0.40 | none | listed |
+| Bull Mountains, January 2022 to April 2023 | 7 pairs, in winter | 0.18 | 0.3% | second at its site with 11.1, below the cut-off of 14.2 |
+| SUFCO, February to June 2018 | 9 pairs | 0.37 | none | listed |
+| SUFCO, July to October 2018 | 7 pairs | 0.31 | none | not among the finds |
+| SUFCO, about November 2018 to January 2019, left out of the score | 6 pairs, in winter | 0.18 | 1.0% | not among the finds |
+
+The missed panels were seen for seven pairs or fewer. A score adds up over time, so a panel needs about four months in view to be listed.
+
+## What this does and does not show
+
+A free satellite record, searched blind, can pick out a mine void while it is being made, among about 1,900
+square kilometres of other ground per site. It has done so at two sealed sites in two coalfields.
+
+- It finds the ground failing over a new void. An old or stable void gives it nothing to see.
+- It is not a survey: it missed half the panels and one listed place in three was wrong.
+- It measures no depth and no shape, only where the face is and which way it moves.
+- The sites were ones with good public records and mostly open land. Two sites are few.
+- It has nothing to do with the published single-scan method, which has found no real void in any test here.
+
+Panel dates come from Montana's permit map, SUFCO's annual reports to the State of Utah, and federal production records. Land cover: ESA WorldCover 2021, CC BY 4.0.

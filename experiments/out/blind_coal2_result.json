@@ -1,0 +1,33 @@
+{
+ "listed": 3,
+ "hits": 2,
+ "panels": 2,
+ "false": 1,
+ "mines": 2,
+ "p_burst": 0.0001999600079984003,
+ "p_local": 0.0007998400319936012,
+ "bursts": [
+  {
+   "listed": 1,
+   "hits": 1,
+   "panels": 1,
+   "false": 0,
+   "left_out": 0,
+   "which": [
+    "M-P8"
+   ]
+  },
+  {
+   "listed": 2,
+   "hits": 1,
+   "panels": 1,
+   "false": 1,
+   "left_out": 0,
+   "which": [
+    "U-P1",
+    null
+   ]
+  }
+ ],
+ "pass": true
+}

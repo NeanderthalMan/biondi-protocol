@@ -484,6 +484,10 @@ picked by a referee. One lies on a panel at the Ashton mine, within 134 m of whe
 is a false alarm, probably an open cut. Five more working panels were missed, though the loss was measurable at all of them once
 their positions were known.
 
+A new search program then passed at two sealed sites, in Montana and Utah ([docs/blind-coal-2.md](docs/blind-coal-2.md)). Of three places listed, two lie on panels being
+worked at the time, with the right direction and dates, p = 0.0002. The third is a false alarm, and two of the four panels scored were missed. The method sees ground failing over a void
+as it is made. It cannot see an old or stable one.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
@@ -560,6 +564,7 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/height_drop.py NAME WEST SOUTH EAST NORTH    # United States, two lidar surveys needed; then height_score.py
 .venv/bin/python experiments/longwall_site.py district fetch    # after `submit`; needs an Earthdata login in ~/.netrc
 .venv/bin/python experiments/blind_coal.py find district        # 30 seconds; refuses if blind_coal_district.json exists
+.venv/bin/python experiments/blind_coal2.py known district 0    # the second search on an opened site, about a minute; `find` is the sealed run
 ```
 
 ## Problems in the paper found while reading it
