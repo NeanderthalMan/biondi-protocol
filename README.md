@@ -498,6 +498,10 @@ The other sealed site, a salt dome in Texas, showed nothing. Of six known collap
 
 The places were given, not searched for. The method needs a roof that is already sagging, and it gives no date for the collapse.
 
+A search of five other old mining regions with no map then failed its preset rule ([docs/old-mines.md](docs/old-mines.md)). It listed five places: one over an old mine, which chance would explain, and three landfills.
+A search of seven salt and potash regions, with years of velocities, also failed its rule ([docs/salt-search.md](docs/salt-search.md)). It listed four places: one on open ground over a mine in use, one over a mine but on its tailings heap, two on other waste heaps, and no caverns.
+It finds sinking ground, but most of the old coal and ore mines there are not sinking.
+
 ## Pooling points in phase
 
 `scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that

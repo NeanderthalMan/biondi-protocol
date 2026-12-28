@@ -1,0 +1,274 @@
+{
+ "Carlsbad": {
+  "views": [
+   "asc",
+   "desc"
+  ],
+  "seen": {
+   "asc": 0.95,
+   "desc": 0.95
+  },
+  "searched_km2": 66203,
+  "listed": [
+   {
+    "score": 28.4,
+    "lat": 32.32123,
+    "lon": -103.8505
+   },
+   {
+    "score": 27.3,
+    "lat": 31.26637,
+    "lon": -102.96061
+   },
+   {
+    "score": 26.5,
+    "lat": 32.54725,
+    "lon": -103.77737
+   },
+   {
+    "score": 25.9,
+    "lat": 32.67652,
+    "lon": -103.96276
+   },
+   {
+    "score": 24.2,
+    "lat": 32.49688,
+    "lon": -103.78252
+   },
+   {
+    "score": 23.9,
+    "lat": 32.48906,
+    "lon": -103.93187
+   },
+   {
+    "score": 23.9,
+    "lat": 32.32297,
+    "lon": -103.87625
+   },
+   {
+    "score": 23.9,
+    "lat": 32.32906,
+    "lon": -103.88449
+   },
+   {
+    "score": 22.9,
+    "lat": 32.36909,
+    "lon": -103.9226
+   },
+   {
+    "score": 21.9,
+    "lat": 32.4117,
+    "lon": -103.92878
+   }
+  ],
+  "dropped": [
+   {
+    "score": 21.7,
+    "lat": 31.77911,
+    "lon": -103.13364,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 21.4,
+    "lat": 32.42909,
+    "lon": -103.8299,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 20.9,
+    "lat": 32.39344,
+    "lon": -103.93393,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 20.8,
+    "lat": 32.6054,
+    "lon": -103.96894,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 19.7,
+    "lat": 31.2963,
+    "lon": -103.43027,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 19.5,
+    "lat": 32.41431,
+    "lon": -103.81857,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 19.0,
+    "lat": 31.31126,
+    "lon": -103.43748,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 18.8,
+    "lat": 32.32906,
+    "lon": -103.9607,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 18.5,
+    "lat": 32.59325,
+    "lon": -103.97615,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 16.2,
+    "lat": 32.47081,
+    "lon": -103.90818,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 16.2,
+    "lat": 32.33167,
+    "lon": -103.85874,
+    "why": [
+     "quarry"
+    ]
+   },
+   {
+    "score": 16.1,
+    "lat": 32.46125,
+    "lon": -103.8402,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 15.9,
+    "lat": 32.50209,
+    "lon": -103.86183,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 15.9,
+    "lat": 32.51164,
+    "lon": -103.86801,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 15.8,
+    "lat": 32.46821,
+    "lon": -103.85153,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 14.8,
+    "lat": 31.29454,
+    "lon": -103.02858,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 14.4,
+    "lat": 32.5568,
+    "lon": -103.99469,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 14.3,
+    "lat": 32.50904,
+    "lon": -103.88243,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 13.9,
+    "lat": 32.45256,
+    "lon": -103.91024,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 13.9,
+    "lat": 32.3804,
+    "lon": -103.93187,
+    "why": [
+     "list full"
+    ]
+   },
+   {
+    "score": 13.1,
+    "lat": 32.58457,
+    "lon": -103.81033,
+    "why": [
+     "list full"
+    ]
+   }
+  ]
+ },
+ "Daisetta": {
+  "views": [
+   "asc",
+   "desc"
+  ],
+  "seen": {
+   "asc": 0.11,
+   "desc": 0.08
+  },
+  "searched_km2": 62,
+  "listed": [],
+  "dropped": []
+ },
+ "Boulder-Weld": {
+  "views": [
+   "asc",
+   "desc"
+  ],
+  "seen": {
+   "asc": 0.83,
+   "desc": 0.78
+  },
+  "searched_km2": 1519,
+  "listed": [],
+  "dropped": []
+ },
+ "Colorado Springs": {
+  "views": [
+   "asc",
+   "desc"
+  ],
+  "seen": {
+   "asc": 0.99,
+   "desc": 0.98
+  },
+  "searched_km2": 1342,
+  "listed": [],
+  "dropped": []
+ }
+}

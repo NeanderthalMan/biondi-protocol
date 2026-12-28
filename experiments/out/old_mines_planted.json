@@ -1,0 +1,74 @@
+{
+ "Stebnyk 2016, 2 mm a pair, about 300 m across": {
+  "planted": 14,
+  "found": 0.36
+ },
+ "Stebnyk 2016, 4 mm a pair, about 300 m across": {
+  "planted": 14,
+  "found": 0.79
+ },
+ "Stebnyk 2016, 8 mm a pair, about 300 m across": {
+  "planted": 14,
+  "found": 0.86
+ },
+ "Stebnyk 2016, 2 mm a pair, about 600 m across": {
+  "planted": 14,
+  "found": 0.43
+ },
+ "Stebnyk 2016, 4 mm a pair, about 600 m across": {
+  "planted": 14,
+  "found": 0.79
+ },
+ "Stebnyk 2016, 8 mm a pair, about 600 m across": {
+  "planted": 14,
+  "found": 1.0
+ },
+ "Zacatepec 2020, 2 mm a pair, about 300 m across": {
+  "planted": 59,
+  "found": 0.59
+ },
+ "Zacatepec 2020, 4 mm a pair, about 300 m across": {
+  "planted": 59,
+  "found": 0.9
+ },
+ "Zacatepec 2020, 8 mm a pair, about 300 m across": {
+  "planted": 59,
+  "found": 1.0
+ },
+ "Zacatepec 2020, 2 mm a pair, about 600 m across": {
+  "planted": 59,
+  "found": 0.76
+ },
+ "Zacatepec 2020, 4 mm a pair, about 600 m across": {
+  "planted": 59,
+  "found": 0.97
+ },
+ "Zacatepec 2020, 8 mm a pair, about 600 m across": {
+  "planted": 59,
+  "found": 1.0
+ },
+ "Daisetta 2023, 2 mm a pair, about 300 m across": {
+  "planted": 85,
+  "found": 0.06
+ },
+ "Daisetta 2023, 4 mm a pair, about 300 m across": {
+  "planted": 85,
+  "found": 0.54
+ },
+ "Daisetta 2023, 8 mm a pair, about 300 m across": {
+  "planted": 85,
+  "found": 0.8
+ },
+ "Daisetta 2023, 2 mm a pair, about 600 m across": {
+  "planted": 85,
+  "found": 0.04
+ },
+ "Daisetta 2023, 4 mm a pair, about 600 m across": {
+  "planted": 85,
+  "found": 0.61
+ },
+ "Daisetta 2023, 8 mm a pair, about 600 m across": {
+  "planted": 85,
+  "found": 0.94
+ }
+}
