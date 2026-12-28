@@ -1,6 +1,7 @@
 # Test 29: finding salt and potash voids with no mine map, from years of radar
 
 **Result: fail.** Four places were listed in seven regions. Two lie over underground mines, the other two on waste heaps. Three mines were needed.
+One of the two mine finds is on the mine's own tailings heap, so only one place is likely to show ground sagging over a void.
 Both mines were being worked during the radar years, so this is no evidence for finding voids left standing. The plan below is as committed in 555e9d7; the result follows it.
 
 Test 27 (`docs/old-mines.md`) looked for old coal and ore mines and mostly found landfills. Those mines hardly sink. Salt keeps creeping, so ground over
@@ -100,16 +101,19 @@ Run once. The finds were committed at 5fddfdb and the maps opened after that. Th
 
 None of this is a test.
 
-- **Large underground mines.** Three were in the regions and two were found. The third, Cane Creek at Moab, sinks by 4.2 mm per year at most.
+- **One right find is probably a heap.** At Rocanville the place stands 61 m above the ground around it (Copernicus height map), on the mine's tailings. The rule counts it as right because workings lie below,
+  but the heap settling would look the same. Big Island is on open ground, 1 m above its surroundings.
+- **The tuning scene had the same fault.** Of the 20 places at Carlsbad that sink by 12 mm per year or more over workings, 6 are on tailings heaps: at Amax, HB, National Potash, Mosaic and Intrepid's East and West mines.
+  The other 14 are not raised. Two of them were looked at from the air, and both are natural ground.
+- **Large underground mines.** Three were in the regions and two were found, one of them by its heap. The third, Cane Creek at Moab, sinks by 4.2 mm per year at most.
 - **Caverns.** None of the 54 cavern fields with measured ground was listed. The strongest, at 29.046, -95.357 in Texas, reaches 11.8, just under the cut-off. Most show 1 mm per year or less.
   A single cavern hundreds of metres down moves the surface too little.
 - **Waste again.** Four more places passed the cut-off and were dropped, three as landfills and one as a quarry. So all six strong places that are not mines are on or beside waste or pits. The map filter caught four of six.
 - **Away from cities.** In the five regions without a big city, about 21,000 km² searched, two places were listed and both are mines.
-- **Closed mines.** The only sign of old voids is at Carlsbad, which was used for tuning: a place over National Potash, reported closed in 1982, sinks by 13 mm per year.
-  The outline of a second mine, Intrepid's North Mine, covers the same spot, and when that one last worked was not checked.
+- **Closed mines.** No sign of old voids is left. The place over National Potash, reported closed in 1982, is on its tailings.
 
 ## What it means
 
-- Years of velocities find large underground mines in salt with few false alarms, even without a map. They do not find small caverns.
-- Something must tell waste heaps from mines. A heap stands above the ground around it, which a height map would show.
+- One place in seven regions, Big Island, is good evidence of a void found with no map. That mine was in use. Small caverns were not found.
+- Height maps must be part of the next search, for the finds and for the scoring. The heap at National Potash stands only 4 m above its surroundings by the measure used here, so height alone will miss some; bare ground may catch those.
 - Voids that do not move the surface stay out of reach.
