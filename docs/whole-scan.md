@@ -1,5 +1,7 @@
 # Measuring vibration from a whole scan
 
+**Corrected on 28 December 2026, see [back-to-basics.md](back-to-basics.md).** No comparison of one scan with itself can see plain ground that all shakes together; two scans from the same place can.
+
 **We now have a detector that reports the rate and size of ground vibration correctly, down
 to 1 mm at a single spot and 0.2 to 0.4 mm over a group, as long as the ground around each spot is
 still. It finds none at the Osiris Shaft or on Khufu. If all the ground there moved together it
