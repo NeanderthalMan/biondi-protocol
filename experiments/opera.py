@@ -4,6 +4,7 @@ Source: OPERA L3 DISP-S1, NASA/JPL, shown by the ASF displacement portal. No log
 the line of sight in mm per year, clipped at 30, in steps of 0.24; negative is away from the satellite. Tiles are
 kept in data/opera. Web Mercator zoom 12, so a pixel is about 32 m at 32 degrees north.
 """
+import os
 import time
 import urllib.error
 import urllib.request
@@ -32,7 +33,7 @@ def metres(lat):
 
 def fetch(way, x, y):
     path = ROOT / f"data/opera/{way}/{x}_{y}.png"
-    if path.exists():
+    if path.exists() and path.stat().st_size:         # an empty file means "no tile" and is asked for again
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     for i in range(6):
@@ -40,7 +41,7 @@ def fetch(way, x, y):
             b = urllib.request.urlopen(urllib.request.Request(URL.format(way, x, y), headers={"User-Agent": "ground-motion-research/1.0"}), timeout=30).read()
             break
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404):                   # no tile here
+            if e.code == 404:                          # no tile here
                 b = b""
                 break
             time.sleep(2 + i)
@@ -48,7 +49,9 @@ def fetch(way, x, y):
             time.sleep(2 + i)
     else:
         raise OSError(f"no answer for {way} {x} {y}")
-    path.write_bytes(b)
+    part = path.with_suffix(f".{os.getpid()}.part")
+    part.write_bytes(b)
+    part.replace(path)
     return path
 
 

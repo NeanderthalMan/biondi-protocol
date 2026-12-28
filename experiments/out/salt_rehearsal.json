@@ -1,0 +1,170 @@
+{
+ "whole scene": {
+  "right": 8,
+  "false": 2,
+  "left_out": 0,
+  "mines": 4,
+  "p_region": 9.999000099990002e-05,
+  "p_local": 0.0029997000299970002,
+  "finds": {
+   "carlsbad": [
+    {
+     "lat": 32.32123,
+     "lon": -103.8505,
+     "score": 28.4,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 31.26637,
+     "lon": -102.96061,
+     "score": 27.3,
+     "on": null,
+     "left_out": false
+    },
+    {
+     "lat": 32.54725,
+     "lon": -103.77737,
+     "score": 26.5,
+     "on": null,
+     "left_out": false
+    },
+    {
+     "lat": 32.67652,
+     "lon": -103.96276,
+     "score": 25.9,
+     "on": "Amax Potash",
+     "left_out": false
+    },
+    {
+     "lat": 32.49688,
+     "lon": -103.78252,
+     "score": 24.2,
+     "on": "Intrepid Potash East Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.48906,
+     "lon": -103.93187,
+     "score": 23.9,
+     "on": "Intrepid Potash West Mine / Intrepid Potash West mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.32297,
+     "lon": -103.87625,
+     "score": 23.9,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.32906,
+     "lon": -103.88449,
+     "score": 23.9,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.36909,
+     "lon": -103.9226,
+     "score": 22.9,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.4117,
+     "lon": -103.92878,
+     "score": 21.9,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    }
+   ]
+  },
+  "pass": true,
+  "idle_since_before_2016": []
+ },
+ "one degree around the mines": {
+  "right": 8,
+  "false": 2,
+  "left_out": 0,
+  "mines": 5,
+  "p_region": 9.999000099990002e-05,
+  "p_local": 0.0072992700729927005,
+  "finds": {
+   "carlsbad": [
+    {
+     "lat": 32.32152,
+     "lon": -103.8505,
+     "score": 29.1,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.54754,
+     "lon": -103.77737,
+     "score": 26.4,
+     "on": null,
+     "left_out": false
+    },
+    {
+     "lat": 32.67594,
+     "lon": -103.96276,
+     "score": 25.9,
+     "on": "Amax Potash",
+     "left_out": false
+    },
+    {
+     "lat": 32.4963,
+     "lon": -103.78252,
+     "score": 24.1,
+     "on": "Intrepid Potash East Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.48935,
+     "lon": -103.93187,
+     "score": 24.0,
+     "on": "Intrepid Potash West Mine / Intrepid Potash West mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.32326,
+     "lon": -103.87625,
+     "score": 23.9,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.36938,
+     "lon": -103.9226,
+     "score": 23.2,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.41199,
+     "lon": -103.92878,
+     "score": 22.1,
+     "on": "Mosaic Potash / Nash Draw Mine",
+     "left_out": false
+    },
+    {
+     "lat": 32.39286,
+     "lon": -103.93393,
+     "score": 21.7,
+     "on": null,
+     "left_out": false
+    },
+    {
+     "lat": 32.60569,
+     "lon": -103.96894,
+     "score": 20.9,
+     "on": "HB Potash / Intrepid Potash HB Mine",
+     "left_out": false
+    }
+   ]
+  },
+  "pass": true,
+  "idle_since_before_2016": []
+ }
+}
