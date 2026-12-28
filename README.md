@@ -486,7 +486,17 @@ their positions were known.
 
 A new search program then passed at two sealed sites, in Montana and Utah ([docs/blind-coal-2.md](docs/blind-coal-2.md)). Of three places listed, two lie on panels being
 worked at the time, with the right direction and dates, p = 0.0002. The third is a false alarm, and two of the four panels scored were missed. The method sees ground failing over a void
-as it is made. It cannot see an old or stable one.
+as it is made. It cannot see a stable one.
+
+## Old voids before they collapse, from repeated passes
+
+![Ground sinking over the Stebnyk potash mine](experiments/out/collapse_stebnyk.png)
+
+The abandoned potash mine at Stebnyk, Ukraine, collapsed into a 250 m hole in September 2017. Free Sentinel-1 data show the ground there sinking
+from the first passes checked, in February 2016. The rule was fixed before the list of collapses was opened, and it passed: p = 0.0002 over two sites ([docs/collapse-test.md](docs/collapse-test.md)).
+The other sealed site, a salt dome in Texas, showed nothing. Of six known collapses looked at first, one had a warning ([docs/collapse-warning.md](docs/collapse-warning.md)).
+
+The places were given, not searched for. The method needs a roof that is already sagging, and it gives no date for the collapse.
 
 ## Pooling points in phase
 

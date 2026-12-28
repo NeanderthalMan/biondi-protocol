@@ -1,0 +1,29 @@
+{
+ "sites": {
+  "C03": {
+   "name": "Stebnyk potash mine No. 2, first hole",
+   "size_m": 250,
+   "tracks": 2,
+   "places": 8200,
+   "measured": true,
+   "coherence": [
+    0.53,
+    0.5
+   ],
+   "here_mm": 103.8,
+   "each_track_mm": [
+    104.2,
+    73.6
+   ],
+   "typical_mm": 14.0,
+   "one_in_100_mm": 40.6,
+   "findable_mm": 59.1,
+   "p": 0.00012
+  }
+ },
+ "measured": 1,
+ "all": 0.00012000000000000899,
+ "large": 0.00012000000000000899,
+ "small": null,
+ "passes": true
+}

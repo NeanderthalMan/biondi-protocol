@@ -1,0 +1,125 @@
+{
+ "sites": {
+  "O01": {
+   "name": "Pinzan Morado, Coyuca de Catalan",
+   "size_m": 40,
+   "tracks": 2,
+   "places": 7740,
+   "measured": true,
+   "coherence": [
+    0.75,
+    0.83
+   ],
+   "here_mm": 9.7,
+   "each_track_mm": [
+    0.6,
+    -2.2
+   ],
+   "typical_mm": 11.3,
+   "one_in_100_mm": 23.8,
+   "findable_mm": 32.7,
+   "p": 0.63493
+  },
+  "O03": {
+   "name": "Kerdabad",
+   "size_m": 40,
+   "tracks": 2,
+   "places": 54981,
+   "measured": true,
+   "coherence": [
+    0.83,
+    0.84
+   ],
+   "here_mm": -3.7,
+   "each_track_mm": [
+    -4.2,
+    -6.0
+   ],
+   "typical_mm": 2.8,
+   "one_in_100_mm": 14.9,
+   "findable_mm": 21.6,
+   "p": 0.99263
+  },
+  "O08": {
+   "name": "Santa Maria Zacatepec",
+   "size_m": 126,
+   "tracks": 2,
+   "places": 24877,
+   "measured": true,
+   "coherence": [
+    0.81,
+    0.78
+   ],
+   "here_mm": 15.1,
+   "each_track_mm": [
+    14.5,
+    16.4
+   ],
+   "typical_mm": 2.7,
+   "one_in_100_mm": 12.1,
+   "findable_mm": 17.5,
+   "p": 0.00253
+  },
+  "O09": {
+   "name": "Boleslaw near Olkusz",
+   "size_m": 65,
+   "tracks": 2,
+   "places": 23047,
+   "measured": true,
+   "coherence": [
+    0.39,
+    0.38
+   ],
+   "here_mm": 27.0,
+   "each_track_mm": [
+    10.4,
+    -1.8
+   ],
+   "typical_mm": 21.9,
+   "one_in_100_mm": 52.1,
+   "findable_mm": 83.3,
+   "p": 0.34051
+  },
+  "O10": {
+   "name": "Alcaparrosa mine, Tierra Amarilla",
+   "size_m": 36,
+   "tracks": 1,
+   "places": 47637,
+   "measured": true,
+   "coherence": [
+    0.94
+   ],
+   "here_mm": 1.8,
+   "each_track_mm": [
+    1.8
+   ],
+   "typical_mm": 1.1,
+   "one_in_100_mm": 6.8,
+   "findable_mm": 7.6,
+   "p": 0.26781
+  },
+  "O17": {
+   "name": "Gordon Moore Park, Alton",
+   "size_m": 30,
+   "tracks": 1,
+   "places": 29408,
+   "measured": true,
+   "coherence": [
+    0.61
+   ],
+   "here_mm": 7.7,
+   "each_track_mm": [
+    1.3
+   ],
+   "typical_mm": 17.0,
+   "one_in_100_mm": 46.2,
+   "findable_mm": 53.8,
+   "p": 0.85192
+  }
+ },
+ "measured": 6,
+ "all": 0.015084309771589033,
+ "large": 0.005053599100000028,
+ "small": 0.7125944353367571,
+ "passes": true
+}
