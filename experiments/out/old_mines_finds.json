@@ -1,0 +1,159 @@
+{
+ "borsod-lignite-basin": {
+  "crs": "EPSG:32634",
+  "box": [
+   399080,
+   5333040,
+   497280,
+   5369680
+  ],
+  "pairs": [
+   19,
+   19
+  ],
+  "listed": [
+   {
+    "score": 9.7,
+    "lat": 48.28565,
+    "lon": 20.67782,
+    "disc_m": 120,
+    "mm_a_pair": [
+     1.4,
+     1.3
+    ],
+    "bare": 0.0
+   }
+  ],
+  "dropped": []
+ },
+ "boulder-weld-coal-field": {
+  "crs": "EPSG:32613",
+  "box": [
+   440080,
+   4416080,
+   528000,
+   4447480
+  ],
+  "pairs": [
+   22,
+   22
+  ],
+  "listed": [
+   {
+    "score": 9.6,
+    "lat": 40.0495,
+    "lon": -105.13576,
+    "disc_m": 120,
+    "mm_a_pair": [
+     1.7,
+     2.1
+    ],
+    "bare": 0.0
+   }
+  ],
+  "dropped": [
+   {
+    "score": 36.9,
+    "lat": 40.02435,
+    "lon": -105.02789,
+    "disc_m": 120,
+    "mm_a_pair": [
+     5.0,
+     4.9
+    ],
+    "bare": 0.94
+   },
+   {
+    "score": 33.2,
+    "lat": 40.02183,
+    "lon": -105.01148,
+    "disc_m": 120,
+    "mm_a_pair": [
+     7.7,
+     7.1
+    ],
+    "bare": 0.83
+   }
+  ]
+ },
+ "colorado-springs-coal-field": {
+  "crs": "EPSG:32613",
+  "box": [
+   494480,
+   4278600,
+   552000,
+   4317800
+  ],
+  "pairs": [
+   22,
+   22
+  ],
+  "listed": [
+   {
+    "score": 12.6,
+    "lat": 38.83669,
+    "lon": -104.88409,
+    "disc_m": 60,
+    "mm_a_pair": [
+     1.1,
+     1.0
+    ],
+    "bare": 0.0
+   }
+  ],
+  "dropped": []
+ },
+ "edmonton-coal-district": {
+  "crs": "EPSG:32612",
+  "box": [
+   304360,
+   5920040,
+   370160,
+   5956080
+  ],
+  "pairs": [
+   19,
+   19
+  ],
+  "listed": [
+   {
+    "score": 13.6,
+    "lat": 53.60266,
+    "lon": -113.33985,
+    "disc_m": 200,
+    "mm_a_pair": [
+     2.8,
+     2.6
+    ],
+    "bare": 0.0
+   },
+   {
+    "score": 11.7,
+    "lat": 53.54325,
+    "lon": -113.71697,
+    "disc_m": 120,
+    "mm_a_pair": [
+     2.7,
+     4.0
+    ],
+    "bare": 0.16
+   }
+  ],
+  "dropped": []
+ },
+ "kutna-hora-ore-district-and-surroundings": {
+  "crs": "EPSG:32633",
+  "box": [
+   479880,
+   5521040,
+   588720,
+   5546680
+  ],
+  "pairs": [
+   19,
+   18
+  ],
+  "listed": [],
+  "dropped": []
+ }
+}
