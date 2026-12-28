@@ -27,10 +27,11 @@ similar coherence, and p is the share that moved at least as much, in either dir
 | Alton, Illinois, June 2024 | working limestone mine | 30 m | 12 mm | 0.89 | nothing |
 | Pinzan Morado, Mexico, July 2018 | old metal mine | 40 m | 13 mm | 0.97 | nothing |
 | Drumgoosat, Ireland, September 2018 | old gypsum mine | wide sag | 45 mm | 0.67 | nothing; noisy pasture, one track |
-| Olkusz, Poland, January 2022 | old zinc and lead mine | 65 m | | | not measurable, forest |
+| Olkusz, Poland, January 2022 | old zinc and lead mine | 65 m | 27 mm, two tracks | 0.34 | nothing; forest, would miss less than about 80 mm |
 
 Where the collapse is not placed exactly, the largest value within the position error is used, there and at the comparison places alike. That is why
-some large sums mean nothing. At Zacatepec and Kerdabad a place scores the smaller of its two tracks' sums, if they agree in sign. A second track at Olkusz and at Drumgoosat did not cover the site.
+some large sums mean nothing. At Zacatepec and Kerdabad a place scores the smaller of its two tracks' sums, if they agree in sign. A second track at Drumgoosat did not cover the site.
+The first two tracks tried at Olkusz did not cover it either, and it was at first called unmeasurable. Its row comes from two other tracks, measured with the program of `docs/collapse-test.md`.
 Loss of coherence before the collapse was unusual nowhere. Across the collapse itself it was among the top 5 percent at Zacatepec on one track, in Chile and at Drumgoosat, so a hole of
 30 to 40 m is close to the smallest that can be seen even once it is there.
 
@@ -55,5 +56,4 @@ undone the finding. Two web searches found no earlier report of this sinking. Th
 
 ## Next
 
-The sealed half can test one prediction with a rule fixed first: that places about to collapse sink more than similar ground nearby, on two tracks where there are two.
-Large holes and small ones should be scored apart.
+The sealed half tests one prediction with a rule fixed first: that places about to collapse sink more than similar ground nearby. See `docs/collapse-test.md`.

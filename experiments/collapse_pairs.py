@@ -79,24 +79,35 @@ def submit():
     print("credits left", hyp3.check_credits())
 
 
-def fetch(path=PLAN, tag=""):
+def collect(wanted):
+    """Download finished jobs, given as (job name, number expected); the folder has the job's name."""
+    import socket
+
     import hyp3_sdk
+    socket.setdefaulttimeout(120)
     hyp3 = hyp3_sdk.HyP3()
 
-    def one(job, folder):
+    def one(task):
+        job, folder = task
         product = job.files[0]["filename"][:-4]
         if not os.path.exists(os.path.join(folder, product)):
             with tempfile.TemporaryDirectory(dir=DATA) as t:
                 with zipfile.ZipFile(job.download_files(t)[0]) as z:
                     z.extractall(folder, [m for m in z.namelist() if m.endswith(KEEP)])
 
-    for row in json.load(open(path)):
-        folder = os.path.join(DATA, name(row) + tag)
+    tasks = []
+    for label, n in wanted:
+        folder = os.path.join(DATA, label)
         os.makedirs(folder, exist_ok=True)
-        jobs = [j for j in hyp3.find_jobs(name=name(row) + tag) if j.succeeded()]
-        with ThreadPoolExecutor(8) as pool:
-            list(pool.map(lambda j: one(j, folder), jobs))
-        print(name(row), len(jobs), "of", len(row["before"] + row["after"]) - 1, flush=True)
+        jobs = [j for j in hyp3.find_jobs(name=label) if j.succeeded()]
+        print(label, len(jobs), "of", n, flush=True)
+        tasks += [(j, folder) for j in jobs]
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, tasks))
+
+
+def fetch(path=PLAN, tag=""):
+    collect([(name(r) + tag, len(r["before"] + r["after"]) - 1) for r in json.load(open(path))])
 
 
 if __name__ == "__main__":
