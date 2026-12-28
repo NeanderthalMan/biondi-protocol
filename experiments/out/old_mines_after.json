@@ -1,0 +1,57 @@
+{
+ "borsod-lignite-basin": {
+  "km2_over_workings": 52.5,
+  "km2_away": 404,
+  "percent_scoring_over_3": {
+   "over": 1.07,
+   "away": 0.44
+  },
+  "mines": 10,
+  "mines_scoring_5_or_more": 3,
+  "strongest_mine": 9.7
+ },
+ "boulder-weld-coal-field": {
+  "km2_over_workings": 82.6,
+  "km2_away": 490,
+  "percent_scoring_over_3": {
+   "over": 0.2,
+   "away": 0.3
+  },
+  "mines": 56,
+  "mines_scoring_5_or_more": 1,
+  "strongest_mine": 5.5
+ },
+ "colorado-springs-coal-field": {
+  "km2_over_workings": 14.1,
+  "km2_away": 480,
+  "percent_scoring_over_3": {
+   "over": 0.02,
+   "away": 0.34
+  },
+  "mines": 29,
+  "mines_scoring_5_or_more": 0,
+  "strongest_mine": 3.7
+ },
+ "edmonton-coal-district": {
+  "km2_over_workings": 12.9,
+  "km2_away": 473,
+  "percent_scoring_over_3": {
+   "over": 0.0,
+   "away": 0.45
+  },
+  "mines": 30,
+  "mines_scoring_5_or_more": 0,
+  "strongest_mine": 4.3
+ },
+ "kutna-hora-ore-district-and-surroundings": {
+  "km2_over_workings": 12.4,
+  "km2_away": 469,
+  "percent_scoring_over_3": {
+   "over": 0.05,
+   "away": 0.45
+  },
+  "mines": 52,
+  "mines_scoring_5_or_more": 0,
+  "strongest_mine": 4.4
+ }
+}

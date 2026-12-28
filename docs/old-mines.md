@@ -1,5 +1,8 @@
 # Test 27: finding old mines by the sag above them
 
+**Result: fail.** Five places were listed in five regions. One is over an old mine, about what chance would give. Three of the other four are landfills.
+The search finds ground that is sinking, but the old mines in these regions are hardly sinking. The plan below is as pushed in 633dbe9, before the regions were opened; the result follows it.
+
 Test 26 (`docs/collapse-test.md`) showed that the ground over an abandoned potash mine had been sinking for at least 19 months before it collapsed. The place was given.
 This test takes the place away. A program searches whole regions with no mine map, and its finds are compared with sealed maps of old workings.
 
@@ -81,3 +84,51 @@ Three right finds and no false ones pass 89 times in 100, three and one 72, thre
 - **Pass:** old voids whose roofs are giving way can be found from free data without knowing where to look.
 - **Fail with few finds:** such sagging is rare or too slow. The planted bowls show what would have been seen.
 - **Fail with many false alarms:** other things sink the same way, and the search needs another way to tell them apart.
+
+## Result
+
+The finds were pushed at 214fe75 and the maps opened after that.
+
+| Region | Listed place | Score | What is there | Counted as |
+|---|---|---|---|---|
+| Borsod, Hungary | 48.28565, 20.67782 | 9.7 | farmland over old lignite workings (Albert, Edelény, Rudolf) | right |
+| Boulder-Weld, Colorado | 40.04950, -105.13576 | 9.6 | ponds in a gravel-pit area; cause unknown | false |
+| Colorado Springs, Colorado | 38.83669, -104.88409 | 12.6 | a closed landfill under grass, in use from 1970 to the 1980s | false |
+| Edmonton, Alberta | 53.60266, -113.33985 | 13.6 | a landfill | false |
+| Edmonton, Alberta | 53.54325, -113.71697 | 11.7 | a landfill | false |
+| Kutná Hora, Czech Republic | none | | | |
+
+| | Needed | Got |
+|---|---|---|
+| Separate old mines | 3 | 1 |
+| Right against false | at least as many | 1 against 4 |
+| p in the regions | 0.01 | 0.44 |
+| p within 5 km | 0.05 | 0.68 |
+
+All 201 pairs were present. The search stopped with an error at Edmonton, whose two tracks come in different map projections. One track was moved to the other's projection, the search was run again from the start,
+and the first three regions gave the same places. No rule or cut-off changed, and the maps were still sealed.
+
+## Looked at afterwards
+
+**The search does find sinking ground.** Two more places, with scores of 37 and 33, were dropped because the ground is bare. Both are landfills in Colorado. So five of the seven strongest places in the five regions are
+buried waste settling. The one in Colorado Springs is under grass, and the find is about 30 m from the middle of its outline in OpenStreetMap.
+The rule for bare ground was meant to remove landfills and does not remove the ones that have been covered.
+
+**The old mines are hardly sinking.** `experiments/old_mines_after.py` compares ground over the mapped workings with ground away from them. About 0.4 percent of any ground scores above 3 by noise and other causes.
+
+| Region | Workings, km² | Scoring above 3, over workings | Away from them | Mines with any place scoring 5 |
+|---|---|---|---|---|
+| Borsod | 52.5 | 1.07% | 0.44% | 3 of 10 |
+| Boulder-Weld | 82.6 | 0.20% | 0.30% | 1 of 56 |
+| Colorado Springs | 14.1 | 0.02% | 0.34% | 0 of 29 |
+| Edmonton | 12.9 | 0.00% | 0.45% | 0 of 30 |
+| Kutná Hora | 12.4 | 0.05% | 0.45% | 0 of 52 |
+
+In four of the five regions the ground over old workings is, if anything, quieter than the rest. Lowering the cut-off would not have helped there. Borsod is the exception, with more than twice as much sinking over the workings,
+and it is the region with the one right find. This was noticed afterwards and is not a test.
+
+## What it means
+
+- Being old is not enough. These coal and ore mines have either already fallen in or are standing still, and radar sees neither. Small holes over them open without a wide sag, as the known collapses of 30 to 40 m did.
+- What gave Stebnyk away was salt. Salt and potash creep and dissolve, so the ground over them can keep sinking for decades. Daisetta's strongest place is also on or beside a salt dome.
+- A fair next test is old salt and potash mines and caverns, with mapped landfills left out. Landfills are on open maps that say nothing about mines.
