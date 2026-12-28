@@ -20,11 +20,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 INK, COLOURS = "#333333", ("#1f5fa8", "#c8501e")
 
 
-def total(row, e, n=50):
+def total(row, e, n=50, folder=None):
     """Motion of each 30 m disc against the ground 600 to 900 m from the site, mm, added over the pairs."""
     out, days = 0, row["before"]
     for a, b in zip(days, days[1:]):
-        p, c, pixel = look.read(os.path.join(cp.DATA, cp.name(row)), a, b, e, 0)
+        p, c, pixel = look.read(os.path.join(cp.DATA, folder or cp.name(row)), a, b, e, 0)
         m = p.shape[0] // 2, p.shape[1] // 2
         z = np.nan_to_num(c * np.exp(1j * p)).astype("complex64")
         small = ls.mean_over(z, ls.kernel(0, 30, pixel), np.isfinite(p))
@@ -63,4 +63,5 @@ def main():
     fig.savefig(os.path.join(cp.HERE, "out", "collapse_zacatepec.png"), dpi=130)
 
 
-main()
+if __name__ == "__main__":
+    main()
