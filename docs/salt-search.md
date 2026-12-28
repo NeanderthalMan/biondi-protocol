@@ -1,6 +1,7 @@
 # Test 29: finding salt and potash voids with no mine map, from years of radar
 
-**Not run yet.** This is the plan.
+**Result: fail.** Four places were listed in seven regions. Two lie over underground mines, the other two on waste heaps. Three mines were needed.
+Both mines were being worked during the radar years, so this is no evidence for finding voids left standing. The plan below is as committed in 555e9d7; the result follows it.
 
 Test 27 (`docs/old-mines.md`) looked for old coal and ore mines and mostly found landfills. Those mines hardly sink. Salt keeps creeping, so ground over
 salt and potash voids can sink for decades after mining ends. This test searches salt districts, with data about 40 times more sensitive to slow sinking.
@@ -74,3 +75,41 @@ The program is `experiments/salt_score.py`. Places between 6 and 12 mm per year 
 - **Fail:** either such sinking is rarer than Carlsbad suggests, or other causes look the same.
 
 Neither says anything about a sealed chamber in hard rock. Ground over such a void does not move, and this method would not see it.
+
+## Result
+
+Run once. The finds were committed at 5fddfdb and the maps opened after that. The commits had not been pushed when the search ran, so their order rests on this repository's own history.
+
+| Region | Listed place | mm per year | What is there | Counted as |
+|---|---|---|---|---|
+| R1, Green River, Wyoming | 41.71278, -109.73127 | 18.0 | the Big Island trona mine | right |
+| R3, south-east Saskatchewan | 50.46067, -101.53410 | 16.3 | the Rocanville potash mine | right |
+| R5, Detroit and Windsor | 42.01474, -83.22573 | 13.6 | a terraced mound under grass that looks like a closed landfill; not on the map as one | false |
+| R7, Houston and the coast | 29.72279, -95.18709 | 22.2 | a phosphogypsum stack | false |
+| R2 Moab, R4 St Clair, R6 Midland | none | | | |
+
+| | Needed | Got |
+|---|---|---|
+| Separate mines or fields | 3 | 2 |
+| Right against false | at least as many | 2 against 2 |
+| p in the regions | 0.01 | 0.0015 |
+| p within 10 km | 0.05 | 0.13 |
+| Idle since before 2016 | reported only | none |
+
+## Looked at afterwards
+
+None of this is a test.
+
+- **Large underground mines.** Three were in the regions and two were found. The third, Cane Creek at Moab, sinks by 4.2 mm per year at most.
+- **Caverns.** None of the 54 cavern fields with measured ground was listed. The strongest, at 29.046, -95.357 in Texas, reaches 11.8, just under the cut-off. Most show 1 mm per year or less.
+  A single cavern hundreds of metres down moves the surface too little.
+- **Waste again.** Four more places passed the cut-off and were dropped, three as landfills and one as a quarry. So all six strong places that are not mines are on or beside waste or pits. The map filter caught four of six.
+- **Away from cities.** In the five regions without a big city, about 21,000 km² searched, two places were listed and both are mines.
+- **Closed mines.** The only sign of old voids is at Carlsbad, which was used for tuning: a place over National Potash, reported closed in 1982, sinks by 13 mm per year.
+  The outline of a second mine, Intrepid's North Mine, covers the same spot, and when that one last worked was not checked.
+
+## What it means
+
+- Years of velocities find large underground mines in salt with few false alarms, even without a map. They do not find small caverns.
+- Something must tell waste heaps from mines. A heap stands above the ground around it, which a height map would show.
+- Voids that do not move the surface stay out of reach.

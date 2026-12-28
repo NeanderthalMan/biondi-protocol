@@ -1,0 +1,51 @@
+{
+ "right": 2,
+ "false": 2,
+ "left_out": 0,
+ "mines": 2,
+ "p_region": 0.0014998500149985001,
+ "p_local": 0.13308669133086692,
+ "finds": {
+  "r1": [
+   {
+    "lat": 41.71278,
+    "lon": -109.73127,
+    "score": 18.0,
+    "on": "Big Island",
+    "left_out": false
+   }
+  ],
+  "r2": [],
+  "r3": [
+   {
+    "lat": 50.46067,
+    "lon": -101.5341,
+    "score": 16.3,
+    "on": "Rocanville",
+    "left_out": false
+   }
+  ],
+  "r4": [],
+  "r5": [
+   {
+    "lat": 42.01474,
+    "lon": -83.22573,
+    "score": 13.6,
+    "on": null,
+    "left_out": false
+   }
+  ],
+  "r6": [],
+  "r7": [
+   {
+    "lat": 29.72279,
+    "lon": -95.18709,
+    "score": 22.2,
+    "on": null,
+    "left_out": false
+   }
+  ]
+ },
+ "pass": false,
+ "idle_since_before_2016": []
+}
