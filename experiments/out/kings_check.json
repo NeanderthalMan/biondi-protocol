@@ -1,0 +1,250 @@
+{
+ "20240916": {
+  "adjacent": {
+   "shift_correlation_az_rg": [
+    0.999996992456469,
+    0.9999985867015954
+   ],
+   "median_abs_difference_px": 9.264039797275431e-09,
+   "geometry_max_relative_difference": 1.5505374761914936e-11
+  },
+  "lag8": {
+   "shift_correlation_az_rg": [
+    0.9999998947818524,
+    0.9999999691079269
+   ],
+   "median_abs_difference_px": 9.613008887502961e-09,
+   "geometry_max_relative_difference": NaN
+  },
+  "fixed": {
+   "shift_correlation_az_rg": [
+    0.9999999542756617,
+    0.9999999689924794
+   ],
+   "median_abs_difference_px": 1.5444034464923845e-08,
+   "geometry_max_relative_difference": 2.809308341511496e-12
+  }
+ },
+ "20241004": {
+  "adjacent": {
+   "shift_correlation_az_rg": [
+    0.9999989779677497,
+    0.9999997364661392
+   ],
+   "median_abs_difference_px": 8.184720125775744e-09,
+   "geometry_max_relative_difference": 6.745342839842294e-08
+  },
+  "lag8": {
+   "shift_correlation_az_rg": [
+    0.9999999602419668,
+    0.9999999940336515
+   ],
+   "median_abs_difference_px": 8.266471318159568e-09,
+   "geometry_max_relative_difference": NaN
+  },
+  "fixed": {
+   "shift_correlation_az_rg": [
+    0.99999999990461,
+    0.9999999999844711
+   ],
+   "median_abs_difference_px": 1.3620173114781836e-08,
+   "geometry_max_relative_difference": 6.745342839842294e-08
+  }
+ },
+ "20250602": {
+  "adjacent": {
+   "shift_correlation_az_rg": [
+    0.999999999073344,
+    0.9999999987584953
+   ],
+   "median_abs_difference_px": 9.942696353344434e-09,
+   "geometry_max_relative_difference": 6.158860266225474e-08
+  },
+  "lag8": {
+   "shift_correlation_az_rg": [
+    0.9999999993374984,
+    0.9999999996429786
+   ],
+   "median_abs_difference_px": 4.1889656725454215e-08,
+   "geometry_max_relative_difference": NaN
+  },
+  "fixed": {
+   "shift_correlation_az_rg": [
+    0.9999999993626454,
+    0.9999999996568366
+   ],
+   "median_abs_difference_px": 2.2738984314365704e-07,
+   "geometry_max_relative_difference": 1.963584850273037e-11
+  }
+ },
+ "ours": {
+  "King": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 32,
+    "rms": 24,
+    "brightness": 15,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 31,
+    "rms": 18,
+    "brightness": 5,
+    "passes": true
+   },
+   "both": true
+  },
+  "Queen": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 0,
+    "rms": 28,
+    "brightness": 15,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 9,
+    "rms": 22,
+    "brightness": 28,
+    "passes": false
+   },
+   "both": false
+  },
+  "Subterranean": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.48,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 10,
+    "rms": 9,
+    "brightness": 19,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 1,
+    "rms": 1,
+    "brightness": 4,
+    "passes": false
+   },
+   "both": false
+  },
+  "with_kings_recipe": {
+   "King": {
+    "20240916": 31,
+    "20241004": 32,
+    "20250602": 31
+   },
+   "Queen": {
+    "20240916": 27,
+    "20241004": 15,
+    "20250602": 11
+   },
+   "Subterranean": {
+    "20240916": 8,
+    "20241004": 9,
+    "20250602": 24
+   }
+  }
+ },
+ "his_arrays_our_scoring": {
+  "King": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 32,
+    "rms": 24,
+    "brightness": 15,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 31,
+    "rms": 18,
+    "brightness": 5,
+    "passes": true
+   },
+   "both": true
+  },
+  "Queen": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 0,
+    "rms": 28,
+    "brightness": 15,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 9,
+    "rms": 22,
+    "brightness": 28,
+    "passes": false
+   },
+   "both": false
+  },
+  "Subterranean": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.48,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 10,
+    "rms": 9,
+    "brightness": 19,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 1,
+    "rms": 1,
+    "brightness": 5,
+    "passes": false
+   },
+   "both": false
+  },
+  "with_kings_recipe": {
+   "King": {
+    "20240916": 31,
+    "20241004": 32,
+    "20250602": 31
+   },
+   "Queen": {
+    "20240916": 27,
+    "20241004": 15,
+    "20250602": 11
+   },
+   "Subterranean": {
+    "20240916": 8,
+    "20241004": 9,
+    "20250602": 24
+   }
+  }
+ }
+}
