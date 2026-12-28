@@ -33,31 +33,36 @@ OPEN = {"Stebnyk 2017": ["collapse26-collapses_sealed-C03-029_060432_IW2", "coll
         "Daisetta 2023": ["collapse26-collapses_sealed-C22-136_290146_IW1", "collapse26-collapses_sealed-C22-143_305902_IW1"]}
 
 
-def read(product, box):
-    """One pair on the common grid, 40 m."""
+def read(product, box, crs):
+    """One pair on the common grid, 40 m. A scene in another projection is first moved to `crs`, nearest pixel."""
     import rasterio
+    from rasterio.vrt import WarpedVRT
     from rasterio.windows import from_bounds
     a = []
     for kind in ("wrapped_phase", "corr"):
         with rasterio.open(glob.glob(os.path.join(product, f"*_{kind}.tif"))[0]) as src:
-            w = from_bounds(*box, src.transform).round_offsets().round_lengths()
-            m = src.read(1, window=w, boundless=True, fill_value=0).astype("float32")
+            if str(src.crs) == crs:
+                w = from_bounds(*box, src.transform).round_offsets().round_lengths()
+                m = src.read(1, window=w, boundless=True, fill_value=0).astype("float32")
+            else:
+                w, h = (int(round((box[i + 2] - box[i]) / 20)) for i in (0, 1))
+                with WarpedVRT(src, crs=crs, transform=rasterio.transform.from_origin(box[0], box[3], 20, 20), width=w, height=h, nodata=0) as v:
+                    m = v.read(1).astype("float32")
             a.append(np.where(m == 0, np.nan, m))
     return sf.coarse(*a)
 
 
 def grid(folders):
-    """Area common to all scenes, on whole 40 m steps, and the map projection."""
+    """Area common to all scenes, on whole 40 m steps, in the projection of the first one."""
     import rasterio
-    b, crs = [], set()
+    from rasterio.warp import transform_bounds
+    b, crs = [], None
     for f in folders:
         with rasterio.open(sorted(glob.glob(os.path.join(f, "*", "*_corr.tif")))[0]) as src:
-            b.append(src.bounds)
-            crs.add(str(src.crs))
-    if len(crs) != 1:
-        raise ValueError(f"scenes in different projections: {crs}")
+            crs = crs or str(src.crs)
+            b.append(src.bounds if str(src.crs) == crs else transform_bounds(src.crs, crs, *src.bounds))
     up, down = lambda v: int(np.ceil(v / 40) * 40), lambda v: int(np.floor(v / 40) * 40)
-    return (up(max(v[0] for v in b)), up(max(v[1] for v in b)), down(min(v[2] for v in b)), down(min(v[3] for v in b))), crs.pop()
+    return (up(max(v[0] for v in b)), up(max(v[1] for v in b)), down(min(v[2] for v in b)), down(min(v[3] for v in b))), crs
 
 
 def products(folder):
@@ -65,10 +70,10 @@ def products(folder):
 
 
 def stack(job):
-    folder, box, use, extra = job
+    folder, box, crs, use, extra = job
     def pairs():
         for p in use:
-            z, c, ok = read(p, box)
+            z, c, ok = read(p, box, crs)
             yield (z if extra is None else z * extra), c, ok
     return sf.track(pairs(), PIXEL)
 
@@ -78,7 +83,7 @@ def scene(folders, before=None, extra=None):
     box, crs = grid(folders)
     use = [[p for p in products(f) if before is None or os.path.basename(p[:-1]).split("_")[4] < before] for f in folders]
     with ProcessPoolExecutor(len(folders)) as pool:
-        got = list(pool.map(stack, [(f, box, u, extra) for f, u in zip(folders, use)]))
+        got = list(pool.map(stack, [(f, box, crs, u, extra) for f, u in zip(folders, use)]))
     low = np.min([[size[1] for size in g] for g in got], 0)
     size = np.argmax(np.where(np.isfinite(low), low, -np.inf), 0)
     score = np.take_along_axis(low, size[None], 0)[0]
