@@ -17,6 +17,9 @@ cannot: see [docs/negative-result.md](docs/negative-result.md). For a step-by-st
 account written for a general reader, see
 [docs/biondi-protocol-explained.pdf](docs/biondi-protocol-explained.pdf).
 
+The physics and Biondi's other papers were gone through again on 28 December 2026:
+[docs/back-to-basics.md](docs/back-to-basics.md) lists what we had missed. The verdict stands.
+
 A different and ordinary method does find voids that make the ground sink: many radar passes over years.
 A preset test over Germany's salt caverns passed on 24 December 2026 ([below](#salt-caverns-from-many-passes)),
 and another over mapped potash mines in New Mexico on 25 December ([below](#mapped-mine-workings-from-many-passes)).
@@ -32,12 +35,12 @@ describes it, and tests it on scenes where the truth is known.
 | Paper (Fig. 9) | Here | Left open by the paper, and the choice made |
 |---|---|---|
 | 1. One SLC | `biondi/sim.py` | Real data unavailable. Simulated spotlight SLC: point scatterers with a range-displacement history, speckle, noise. |
-| 2–3. Doppler band-pass, master and slave | `biondi/subaperture.py` | Each sub-look keeps half the Doppler band (stated). Number of sub-looks, master–slave offset and taper are not stated: 32 looks, adjacent pairs, no taper. |
+| 2–3. Doppler band-pass, master and slave | `biondi/subaperture.py` | Each sub-look keeps half the Doppler band (stated). Number of sub-looks, master–slave offset and taper are not stated in this paper: 32 looks, adjacent pairs, no taper. His bridge paper gives 800 pairs 1.9 Hz apart; tried in [docs/back-to-basics.md](docs/back-to-basics.md). |
 | 4. Tomographic line | `line` argument | A list of pixels. |
 | 5. Pixel tracking | `biondi/tracking.py` | No equation in the paper. Normalised cross-correlation of detected patches with a 1/100-pixel peak, after the 2019 ships paper (Remote Sens. 11, 1637). Window 16 × 32 pixels. |
 | 6. Eqs. 21–24 | `biondi/tomo.py` | How the complex series is formed (here range + j·azimuth shift), where a baseline comes from in one pass (here sub-look centres spread over a 42 km aperture), which wavelength enters K_z (here the 0.24 m acoustic one), number of depth bins (here one per look). |
 
-Two precursor papers were read for the missing parameters (Remote Sens. 14, 3828 and
+Two precursor papers were read first for the missing parameters; the rest and his patent on 28 December 2026 (Remote Sens. 14, 3828 and
 11, 1637). The first repeats the same description without numbers. The second gives
 numbers that conflict with each other (128 × 128 against 48 × 48 windows, 64× against
 200× oversampling).
@@ -52,8 +55,8 @@ moves and compares it with the smallest motion one radar pass can register.
 
 ![forward model](experiments/out/forward_model.png)
 
-A passive void, including the chambers in Khufu, moves the surface by a thousandth of a
-micrometre or less. The best floor a single pass could reach is a few micrometres, and
+A passive void, including the chambers in Khufu, moves the surface by a few thousandths of a
+micrometre or less (corrected on 28 December 2026). The best floor a single pass could reach is a few micrometres, and
 the floors measured here are 400 to 1,000. Only a tunnel with trains in it comes within a
 factor of ten.
 
@@ -86,7 +89,8 @@ order of the looks, permuting them should wreck the result. Contrast goes from 5
 **The tracker responds only to motion slower than the sub-aperture.** Each sub-look
 integrates 7.5 s of a 15 s aperture. A 1 mm vibration moves the tracked azimuth
 position by up to 0.08 pixel when its period is several seconds, by less than the
-tracking step above about 2 Hz, and by nothing at all from 30 Hz to 12.5 kHz. The
+tracking step above about 2 Hz, and by nothing at all from 30 Hz to 12.5 kHz (with 32 looks; closely
+spaced looks do let a little through, see [docs/back-to-basics.md](docs/back-to-basics.md)). The
 range shift never changes: 1 mm is 1/300 of a range pixel. The slow-drift scene (20 s
 period, 5 mm) confirms the tracker works when there is something for it to see: shifts
 change by up to 0.2 pixel and the tomogram decorrelates from the stationary one (0.31).

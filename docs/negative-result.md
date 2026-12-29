@@ -1,5 +1,7 @@
 # Result: the protocol does not detect voids
 
+**Corrected on 28 December 2026, see [back-to-basics.md](back-to-basics.md).** The figures for chambers are too low by about ten, and L and P band may reach a few metres into very dry rock. The verdict on X-band and on Khufu stands.
+
 23 December 2026. This is the closing report of the void-detection plan (bead bp-qiv).
 
 ## The claim
