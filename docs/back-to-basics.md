@@ -3,6 +3,8 @@
 28 December 2026, bead bp-qiv.51. The physics was worked out again from the start, and Biondi's other papers and his patent were read, not only the three
 used before. Everything here is exploratory. No preset test was run.
 
+> **29 December 2026:** the second open route below, P- and L-band radar through thin dry roofs, was tried on its control site and stopped. See [safsaf.md](safsaf.md).
+
 **We missed several things. None of them rescues the pyramid claim, and two make it weaker. Two open routes to a real void, both under a thin roof.**
 
 ## What changed

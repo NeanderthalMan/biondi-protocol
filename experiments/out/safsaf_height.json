@@ -1,0 +1,33 @@
+{
+ "surface": {
+  "m": -0.04,
+  "se": 0.0,
+  "cells_in_channels": 15947,
+  "tracks": 386
+ },
+ "sign": {
+  "slope": -0.196,
+  "se": 0.008,
+  "each": {
+   "asc": -0.171,
+   "desc": -0.22
+  }
+ },
+ "asc": {
+  "m": -0.08,
+  "kz_plus": -0.29,
+  "kz_minus": 0.12,
+  "worst_north": 0.17,
+  "below": false,
+  "unsigned_m": 0.08
+ },
+ "desc": {
+  "m": -0.18,
+  "kz_plus": -0.44,
+  "kz_minus": 0.1,
+  "worst_north": 0.1,
+  "below": false,
+  "unsigned_m": 0.18
+ },
+ "result": "not shown"
+}

@@ -1,0 +1,15 @@
+{
+ "A": {
+  "r": 0.967,
+  "largest_shifted": 0.084,
+  "pass": true
+ },
+ "yardstick": {
+  "r": 0.528,
+  "largest_shifted": 0.155
+ },
+ "wide_alone": {
+  "r": 0.879,
+  "largest_shifted": 0.094
+ }
+}
