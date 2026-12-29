@@ -51,3 +51,24 @@ PYTHONPATH=.:experiments python experiments/safsaf_nisar.py <folder> data/nisar_
 PYTHONPATH=.:experiments python experiments/safsaf_biomass.py <folder> data/biomass_safsaf    # needs ESA files
 PYTHONPATH=.:experiments python experiments/safsaf_doubt.py <folder>                          # 2 minutes
 ```
+
+## Next: could the height of the echo settle it?
+
+**The radar is precise enough. The open question is the map of the sand surface.** This was worked out without computing the channels' own height, so a test can still be fair.
+
+An echo from the bed of a channel should seem to come from below the sand. At this angle and for dry sand the apparent depth is about 1.5 to 1.75 times the true one, so a bed 2 m down should read about 3 m low.
+
+`experiments/safsaf_height_precision.py` slid the channel shapes over ground to the north, where they mean nothing, and measured the false height differences:
+
+| | |
+|---|---|
+| Typical false difference, one direction | 0.02 to 0.06 m |
+| Worst | 0.15 m |
+| Extra noise inside the darker channels, from their lower coherence | about twice |
+| What a planted 3 m reads as | 1.6 to 1.8 m, since the comparison with the surroundings swallows part of it |
+
+A bed at 2 m should then read about 1.6 m low, more than ten times the noise. If only part of the echo comes from the bed it reads less.
+
+- The phase is measured against a surface map. If that map is wrong by half a metre in the channels only, the result is wrong by about the same. Laser heights from ICESat-2 could check it.
+- ESA's format documents say its own ground-height correction is estimated but not applied by default. We rely on that; the processing settings of these files have not been read.
+- The height tables are already in the files downloaded. No more BIOMASS data is needed.
