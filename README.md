@@ -12,6 +12,8 @@ says the authors disagree.
 
 ## Verdict
 
+**Start with the [final report](docs/final-report.md)**, 29 December 2026. It stands on its own.
+
 The chain as published does not detect voids, and a single-pass method of this kind
 cannot: see [docs/negative-result.md](docs/negative-result.md). For a step-by-step
 account written for a general reader, see
