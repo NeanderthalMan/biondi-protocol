@@ -1,0 +1,170 @@
+{
+ "epe_elastic_mm": 0.48813540342930023,
+ "epe_published_half_swing_mm": [
+  3.0,
+  6.0
+ ],
+ "creep_factor": [
+  6.145835722883619,
+  12.291671445767237
+ ],
+ "floor_mm": {
+  "1 mm per date": 0.24494897427831783,
+  "2 mm per date": 0.48989794855663565,
+  "4 mm per date": 0.9797958971132713
+ },
+ "caverns_mm": {
+  "Epe": {
+   "caverns": 76,
+   "elastic": 0.48813540342930023,
+   "with_creep": [
+    3.0,
+    6.0
+   ]
+  },
+  "Ruestringen": {
+   "caverns": 38,
+   "elastic": 0.3253375855423808,
+   "with_creep": [
+    1.999471355223069,
+    3.998942710446138
+   ]
+  },
+  "Jemgum and Nuettermoor": {
+   "caverns": 38,
+   "elastic": 0.3253375855423808,
+   "with_creep": [
+    1.999471355223069,
+    3.998942710446138
+   ]
+  },
+  "Bad Lauchstaedt": {
+   "caverns": 17,
+   "elastic": 0.178284243165623,
+   "with_creep": [
+    1.0957056704745554,
+    2.1914113409491107
+   ]
+  },
+  "Katharina": {
+   "caverns": 11,
+   "elastic": 0.12454751520312696,
+   "with_creep": [
+    0.7654485681317682,
+    1.5308971362635364
+   ]
+  },
+  "Sottorf": {
+   "caverns": 9,
+   "elastic": 0.10549960621568272,
+   "with_creep": [
+    0.6483832486304975,
+    1.296766497260995
+   ]
+  },
+  "Stassfurt": {
+   "caverns": 9,
+   "elastic": 0.10549960621568272,
+   "with_creep": [
+    0.6483832486304975,
+    1.296766497260995
+   ]
+  },
+  "Blexen": {
+   "caverns": 8,
+   "elastic": 0.09445405881838488,
+   "with_creep": [
+    0.5804991288573803,
+    1.1609982577147606
+   ]
+  },
+  "Xanten": {
+   "caverns": 8,
+   "elastic": 0.09445405881838488,
+   "with_creep": [
+    0.5804991288573803,
+    1.1609982577147606
+   ]
+  },
+  "Bremen-Lesum": {
+   "caverns": 7,
+   "elastic": 0.08340851142108704,
+   "with_creep": [
+    0.512615009084263,
+    1.025230018168526
+   ]
+  },
+  "Huntorf": {
+   "caverns": 6,
+   "elastic": 0.07236296402378922,
+   "with_creep": [
+    0.4447308893111459,
+    0.8894617786222918
+   ]
+  },
+  "Empelde": {
+   "caverns": 5,
+   "elastic": 0.061317416626491386,
+   "with_creep": [
+    0.3768467695380287,
+    0.7536935390760574
+   ]
+  },
+  "Peckensen": {
+   "caverns": 5,
+   "elastic": 0.061317416626491386,
+   "with_creep": [
+    0.3768467695380287,
+    0.7536935390760574
+   ]
+  },
+  "Harsefeld and Ohrensen": {
+   "caverns": 4,
+   "elastic": 0.05034195490042905,
+   "with_creep": [
+    0.3093933847868529,
+    0.6187867695737058
+   ]
+  },
+  "Kraak": {
+   "caverns": 4,
+   "elastic": 0.05034195490042905,
+   "with_creep": [
+    0.3093933847868529,
+    0.6187867695737058
+   ]
+  },
+  "Reckrod": {
+   "caverns": 3,
+   "elastic": 0.03775646617532179,
+   "with_creep": [
+    0.23204503859013967,
+    0.46409007718027934
+   ]
+  },
+  "Kiel-Roenne": {
+   "caverns": 2,
+   "elastic": 0.025170977450214526,
+   "with_creep": [
+    0.15469669239342645,
+    0.3093933847868529
+   ]
+  },
+  "Ruedersdorf": {
+   "caverns": 1,
+   "elastic": 0.013180018724797581,
+   "with_creep": [
+    0.08100222990713597,
+    0.16200445981427194
+   ]
+  }
+ },
+ "other_um": {
+  "Khufu, King's Chamber, weather pressure 2 kPa": 0.009261000000000002,
+  "Khufu, Grand Gallery, weather pressure 2 kPa": 0.027,
+  "Cave 5 m radius, 20 m down, weather pressure 2 kPa": 0.125,
+  "Hoover tunnel, 90 m down, reservoir change passing on 100 kPa": 4.278518518518518,
+  "Roof 10 m wide, 2 m thick, 10 degrees across it, upper limit": 625.0,
+  "Roof 5 m wide, 2 m thick, 10 degrees across it, upper limit": 156.25
+ }
+}

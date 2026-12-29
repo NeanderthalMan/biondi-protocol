@@ -1,0 +1,2130 @@
+[
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   50,
+   21160
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8002399520095981,
+  "half_p": [
+   0.04359128174365127,
+   0.6152769446110777
+  ],
+  "rate_hz": 1.1875,
+  "score": 1.5193421187242273,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.04579222863679233
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   50,
+   65512
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.3609278144371126,
+  "half_p": [
+   0.3021395720855829,
+   0.7738452309538092
+  ],
+  "rate_hz": 2.6875,
+  "score": 1.8361786253199697,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.06853140405553002
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   50,
+   93736
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8138372325534893,
+  "half_p": [
+   0.4903019396120776,
+   0.890621875624875
+  ],
+  "rate_hz": 3.40625,
+  "score": 1.5568831377121606,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.03592144486079879
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   608,
+   33256
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9766046790641871,
+  "half_p": [
+   0.04879024195160968,
+   0.7308538292341532
+  ],
+  "rate_hz": 3.65625,
+  "score": 1.4267756663935196,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.023773141752610402
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   608,
+   93736
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.29614077184563087,
+  "half_p": [
+   0.47330533893221355,
+   0.19636072785442912
+  ],
+  "rate_hz": 2.21875,
+  "score": 1.7099645552201466,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.05353059915480011
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1166,
+   29224
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9692061587682463,
+  "half_p": [
+   0.5606878624275144,
+   0.04099180163967207
+  ],
+  "rate_hz": 3.46875,
+  "score": 1.572784068360825,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.008139429451467813
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   1166,
+   73576
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.878624275144971,
+  "half_p": [
+   0.17416516696660667,
+   0.2705458908218356
+  ],
+  "rate_hz": 0.9375,
+  "score": 1.51836094683302,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.04425392327910981
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   1724,
+   5032
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9406118776244751,
+  "half_p": [
+   0.0637872425514897,
+   0.06798640271945611
+  ],
+  "rate_hz": 1.84375,
+  "score": 1.4278826920149332,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.04900216896065982
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   1724,
+   41320
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.27694461107778445,
+  "half_p": [
+   0.3275344931013797,
+   0.16556688662267546
+  ],
+  "rate_hz": 2.84375,
+  "score": 1.8907621905951815,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.045968901797639
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1724,
+   81640
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8868226354729054,
+  "half_p": [
+   0.11557688462307539,
+   0.5780843831233753
+  ],
+  "rate_hz": 2.9375,
+  "score": 1.5014804225772485,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.05189230945099155
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   2282,
+   9064
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8612277544491101,
+  "half_p": [
+   0.16016796640671865,
+   0.28154369126174766
+  ],
+  "rate_hz": 2.90625,
+  "score": 1.5856947275242754,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.05886247250583864
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   2282,
+   85672
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.27334533093381325,
+  "half_p": [
+   0.4303139372125575,
+   0.7744451109778044
+  ],
+  "rate_hz": 3.4375,
+  "score": 1.829691487827233,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   2840,
+   17128
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.4741051789642072,
+  "half_p": [
+   0.4921015796840632,
+   0.22855428914217157
+  ],
+  "rate_hz": 3.59375,
+  "score": 1.6874263311185669,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.06484365628710205
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   3398,
+   9064
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.2585482903419316,
+  "half_p": [
+   0.02659468106378724,
+   0.22955408918216358
+  ],
+  "rate_hz": 1.53125,
+  "score": 1.7920576156119854,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.07868219267840704
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   3398,
+   37288
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.99000199960008,
+  "half_p": [
+   0.2491501699660068,
+   0.15596880623875226
+  ],
+  "rate_hz": 1.03125,
+  "score": 1.4120380334236995,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.05240496595984211
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   3956,
+   13096
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.34573085382923413,
+  "half_p": [
+   0.0593881223755249,
+   0.15816836632673464
+  ],
+  "rate_hz": 3.9375,
+  "score": 1.812867302891256,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.049102612866227344
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   3956,
+   41320
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7124575084983004,
+  "half_p": [
+   0.0673865226954609,
+   0.36272745450909816
+  ],
+  "rate_hz": 2.5625,
+  "score": 1.669037935284161,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.06592864954663318
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   3956,
+   77608
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9266146770645871,
+  "half_p": [
+   0.015596880623875225,
+   0.8430313937212558
+  ],
+  "rate_hz": 1.625,
+  "score": 1.5215506416164335,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.012473619129966251
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   4514,
+   17128
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.13697260547890422,
+  "half_p": [
+   0.04559088182363527,
+   0.1321735652869426
+  ],
+  "rate_hz": 2.5625,
+  "score": 1.8305955614358849,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.05147554486521367
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   4514,
+   37288
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8160367926414717,
+  "half_p": [
+   0.5450909818036392,
+   0.1279744051189762
+  ],
+  "rate_hz": 3.78125,
+  "score": 1.5154531943424556,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.033893106519137496
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   4514,
+   77608
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.47950409918016396,
+  "half_p": [
+   0.020595880823835233,
+   0.5392921415716857
+  ],
+  "rate_hz": 1.40625,
+  "score": 1.6582067154105862,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.057535203799699626
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   5072,
+   13096
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.14977004599080185,
+  "half_p": [
+   0.021595680863827234,
+   0.3177364527094581
+  ],
+  "rate_hz": 0.5625,
+  "score": 1.873964470085822,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.08231702040250613
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   5072,
+   33256
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.973005398920216,
+  "half_p": [
+   0.9752049590081984,
+   0.1827634473105379
+  ],
+  "rate_hz": 0.71875,
+  "score": 1.4656158418943248,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.035879513356224114
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5072,
+   53416
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.26394721055788845,
+  "half_p": [
+   0.10057988402319536,
+   0.4259148170365927
+  ],
+  "rate_hz": 3.96875,
+  "score": 1.7108196834991298,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.017864721906089783
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   5630,
+   5032
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.6650669866026795,
+  "half_p": [
+   0.17796440711857628,
+   0.08078384323135374
+  ],
+  "rate_hz": 1.40625,
+  "score": 1.7077157985198308,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.044181093767455326
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   5630,
+   25192
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5260947810437913,
+  "half_p": [
+   0.07758448310337933,
+   0.01919616076784643
+  ],
+  "rate_hz": 1.1875,
+  "score": 1.7146153747567645,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.08553867691944815
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   5630,
+   45352
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9718056388722256,
+  "half_p": [
+   0.06418716256748651,
+   0.27894421115776846
+  ],
+  "rate_hz": 1.78125,
+  "score": 1.4959635502364428,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.04992010080633045
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5630,
+   89704
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7158568286342731,
+  "half_p": [
+   0.8862227554489103,
+   0.04439112177564487
+  ],
+  "rate_hz": 3.78125,
+  "score": 1.555012493112429,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.0777028920493681
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6188,
+   13096
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9972005598880224,
+  "half_p": [
+   0.5838832233553289,
+   0.26614677064587083
+  ],
+  "rate_hz": 2.40625,
+  "score": 1.39786098650226,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.042539531271719104
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   6188,
+   33256
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7084583083383323,
+  "half_p": [
+   0.41291741651669667,
+   0.8140371925614877
+  ],
+  "rate_hz": 1.59375,
+  "score": 1.6559479802747077,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   6188,
+   53416
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.48830233953209357,
+  "half_p": [
+   0.5226954609078185,
+   0.1925614877024595
+  ],
+  "rate_hz": 2.46875,
+  "score": 1.8061813005238072,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.04830588694092762
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   6746,
+   5032
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7226554689062188,
+  "half_p": [
+   0.046390721855628876,
+   0.8532293541291741
+  ],
+  "rate_hz": 2.15625,
+  "score": 1.544402531869842,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.05023268361981343
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6746,
+   25192
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.2563487302539492,
+  "half_p": [
+   0.6328734253149371,
+   0.16436712657468505
+  ],
+  "rate_hz": 1.03125,
+  "score": 2.0066713135944814,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.031340157274031624
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   6746,
+   45352
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9686062787442512,
+  "half_p": [
+   0.046390721855628876,
+   0.36992601479704057
+  ],
+  "rate_hz": 3.09375,
+  "score": 1.5177846781599482,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.05313038532357457
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   6746,
+   65512
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.07258548290341932,
+  "half_p": [
+   0.009598080383923215,
+   0.004799040191961607
+  ],
+  "rate_hz": 2.125,
+  "score": 1.9606450817147436,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.06459999652508518
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   7304,
+   21160
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9880023995200959,
+  "half_p": [
+   0.7410517896420716,
+   0.8144371125774845
+  ],
+  "rate_hz": 3.75,
+  "score": 1.472382927287018,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.038881315675274974
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   7304,
+   41320
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.16236752649470107,
+  "half_p": [
+   0.4539092181563687,
+   0.10557888422315537
+  ],
+  "rate_hz": 3.625,
+  "score": 1.9157524645151665,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0555659882500368
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7304,
+   61480
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7464507098580284,
+  "half_p": [
+   0.46870625874825034,
+   0.22835432913417317
+  ],
+  "rate_hz": 2.0,
+  "score": 1.607675014626107,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.05010503090692026
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   7862,
+   9064
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5250949810037993,
+  "half_p": [
+   0.011597680463907219,
+   0.31333733253349333
+  ],
+  "rate_hz": 0.84375,
+  "score": 1.669041058956076,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.08257936347408487
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   7862,
+   29224
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9686062787442512,
+  "half_p": [
+   0.033793241351729654,
+   0.34653069386122776
+  ],
+  "rate_hz": 3.90625,
+  "score": 1.4828174916880268,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.033552468133273665
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   7862,
+   49384
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9532093581283744,
+  "half_p": [
+   0.553489302139572,
+   0.3049390121975605
+  ],
+  "rate_hz": 3.59375,
+  "score": 1.5647367109893493,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7862,
+   77608
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7036592681463707,
+  "half_p": [
+   0.5580883823235353,
+   0.47010597880423916
+  ],
+  "rate_hz": 3.25,
+  "score": 1.6555816062219655,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.03732418903212654
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8420,
+   17128
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8898220355928814,
+  "half_p": [
+   0.06798640271945611,
+   0.9568086382723455
+  ],
+  "rate_hz": 3.625,
+  "score": 1.5119163229356778,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0540283411586711
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   8420,
+   37288
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9956008798240352,
+  "half_p": [
+   0.620875824835033,
+   0.24315136972605478
+  ],
+  "rate_hz": 0.90625,
+  "score": 1.399064342212739,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   8420,
+   57448
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.7604479104179164,
+  "half_p": [
+   0.15336932613477305,
+   0.6302739452109578
+  ],
+  "rate_hz": 2.15625,
+  "score": 1.5827601240423164,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.04129541671234642
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   8420,
+   93736
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.6800639872025595,
+  "half_p": [
+   0.19996000799840033,
+   0.3197360527894421
+  ],
+  "rate_hz": 3.71875,
+  "score": 1.6199819181943171,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.010318107488049403
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8978,
+   17128
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9814037192561488,
+  "half_p": [
+   0.5682863427314537,
+   0.03679264147170566
+  ],
+  "rate_hz": 3.21875,
+  "score": 1.4470197125475488,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0636717460196253
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   8978,
+   37288
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.3145370925814837,
+  "half_p": [
+   0.5488902219556089,
+   0.242751449710058
+  ],
+  "rate_hz": 3.0625,
+  "score": 1.6966727243763873,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.05304654482699704
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   8978,
+   57448
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.38452309538092383,
+  "half_p": [
+   0.11977604479104179,
+   0.49190161967606477
+  ],
+  "rate_hz": 2.375,
+  "score": 1.8241400279824154,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.05724312220602402
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   8978,
+   85672
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.22095580883823235,
+  "half_p": [
+   0.047390521895620874,
+   0.11517696460707859
+  ],
+  "rate_hz": 2.125,
+  "score": 1.8456845572605003,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.07408240932673568
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   9536,
+   9064
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5762847430513898,
+  "half_p": [
+   0.4911017796440712,
+   0.8992201559688062
+  ],
+  "rate_hz": 2.53125,
+  "score": 1.5968339890436891,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.045721335362538564
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   9536,
+   29224
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9334133173365327,
+  "half_p": [
+   0.44471105778844233,
+   0.04999000199960008
+  ],
+  "rate_hz": 3.90625,
+  "score": 1.5479867788924524,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.020134619997801056
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   9536,
+   49384
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8074385122975405,
+  "half_p": [
+   0.28494301139772044,
+   0.22875424915016995
+  ],
+  "rate_hz": 3.375,
+  "score": 1.6060063246308898,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.009650170245796513
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   9536,
+   69544
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.05358928214357129,
+  "half_p": [
+   0.002599480103979204,
+   0.28774245150969807
+  ],
+  "rate_hz": 3.15625,
+  "score": 1.819799673367785,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.03418681708399748
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   9536,
+   97768
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.22655468906218756,
+  "half_p": [
+   0.12577484503099381,
+   0.5116976604679064
+  ],
+  "rate_hz": 2.8125,
+  "score": 1.9003241345532988,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.027234147555009823
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10094,
+   21160
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5510897820435913,
+  "half_p": [
+   0.626874625074985,
+   0.16296740651869626
+  ],
+  "rate_hz": 1.46875,
+  "score": 1.66353570267157,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.03525370229947171
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   10094,
+   41320
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.4143171365726855,
+  "half_p": [
+   0.8342331533693261,
+   0.11597680463907219
+  ],
+  "rate_hz": 3.25,
+  "score": 1.7436922012262888,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   10094,
+   65512
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.528494301139772,
+  "half_p": [
+   0.022595480903819236,
+   0.6650669866026795
+  ],
+  "rate_hz": 3.09375,
+  "score": 1.7888033646106958,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.04133303074202629
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   10652,
+   5032
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.47310537892421517,
+  "half_p": [
+   0.1939612077584483,
+   0.757248550289942
+  ],
+  "rate_hz": 2.28125,
+  "score": 1.7537466149128045,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10652,
+   25192
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.21135772845430914,
+  "half_p": [
+   0.35492901419716055,
+   0.13637272545490903
+  ],
+  "rate_hz": 2.1875,
+  "score": 1.7403475458564552,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.047184920274747334
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   10652,
+   61480
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5388922215556888,
+  "half_p": [
+   0.21035792841431714,
+   0.039192161567686463
+  ],
+  "rate_hz": 3.90625,
+  "score": 1.736157799655897,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   10652,
+   89704
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.878624275144971,
+  "half_p": [
+   0.47630473905218956,
+   0.16936612677464508
+  ],
+  "rate_hz": 2.40625,
+  "score": 1.5877479825282823,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.02002545312402105
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   11210,
+   13096
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9484103179364127,
+  "half_p": [
+   0.15656868626274745,
+   0.4385122975404919
+  ],
+  "rate_hz": 3.28125,
+  "score": 1.5492677796170125,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.03191819855880483
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   11210,
+   33256
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.08078384323135374,
+  "half_p": [
+   0.14177164567086584,
+   0.051989602079584085
+  ],
+  "rate_hz": 2.46875,
+  "score": 1.9006350369751945,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.05812878630796924
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11210,
+   65512
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.4335132973405319,
+  "half_p": [
+   0.14077184563087383,
+   0.6302739452109578
+  ],
+  "rate_hz": 1.84375,
+  "score": 1.721839319297845,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0422316649305461
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   11210,
+   93736
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.6116776644671066,
+  "half_p": [
+   0.593881223755249,
+   0.22935412917416517
+  ],
+  "rate_hz": 2.28125,
+  "score": 1.7778782521605763,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.0578182610896751
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   11768,
+   17128
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.22735452909418116,
+  "half_p": [
+   0.0593881223755249,
+   0.03439312137572485
+  ],
+  "rate_hz": 3.96875,
+  "score": 1.8769969490697895,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.052379053598405875
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   11768,
+   45352
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.03679264147170566,
+  "half_p": [
+   0.19616076784643072,
+   0.0639872025594881
+  ],
+  "rate_hz": 2.8125,
+  "score": 1.9958861939888426,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.0
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11768,
+   65512
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.08898220355928814,
+  "half_p": [
+   0.8304339132173565,
+   0.0033993201359728054
+  ],
+  "rate_hz": 0.78125,
+  "score": 1.981685941861482,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.06702202754691226
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   11768,
+   97768
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.9874025194961008,
+  "half_p": [
+   0.47530493901219756,
+   0.24235152969406118
+  ],
+  "rate_hz": 3.5625,
+  "score": 1.5370615799316916,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.025973012638006346
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   12326,
+   21160
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.5840831833633273,
+  "half_p": [
+   0.16996600679864027,
+   0.09678064387122576
+  ],
+  "rate_hz": 1.40625,
+  "score": 1.6638967073121382,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.06474552057517122
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   12326,
+   45352
+  ],
+  "planted_mm": null,
+  "planted_hz": null,
+  "p": 0.8600279944011198,
+  "half_p": [
+   0.4003199360127974,
+   0.247750449910018
+  ],
+  "rate_hz": 3.40625,
+  "score": 1.5709003845062965,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.048732418321900624
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   50,
+   57448
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.003199360127974405,
+  "half_p": [
+   0.06978604279144171,
+   0.012997400519896021
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.6415027104802724,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.07425528810960287
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1724,
+   73576
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.005398920215956809,
+  "half_p": [
+   0.07938412317536493,
+   0.15216956608678264
+  ],
+  "rate_hz": 0.90625,
+  "score": 3.057673700767926,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.11721844401450725
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   3956,
+   69544
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.1967606478704259,
+  "half_p": [
+   0.976004799040192,
+   0.09938012397520496
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.1251239440552094,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.0781606040114698
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5630,
+   17128
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.032993401319736056,
+  "half_p": [
+   0.1871625674865027,
+   0.041991601679664065
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.638420336571135,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.07750419640833506
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6746,
+   37288
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.02299540091981604,
+  "half_p": [
+   0.009598080383923215,
+   0.1799640071985603
+  ],
+  "rate_hz": 0.90625,
+  "score": 1.9880023583972437,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.07915435589433963
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7862,
+   61480
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.0009998000399920016,
+  "half_p": [
+   0.004999000199960008,
+   0.03819236152769446
+  ],
+  "rate_hz": 0.90625,
+  "score": 3.6886387739729183,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.13086059045967557
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8978,
+   69544
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.02659468106378724,
+  "half_p": [
+   0.020395920815836834,
+   0.054989002199560086
+  ],
+  "rate_hz": 0.90625,
+  "score": 3.3998787018389716,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.09698433064011631
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10094,
+   57448
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.41191761647670466,
+  "half_p": [
+   0.09198160367926415,
+   0.937612477504499
+  ],
+  "rate_hz": 0.90625,
+  "score": 1.7246237011431207,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.058272215333606825
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11210,
+   85672
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.09218156368726255,
+   0.007798440311937612
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.8033607916803387,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.11211210767887209
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   12326,
+   85672
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 0.9,
+  "p": 0.0665866826634673,
+  "half_p": [
+   0.29094181163767247,
+   0.34193161367726455
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.456100892864026,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.08068052940110611
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   50,
+   57448
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0015996800639872025,
+  "half_p": [
+   0.10277944411117776,
+   0.0011997600479904018
+  ],
+  "rate_hz": 2.09375,
+  "score": 3.5383585398606447,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.09489944935746861
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1724,
+   73576
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.011597680463907219,
+  "half_p": [
+   0.001799640071985603,
+   0.372125574885023
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.122906968469109,
+  "groups": 12,
+  "found": false,
+  "size_mm": 0.10728732101876227
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   3956,
+   69544
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.03199360127974405,
+   0.004799040191961607
+  ],
+  "rate_hz": 2.09375,
+  "score": 2.909518173290007,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.09513698830645775
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5630,
+   17128
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.007798440311937612,
+   0.0005998800239952009
+  ],
+  "rate_hz": 2.09375,
+  "score": 3.5455973607844227,
+  "groups": 15,
+  "found": true,
+  "size_mm": 0.09777212568795643
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6746,
+   37288
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.0005998800239952009,
+   0.21575684863027395
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.2506102721409045,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.13861861628517802
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7862,
+   61480
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0005998800239952009,
+  "half_p": [
+   0.0061987602479504095,
+   0.0033993201359728054
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.131913541740566,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.10500992674298813
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8978,
+   69544
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0027994401119776045,
+  "half_p": [
+   0.003599280143971206,
+   0.0065986802639472104
+  ],
+  "rate_hz": 2.09375,
+  "score": 3.627349149623467,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.087825807129132
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10094,
+   57448
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.1261747650469906,
+  "half_p": [
+   0.06858628274345131,
+   0.5322935412917417
+  ],
+  "rate_hz": 2.09375,
+  "score": 1.9276955043771846,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.06118323820174715
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11210,
+   85672
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.0011997600479904018,
+  "half_p": [
+   0.0061987602479504095,
+   0.0005998800239952009
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.8773511043172695,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.11856255991464268
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   12326,
+   85672
+  ],
+  "planted_mm": 0.2,
+  "planted_hz": 2.1,
+  "p": 0.001799640071985603,
+  "half_p": [
+   0.0005998800239952009,
+   0.0061987602479504095
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.599287370084631,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.1393302333763061
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   50,
+   57448
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.0009998000399920016,
+   0.0007998400319936012
+  ],
+  "rate_hz": 0.90625,
+  "score": 5.351930882564034,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.16105750646732603
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1724,
+   73576
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0007998400319936012,
+   0.009998000399920015
+  ],
+  "rate_hz": 0.90625,
+  "score": 5.880467432843576,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.2042351383819924
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   3956,
+   69544
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.03999200159968006,
+  "half_p": [
+   0.8822235552889423,
+   0.01199760047990402
+  ],
+  "rate_hz": 0.90625,
+  "score": 3.824594103490225,
+  "groups": 13,
+  "found": false,
+  "size_mm": 0.10982076602349425
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5630,
+   17128
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.01259748050389922,
+   0.0001999600079984003
+  ],
+  "rate_hz": 0.90625,
+  "score": 5.3223612013466,
+  "groups": 15,
+  "found": true,
+  "size_mm": 0.17443244763822804
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6746,
+   37288
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.0011997600479904018,
+   0.003999200159968006
+  ],
+  "rate_hz": 0.90625,
+  "score": 4.39011872857513,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.15756550180946113
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7862,
+   61480
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0005998800239952009,
+  "half_p": [
+   0.0065986802639472104,
+   0.0033993201359728054
+  ],
+  "rate_hz": 0.90625,
+  "score": 6.386306937737362,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.23367667364636238
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8978,
+   69544
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0009998000399920016,
+  "half_p": [
+   0.002599480103979204,
+   0.0061987602479504095
+  ],
+  "rate_hz": 0.90625,
+  "score": 6.134699682139429,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.19249135511306087
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10094,
+   57448
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.054789042191561686,
+  "half_p": [
+   0.06778644271145771,
+   0.625874825034993
+  ],
+  "rate_hz": 0.90625,
+  "score": 2.7682965190469746,
+  "groups": 15,
+  "found": false,
+  "size_mm": 0.05627325271112678
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11210,
+   85672
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0011997600479904018,
+   0.0003999200159968006
+  ],
+  "rate_hz": 0.90625,
+  "score": 5.801168731837369,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.19615198914702256
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   12326,
+   85672
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 0.9,
+  "p": 0.0015996800639872025,
+  "half_p": [
+   0.014797040591881624,
+   0.03659268146370726
+  ],
+  "rate_hz": 0.90625,
+  "score": 5.163619476567765,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.1663389895061396
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   50,
+   57448
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0003999200159968006,
+   0.0003999200159968006
+  ],
+  "rate_hz": 2.09375,
+  "score": 7.743078819076034,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.2134068063718138
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   1724,
+   73576
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0005998800239952009,
+  "half_p": [
+   0.0003999200159968006,
+   0.0007998400319936012
+  ],
+  "rate_hz": 2.09375,
+  "score": 7.9493362840855,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.24255104387677603
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   3956,
+   69544
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.0013997200559888023,
+   0.002999400119976005
+  ],
+  "rate_hz": 2.09375,
+  "score": 6.147142390084108,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.212639244195625
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   5630,
+   17128
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0001999600079984003,
+   0.0001999600079984003
+  ],
+  "rate_hz": 2.09375,
+  "score": 6.716307470285409,
+  "groups": 15,
+  "found": true,
+  "size_mm": 0.20939673716903331
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   6746,
+   37288
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0003999200159968006,
+   0.0005998800239952009
+  ],
+  "rate_hz": 2.09375,
+  "score": 8.167407729229861,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.2843105635205937
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   7862,
+   61480
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0003999200159968006,
+   0.0009998000399920016
+  ],
+  "rate_hz": 2.09375,
+  "score": 7.951625549161367,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.2404126260143163
+ },
+ {
+  "strip": "15 May, north-west",
+  "land": [
+   8978,
+   69544
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0003999200159968006,
+  "half_p": [
+   0.005598880223955209,
+   0.0003999200159968006
+  ],
+  "rate_hz": 2.09375,
+  "score": 7.267635523999908,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.19363277774537827
+ },
+ {
+  "strip": "15 May, south-east",
+  "land": [
+   10094,
+   57448
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0007998400319936012,
+  "half_p": [
+   0.00639872025594881,
+   0.03819236152769446
+  ],
+  "rate_hz": 2.09375,
+  "score": 4.1132891779578395,
+  "groups": 15,
+  "found": true,
+  "size_mm": 0.15634015030956872
+ },
+ {
+  "strip": "6 October, north-west",
+  "land": [
+   11210,
+   85672
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0003999200159968006,
+   0.0003999200159968006
+  ],
+  "rate_hz": 2.09375,
+  "score": 8.362648120903735,
+  "groups": 13,
+  "found": true,
+  "size_mm": 0.259372336464371
+ },
+ {
+  "strip": "6 October, south-east",
+  "land": [
+   12326,
+   85672
+  ],
+  "planted_mm": 0.4,
+  "planted_hz": 2.1,
+  "p": 0.0001999600079984003,
+  "half_p": [
+   0.0003999200159968006,
+   0.0005998800239952009
+  ],
+  "rate_hz": 2.09375,
+  "score": 8.192451113326713,
+  "groups": 12,
+  "found": true,
+  "size_mm": 0.2744276355659422
+ }
+]

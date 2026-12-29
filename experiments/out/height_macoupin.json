@@ -1,0 +1,106 @@
+{
+ "box": [
+  -89.98,
+  39.0,
+  -89.1,
+  39.6
+ ],
+ "epsg": 26916,
+ "x0": 241940.0,
+ "y1": 4387600.0,
+ "searched_km2": 4650,
+ "surveys": {
+  "old: no pair of lidar surveys": 0.06,
+  "old: unnamed lidar 2010 2010-01-01 2010-12-31": 0.059,
+  "old: unnamed lidar 2015 2015-01-01 2015-12-31": 0.013,
+  "old: unnamed lidar 2014 2014-01-01 2014-12-31": 0.0,
+  "old: unnamed lidar 2017 2017-01-01 2017-12-31": 0.015,
+  "old: Contributed_ILDOT_District_7_QL3 2010-12-07 2011-04-14": 0.0,
+  "old: IL_5_County_2014_15 2014-03-23 2014-03-31": 0.006,
+  "old: Illinois_Contributed_3County_QL3_15 2015-01-01 2015-01-20": 0.004,
+  "old: IL_GreenMacoupinMont_2017_C18 2017-04-07 2017-04-24": 0.562,
+  "old: IL_SouthCentral_2021_D21 2021-03-06 2021-04-12": 0.0,
+  "old: unnamed lidar 2012 2012-01-01 2012-12-31": 0.01,
+  "old: IL_West_Central_Lidar_2017_D17 2017-12-03 2017-12-13": 0.07,
+  "old: NRCS_Christian_County_IL_4ppsm_LiDAR 2014-12-03 2015-03-16": 0.2,
+  "new: no pair of lidar surveys": 0.06,
+  "new: IL_SouthCentral_2021_D21 2021-03-06 2021-04-12": 0.033,
+  "new: IL_10CountyNRCS_D23 2023-12-07 2024-03-29": 0.209,
+  "new: IL_19County_D24 2024-11-23 2026-03-28": 0.698
+ },
+ "editions": [
+  [
+   "old",
+   "USGS_13_n39w090_20120601",
+   2
+  ],
+  [
+   "old",
+   "USGS_13_n39w090_20220318",
+   73
+  ],
+  [
+   "new",
+   "USGS_13_n39w090",
+   74
+  ],
+  [
+   "old",
+   "USGS_13_n40w090_20120601",
+   309
+  ],
+  [
+   "old",
+   "USGS_13_n40w090_20190409",
+   208
+  ],
+  [
+   "old",
+   "USGS_13_n40w090_20221205",
+   4427
+  ],
+  [
+   "new",
+   "USGS_13_n40w090",
+   4945
+  ],
+  [
+   "old",
+   "USGS_13_n40w091_20260323",
+   3
+  ],
+  [
+   "new",
+   "USGS_13_n40w091",
+   3
+  ]
+ ],
+ "picks": [
+  {
+   "i": 2752,
+   "j": 2394,
+   "km2": 3.47,
+   "drop": 1.85,
+   "relief": 5.4,
+   "rough": 0.038,
+   "wild": 0.0,
+   "dug": 0.0,
+   "patches": 3,
+   "all_km2": 5.32,
+   "volume": 9.81,
+   "lon": -89.43099,
+   "lat": 39.11678,
+   "old": [
+    "IL_GreenMacoupinMont_2017_C18",
+    "2017-04-07",
+    "2017-04-24"
+   ],
+   "new": [
+    "IL_19County_D24",
+    "2024-11-23",
+    "2026-03-28"
+   ]
+  }
+ ],
+ "code": "d320c41-dirty"
+}

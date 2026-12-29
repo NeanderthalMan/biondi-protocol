@@ -36,6 +36,7 @@ class Scene:
         self.duration = 2 * g["center_of_aperture"]["time"]
         self.k0 = 2 * self.meta["radar"]["center_frequency"] / C          # cycles per metre
         self.wavelength = 2 / self.k0
+        self.version = json.loads(next(self.dir.glob("*_extended.json")).read_text())["software_version"]
         self._t = np.linspace(0, self.duration, 4001)
         self._theta = P.polyval(self._t, g["polar_angle_polynomial"]["coefficients"])
         poly = g["antenna_reference_point_polynomial"]
@@ -98,4 +99,26 @@ class Scene:
         un = (u / np.linalg.norm(u, axis=1, keepdims=True)) @ self.axes[2]
         k = self.k0 * np.sqrt(1 + (np.asarray(f_az) / self.da / self.k0) ** 2)
         phi = 2 * np.pi * k * np.interp(t, self._t, un) / self.up[2]
+        return phi - np.polyval(np.polyfit(f_az, phi, 1), f_az)
+
+    def range_defocus(self, f_az):
+        """Phase error in radians per metre of slant range from the reference row.
+
+        Fitting a rectangle inside the polar annulus trims the top of the band, so the
+        centre of the processed band sits (pulse - processed bandwidth) / 2 below the
+        radar's centre frequency. SLCs from processor versions 2.57 to 3.8 behave as if
+        that shift was left out when the polar grid was resampled: a point r metres from
+        the reference row keeps 2 pi r dK / (ksf cos(theta)), dK being the shift in cycles
+        per metre. It looks like a height error of 35 to 55 m per km of slant range.
+        Inferred from the images (experiments/height_tilt.py), not from documentation.
+        Later scenes tested do not have it, and there this returns zero.
+        """
+        f_az = np.asarray(f_az)
+        if tuple(int(v) for v in self.version.split(".")[:2]) > (3, 8):
+            return np.zeros(f_az.shape)
+        pulse = self.meta["radar"]["time_varying_parameters"][0]["pulse_bandwidth"]
+        dk = (pulse - self.meta["image"]["processed_range_bandwidth"]) / C
+        theta = np.interp(self.slow_time(f_az) + self.duration / 2, self._t, self._theta)
+        g = self.meta["image"]["image_geometry"]["spatial_frequency_scale_factor_polynomial"]["coefficients"]
+        phi = 2 * np.pi * dk / (P.polyval(theta, g) * np.cos(theta))
         return phi - np.polyval(np.polyfit(f_az, phi, 1), f_az)

@@ -1,0 +1,184 @@
+{
+ "options": {
+  "name": "south_illinois",
+  "map": "/Users/adammorgan/neadamthal.projects/biondi-protocol/.claude/worktrees/agent-a1169d908158595f4/data/team/outsider/dl/il/x/all_coal_mines_py.shp",
+  "mine": "M_INDEX",
+  "years": "OpenYear,AbdYear",
+  "covered": null,
+  "method": "METHOD_LAB=Mechanical Longwall,High Extraction Retreat",
+  "no_method": false,
+  "only": [],
+  "drop": [],
+  "since": [],
+  "until": [],
+  "attempt": 1
+ },
+ "hit_metres": 1000,
+ "outside_map": 0,
+ "counted_by": "mines by M_INDEX",
+ "mines by M_INDEX": {
+  "places": 5,
+  "mines_hit": 5,
+  "expected": 1.36,
+  "p": 0.0006012010386720001,
+  "repeats": 3,
+  "rows": [
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1039",
+    "repeat": false,
+    "chance": 0.428
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1047",
+    "repeat": false,
+    "chance": 0.159
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1052",
+    "repeat": false,
+    "chance": 0.078
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1032",
+    "repeat": false,
+    "chance": 0.439
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1001",
+    "repeat": false,
+    "chance": 0.258
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1047",
+    "repeat": true,
+    "chance": 0.138
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1032",
+    "repeat": true,
+    "chance": 0.418
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "1039",
+    "repeat": true,
+    "chance": 0.485
+   }
+  ]
+ },
+ "mines within 500 m joined": {
+  "places": 5,
+  "mines_hit": 5,
+  "expected": 1.36,
+  "p": 0.0006012010386720001,
+  "repeats": 3,
+  "rows": [
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 18,
+    "repeat": false,
+    "chance": 0.428
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 22,
+    "repeat": false,
+    "chance": 0.159
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 31,
+    "repeat": false,
+    "chance": 0.078
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 26,
+    "repeat": false,
+    "chance": 0.439
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 27,
+    "repeat": false,
+    "chance": 0.258
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 22,
+    "repeat": true,
+    "chance": 0.138
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 26,
+    "repeat": true,
+    "chance": 0.418
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 18,
+    "repeat": true,
+    "chance": 0.485
+   }
+  ]
+ },
+ "passed": true,
+ "years": {
+  "flights": [
+   2011,
+   2021
+  ],
+  "before": {
+   "mines_in_reach": 17,
+   "places": 8,
+   "mines_hit": 0,
+   "expected": 0.75,
+   "p": 1.0
+  },
+  "during": {
+   "mines_in_reach": 5,
+   "places": 5,
+   "mines_hit": 5,
+   "expected": 0.96,
+   "p": 0.00014278992249600002
+  },
+  "after": {
+   "mines_in_reach": 0,
+   "places": 8,
+   "mines_hit": 0,
+   "expected": 0.0,
+   "p": 1.0
+  },
+  "unknown": {
+   "mines_in_reach": 0,
+   "places": 8,
+   "mines_hit": 0,
+   "expected": 0.01,
+   "p": 1.0
+  }
+ }
+}

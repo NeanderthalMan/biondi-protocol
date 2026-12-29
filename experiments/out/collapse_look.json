@@ -1,0 +1,738 @@
+[
+ {
+  "site": "O03",
+  "name": "Kerdabad",
+  "burst": "101_214998_IW2",
+  "size_m": 40,
+  "coherence": 0.84,
+  "controls": 74854,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 7.078,
+    "typical": 9.366,
+    "one_in_100": 27.972,
+    "p": 0.6448,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 4.261,
+    "typical": 6.618,
+    "one_in_100": 25.857,
+    "p": 0.6795,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 1.632,
+    "typical": 1.374,
+    "one_in_100": 7.575,
+    "p": 0.3758,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": -0.034,
+    "typical": 0.026,
+    "one_in_100": 0.174,
+    "p": 0.9762,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.049,
+    "typical": 0.021,
+    "one_in_100": 0.355,
+    "p": 0.193,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.174,
+    "typical": 0.021,
+    "one_in_100": 0.446,
+    "p": 0.0594,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 0.954,
+    "typical": 0.539,
+    "one_in_100": 4.996,
+    "p": 0.1792,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   -0.6,
+   -0.6,
+   -2.4,
+   -3.0,
+   -3.4,
+   -3.3,
+   -3.2,
+   -2.5,
+   -3.6,
+   -3.2,
+   -3.4,
+   -5.1,
+   -5.3,
+   -4.4,
+   -5.5,
+   -5.1,
+   -5.8,
+   -6.0,
+   -6.3
+  ]
+ },
+ {
+  "site": "O03",
+  "name": "Kerdabad",
+  "burst": "108_230695_IW2",
+  "size_m": 40,
+  "coherence": 0.83,
+  "controls": 64278,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 8.161,
+    "typical": 11.037,
+    "one_in_100": 30.302,
+    "p": 0.6531,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 3.778,
+    "typical": 5.006,
+    "one_in_100": 22.605,
+    "p": 0.6468,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 1.693,
+    "typical": 1.137,
+    "one_in_100": 5.499,
+    "p": 0.2323,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": -0.041,
+    "typical": 0.02,
+    "one_in_100": 0.194,
+    "p": 0.9819,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.029,
+    "typical": 0.018,
+    "one_in_100": 0.396,
+    "p": 0.344,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.113,
+    "typical": 0.017,
+    "one_in_100": 0.384,
+    "p": 0.0652,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 1.322,
+    "typical": 0.421,
+    "one_in_100": 3.012,
+    "p": 0.0534,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   -0.2,
+   -0.7,
+   -3.5,
+   -3.7,
+   -4.2,
+   -4.5,
+   -4.5,
+   -4.6,
+   -5.2,
+   -6.2,
+   -6.3,
+   -4.0,
+   -5.0,
+   -5.0,
+   -4.4,
+   -4.4,
+   -3.8,
+   -4.2,
+   -4.9
+  ]
+ },
+ {
+  "site": "O08",
+  "name": "Santa Maria Zacatepec",
+  "burst": "005_008701_IW1",
+  "size_m": 126,
+  "coherence": 0.81,
+  "controls": 34709,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 17.18,
+    "typical": 7.207,
+    "one_in_100": 21.108,
+    "p": 0.0394,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 12.284,
+    "typical": 4.835,
+    "one_in_100": 16.725,
+    "p": 0.0746,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 8.141,
+    "typical": 4.273,
+    "one_in_100": 16.128,
+    "p": 0.1738,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.128,
+    "typical": 0.067,
+    "one_in_100": 0.238,
+    "p": 0.177,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.216,
+    "typical": 0.142,
+    "one_in_100": 0.404,
+    "p": 0.252,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.336,
+    "typical": 0.095,
+    "one_in_100": 0.431,
+    "p": 0.0475,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 2.727,
+    "typical": 1.684,
+    "one_in_100": 8.284,
+    "p": 0.1822,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   0.8,
+   0.0,
+   0.7,
+   0.5,
+   0.0,
+   0.6,
+   1.3,
+   1.6,
+   2.6,
+   4.3,
+   5.4,
+   7.0,
+   7.7,
+   8.6,
+   11.0,
+   10.7,
+   12.8,
+   14.5,
+   14.9
+  ]
+ },
+ {
+  "site": "O08",
+  "name": "Santa Maria Zacatepec",
+  "burst": "143_305969_IW2",
+  "size_m": 126,
+  "coherence": 0.78,
+  "controls": 44714,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 18.683,
+    "typical": 9.276,
+    "one_in_100": 25.066,
+    "p": 0.066,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 15.619,
+    "typical": 4.854,
+    "one_in_100": 17.316,
+    "p": 0.0198,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 10.475,
+    "typical": 4.279,
+    "one_in_100": 16.366,
+    "p": 0.1143,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.114,
+    "typical": 0.064,
+    "one_in_100": 0.258,
+    "p": 0.225,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.06,
+    "typical": 0.135,
+    "one_in_100": 0.377,
+    "p": 0.7809,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.093,
+    "typical": 0.123,
+    "one_in_100": 0.368,
+    "p": 0.6405,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 5.125,
+    "typical": 3.712,
+    "one_in_100": 13.79,
+    "p": 0.3599,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   1.7,
+   2.2,
+   2.2,
+   3.1,
+   3.6,
+   2.7,
+   3.1,
+   2.3,
+   1.9,
+   4.1,
+   6.2,
+   7.3,
+   8.2,
+   10.9,
+   12.0,
+   12.7,
+   14.9,
+   16.4,
+   16.5
+  ]
+ },
+ {
+  "site": "O09",
+  "name": "Boleslaw near Olkusz",
+  "burst": "051_108171_IW2",
+  "size_m": 65,
+  "coherence": 0.31,
+  "controls": 35210,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": -Infinity,
+    "typical": 58.634,
+    "one_in_100": 98.933,
+    "p": 1.0,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": -Infinity,
+    "typical": 31.546,
+    "one_in_100": 58.706,
+    "p": 1.0,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": -Infinity,
+    "typical": 23.072,
+    "one_in_100": 42.132,
+    "p": 1.0,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.125,
+    "typical": 0.049,
+    "one_in_100": 0.173,
+    "p": 0.0492,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": -Infinity,
+    "typical": 0.078,
+    "one_in_100": 0.265,
+    "p": 1.0,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": -Infinity,
+    "typical": 0.047,
+    "one_in_100": 0.124,
+    "p": 1.0,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": -Infinity,
+    "typical": 13.268,
+    "one_in_100": 13.86,
+    "p": 1.0,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ {
+  "site": "O09",
+  "name": "Boleslaw near Olkusz",
+  "burst": "102_217238_IW1",
+  "size_m": 65,
+  "no_data": true
+ },
+ {
+  "site": "O10",
+  "name": "Alcaparrosa mine, Tierra Amarilla",
+  "burst": "156_334172_IW3",
+  "size_m": 36,
+  "coherence": 0.94,
+  "controls": 49078,
+  "pairs": 11,
+  "tests": {
+   "motion, last 11 pairs": {
+    "here": 1.882,
+    "typical": 1.739,
+    "one_in_100": 9.681,
+    "p": 0.445,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 2.325,
+    "typical": 1.636,
+    "one_in_100": 7.411,
+    "p": 0.2661,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 1.919,
+    "typical": 1.099,
+    "one_in_100": 4.618,
+    "p": 0.1575,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.055,
+    "typical": 0.009,
+    "one_in_100": 0.136,
+    "p": 0.0653,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.01,
+    "typical": 0.017,
+    "one_in_100": 0.298,
+    "p": 0.6278,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.289,
+    "typical": 0.018,
+    "one_in_100": 0.364,
+    "p": 0.0237,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 1.677,
+    "typical": 1.041,
+    "one_in_100": 5.57,
+    "p": 0.2222,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   0.3,
+   0.4,
+   1.0,
+   2.2,
+   2.4,
+   2.3,
+   2.3,
+   0.4,
+   1.6,
+   1.1,
+   1.8,
+   0.3
+  ]
+ },
+ {
+  "site": "O17",
+  "name": "Gordon Moore Park, Alton",
+  "burst": "092_195690_IW2",
+  "size_m": 30,
+  "coherence": 0.61,
+  "controls": 29857,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 11.875,
+    "typical": 22.122,
+    "one_in_100": 49.421,
+    "p": 0.8902,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 12.729,
+    "typical": 17.16,
+    "one_in_100": 41.926,
+    "p": 0.7053,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 7.726,
+    "typical": 13.945,
+    "one_in_100": 34.125,
+    "p": 0.82,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": -0.006,
+    "typical": 0.09,
+    "one_in_100": 0.227,
+    "p": 0.9418,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.069,
+    "typical": 0.116,
+    "one_in_100": 0.295,
+    "p": 0.7582,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.211,
+    "typical": 0.116,
+    "one_in_100": 0.31,
+    "p": 0.1051,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 4.243,
+    "typical": 4.952,
+    "one_in_100": 13.812,
+    "p": 0.5687,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   1.9,
+   2.6,
+   1.5,
+   3.0,
+   7.7,
+   5.5,
+   4.2,
+   4.1,
+   4.5,
+   4.2,
+   4.3,
+   2.7,
+   2.2,
+   1.3,
+   3.5,
+   2.9,
+   2.4,
+   1.3,
+   3.3
+  ]
+ },
+ {
+  "site": "O01",
+  "name": "Pinzan Morado, Coyuca de Catalan",
+  "burst": "041_086886_IW2",
+  "size_m": 40,
+  "coherence": 0.83,
+  "controls": 13475,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 13.164,
+    "typical": 26.129,
+    "one_in_100": 45.102,
+    "p": 0.973,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 17.121,
+    "typical": 25.093,
+    "one_in_100": 40.788,
+    "p": 0.8825,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 20.155,
+    "typical": 22.993,
+    "one_in_100": 39.979,
+    "p": 0.6702,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.179,
+    "typical": 0.135,
+    "one_in_100": 0.25,
+    "p": 0.1365,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.202,
+    "typical": 0.162,
+    "one_in_100": 0.318,
+    "p": 0.2531,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.186,
+    "typical": 0.155,
+    "one_in_100": 0.294,
+    "p": 0.2378,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 4.792,
+    "typical": 13.471,
+    "one_in_100": 13.862,
+    "p": 0.9638,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   0.5,
+   -0.3,
+   0.3,
+   -0.3,
+   0.1,
+   -0.4,
+   0.3,
+   -0.1,
+   1.4,
+   1.2,
+   1.5,
+   0.7,
+   1.0,
+   0.6,
+   0.8,
+   -0.2,
+   0.0,
+   -2.2,
+   -1.7
+  ]
+ },
+ {
+  "site": "O04",
+  "name": "Magheracloone and Drumgoosat, Co. Monaghan",
+  "burst": "125_267096_IW3",
+  "size_m": null,
+  "coherence": 0.54,
+  "controls": 48145,
+  "pairs": 18,
+  "tests": {
+   "motion, last 18 pairs": {
+    "here": 44.779,
+    "typical": 49.277,
+    "one_in_100": 76.52,
+    "p": 0.6718,
+    "unit": "mm"
+   },
+   "motion, last 8 pairs": {
+    "here": 43.472,
+    "typical": 34.394,
+    "one_in_100": 56.414,
+    "p": 0.1331,
+    "unit": "mm"
+   },
+   "motion, last 4 pairs": {
+    "here": 21.035,
+    "typical": 27.598,
+    "one_in_100": 42.531,
+    "p": 0.8639,
+    "unit": "mm"
+   },
+   "coherence lost, last 4 pairs": {
+    "here": 0.12,
+    "typical": 0.115,
+    "one_in_100": 0.222,
+    "p": 0.4401,
+    "unit": ""
+   },
+   "coherence lost, last pair": {
+    "here": 0.203,
+    "typical": 0.163,
+    "one_in_100": 0.324,
+    "p": 0.2175,
+    "unit": ""
+   },
+   "ACROSS the collapse: coherence lost": {
+    "here": 0.245,
+    "typical": 0.151,
+    "one_in_100": 0.294,
+    "p": 0.0417,
+    "unit": ""
+   },
+   "ACROSS the collapse: motion": {
+    "here": 13.455,
+    "typical": 13.295,
+    "one_in_100": 13.862,
+    "p": 0.4295,
+    "unit": "mm"
+   }
+  },
+  "running_total_mm": [
+   1.1,
+   0.9,
+   1.4,
+   2.8,
+   0.4,
+   -2.6,
+   -1.6,
+   -1.7,
+   -4.6,
+   -2.4,
+   -3.1,
+   -4.4,
+   -4.1,
+   -1.9,
+   -2.2,
+   2.7,
+   4.8,
+   8.2,
+   9.9
+  ]
+ },
+ {
+  "site": "O04",
+  "name": "Magheracloone and Drumgoosat, Co. Monaghan",
+  "burst": "001_000318_IW2",
+  "size_m": null,
+  "no_data": true
+ }
+]

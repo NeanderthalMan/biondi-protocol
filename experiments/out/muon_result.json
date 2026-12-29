@@ -1,0 +1,49 @@
+{
+ "PASS": true,
+ "p": 0.0020998950052497373,
+ "hits": 5,
+ "false_alarms": 0,
+ "mean_chance_hits": 1.63605,
+ "not_deciding": {
+  "p_without_strongest": 0.3944302784860757,
+  "share_of_confirmed_voids_found": 0.312,
+  "per_map": {
+   "A": {
+    "hit": 2,
+    "neutral": 0,
+    "false": 0
+   },
+   "B": {
+    "hit": 1,
+    "neutral": 0,
+    "false": 0
+   },
+   "C": {
+    "hit": 1,
+    "neutral": 0,
+    "false": 0
+   },
+   "D": {
+    "hit": 1,
+    "neutral": 0,
+    "false": 0
+   }
+  }
+ },
+ "labels": {
+  "A": [
+   "hit",
+   "hit"
+  ],
+  "B": [
+   "hit"
+  ],
+  "C": [
+   "hit"
+  ],
+  "D": [
+   "hit"
+  ]
+ },
+ "candidates_sha256": "5cb1c891f2d3da5327812cab4297f8f9d436bd3d6146a109896b8d39d2d0b979"
+}

@@ -1,0 +1,1146 @@
+{
+ "king": {
+  "recipe": [
+   "lag8",
+   "along",
+   0.3,
+   "whitened"
+  ],
+  "train": 32,
+  "20241004": {
+   "beaten": 3,
+   "rms": 24,
+   "brightness": 15,
+   "passes": false
+  },
+  "20250602": {
+   "beaten": 1,
+   "rms": 15,
+   "brightness": 5,
+   "passes": false
+  },
+  "both": false,
+  "kings_recipe": {
+   "20240916": 32,
+   "20241004": 3,
+   "20250602": 1
+  }
+ },
+ "places": 38,
+ "places_passing_both": 0,
+ "p": 0.02564102564102564,
+ "verdict": "not reproduced",
+ "single_scan_pass_rate": 0.07894736842105263,
+ "single_scan_rank_only_rate": 0.09210526315789473,
+ "chance_rank_only_rate": 0.06060606060606061,
+ "places_passing_both_ranks_with_kings_recipe": 0,
+ "rows": {
+  "King": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.3,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 3,
+    "rms": 24,
+    "brightness": 15,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 1,
+    "rms": 15,
+    "brightness": 5,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 32,
+    "20241004": 3,
+    "20250602": 1
+   }
+  },
+  "Queen": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 30,
+   "20241004": {
+    "beaten": 0,
+    "rms": 27,
+    "brightness": 15,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 28,
+    "rms": 28,
+    "brightness": 28,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 2,
+    "20241004": 22,
+    "20250602": 8
+   }
+  },
+  "Subterranean": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 11,
+    "rms": 13,
+    "brightness": 19,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 27,
+    "rms": 7,
+    "brightness": 4,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 8,
+    "20241004": 11,
+    "20250602": 1
+   }
+  },
+  "E-81N-81": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 23,
+    "rms": 15,
+    "brightness": 4,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 4,
+    "rms": 10,
+    "brightness": 19,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 26,
+    "20241004": 10,
+    "20250602": 4
+   }
+  },
+  "E-81N-54": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 31,
+    "rms": 28,
+    "brightness": 23,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 0,
+    "rms": 16,
+    "brightness": 4,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 29,
+    "20241004": 31,
+    "20250602": 12
+   }
+  },
+  "E-81N-27": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 12,
+    "rms": 24,
+    "brightness": 27,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 26,
+    "rms": 7,
+    "brightness": 25,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 11,
+    "20241004": 11,
+    "20250602": 10
+   }
+  },
+  "E-81N+0": {
+   "recipe": [
+    "adjacent",
+    "elevation",
+    0.48,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 12,
+    "rms": 19,
+    "brightness": 22,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 20,
+    "rms": 13,
+    "brightness": 29,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 18,
+    "20241004": 27,
+    "20250602": 2
+   }
+  },
+  "E-81N+27": {
+   "recipe": [
+    "lag8",
+    "elevation",
+    0.48,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 15,
+    "rms": 8,
+    "brightness": 28,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 28,
+    "rms": 12,
+    "brightness": 7,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 7,
+    "20241004": 21,
+    "20250602": 15
+   }
+  },
+  "E-81N+54": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 27,
+    "rms": 1,
+    "brightness": 4,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 16,
+    "rms": 25,
+    "brightness": 8,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 30,
+    "20241004": 24,
+    "20250602": 6
+   }
+  },
+  "E-81N+81": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 30,
+   "20241004": {
+    "beaten": 2,
+    "rms": 8,
+    "brightness": 17,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 32,
+    "rms": 20,
+    "brightness": 1,
+    "passes": true
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 17,
+    "20241004": 13,
+    "20250602": 28
+   }
+  },
+  "E-54N-81": {
+   "recipe": [
+    "lag8",
+    "elevation",
+    0.48,
+    "whitened"
+   ],
+   "train": 29,
+   "20241004": {
+    "beaten": 28,
+    "rms": 21,
+    "brightness": 14,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 2,
+    "rms": 8,
+    "brightness": 17,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 11,
+    "20241004": 7,
+    "20250602": 9
+   }
+  },
+  "E-54N-54": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 32,
+    "rms": 0,
+    "brightness": 3,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 7,
+    "rms": 28,
+    "brightness": 24,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 31,
+    "20241004": 2,
+    "20250602": 23
+   }
+  },
+  "E-54N-27": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.24,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 10,
+    "rms": 14,
+    "brightness": 16,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 9,
+    "rms": 29,
+    "brightness": 25,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 30,
+    "20241004": 9,
+    "20250602": 6
+   }
+  },
+  "E-54N+0": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 18,
+    "rms": 14,
+    "brightness": 30,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 13,
+    "rms": 9,
+    "brightness": 13,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 14,
+    "20241004": 32,
+    "20250602": 6
+   }
+  },
+  "E-54N+27": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 27,
+    "rms": 27,
+    "brightness": 12,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 15,
+    "rms": 22,
+    "brightness": 12,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 17,
+    "20241004": 0,
+    "20250602": 31
+   }
+  },
+  "E-54N+54": {
+   "recipe": [
+    "lag8",
+    "elevation",
+    0.48,
+    "ordinary"
+   ],
+   "train": 30,
+   "20241004": {
+    "beaten": 20,
+    "rms": 10,
+    "brightness": 17,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 12,
+    "rms": 14,
+    "brightness": 20,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 18,
+    "20241004": 12,
+    "20250602": 19
+   }
+  },
+  "E-54N+81": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 10,
+    "rms": 31,
+    "brightness": 7,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 12,
+    "rms": 3,
+    "brightness": 20,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 20,
+    "20241004": 23,
+    "20250602": 27
+   }
+  },
+  "E-27N-81": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 1,
+    "rms": 9,
+    "brightness": 4,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 22,
+    "rms": 22,
+    "brightness": 16,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 3,
+    "20241004": 28,
+    "20250602": 17
+   }
+  },
+  "E-27N-54": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 28,
+    "rms": 25,
+    "brightness": 1,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 9,
+    "rms": 5,
+    "brightness": 18,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 32,
+    "20241004": 22,
+    "20250602": 21
+   }
+  },
+  "E-27N+54": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 30,
+   "20241004": {
+    "beaten": 26,
+    "rms": 13,
+    "brightness": 20,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 19,
+    "rms": 19,
+    "brightness": 0,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 8,
+    "20241004": 1,
+    "20250602": 29
+   }
+  },
+  "E-27N+81": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.48,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 19,
+    "rms": 0,
+    "brightness": 13,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 29,
+    "rms": 30,
+    "brightness": 12,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 24,
+    "20241004": 26,
+    "20250602": 26
+   }
+  },
+  "E+0N-81": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 7,
+    "rms": 30,
+    "brightness": 21,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 2,
+    "rms": 19,
+    "brightness": 31,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 12,
+    "20241004": 4,
+    "20250602": 5
+   }
+  },
+  "E+0N+54": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 4,
+    "rms": 12,
+    "brightness": 16,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 32,
+    "rms": 14,
+    "brightness": 15,
+    "passes": true
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 12,
+    "20241004": 30,
+    "20250602": 30
+   }
+  },
+  "E+0N+81": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 30,
+   "20241004": {
+    "beaten": 10,
+    "rms": 6,
+    "brightness": 23,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 1,
+    "rms": 31,
+    "brightness": 19,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 18,
+    "20241004": 14,
+    "20250602": 6
+   }
+  },
+  "E+27N-81": {
+   "recipe": [
+    "adjacent",
+    "elevation",
+    0.48,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 4,
+    "rms": 18,
+    "brightness": 6,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 17,
+    "rms": 22,
+    "brightness": 24,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 23,
+    "20241004": 16,
+    "20250602": 9
+   }
+  },
+  "E+27N-54": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.48,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 32,
+    "rms": 10,
+    "brightness": 26,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 26,
+    "rms": 16,
+    "brightness": 6,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 3,
+    "20241004": 21,
+    "20250602": 30
+   }
+  },
+  "E+27N+54": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 4,
+    "rms": 10,
+    "brightness": 20,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 30,
+    "rms": 30,
+    "brightness": 8,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 10,
+    "20241004": 14,
+    "20250602": 1
+   }
+  },
+  "E+27N+81": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 28,
+   "20241004": {
+    "beaten": 23,
+    "rms": 2,
+    "brightness": 16,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 31,
+    "rms": 32,
+    "brightness": 12,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 8,
+    "20241004": 27,
+    "20250602": 21
+   }
+  },
+  "E+54N-81": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 19,
+    "rms": 3,
+    "brightness": 31,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 7,
+    "rms": 27,
+    "brightness": 16,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 32,
+    "20241004": 30,
+    "20250602": 21
+   }
+  },
+  "E+54N-54": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 29,
+    "rms": 27,
+    "brightness": 21,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 17,
+    "rms": 16,
+    "brightness": 12,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 5,
+    "20241004": 21,
+    "20250602": 21
+   }
+  },
+  "E+54N-27": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 27,
+   "20241004": {
+    "beaten": 7,
+    "rms": 20,
+    "brightness": 7,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 13,
+    "rms": 3,
+    "brightness": 23,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 18,
+    "20241004": 17,
+    "20250602": 28
+   }
+  },
+  "E+54N+27": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 8,
+    "rms": 30,
+    "brightness": 16,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 6,
+    "rms": 31,
+    "brightness": 14,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 6,
+    "20241004": 30,
+    "20250602": 22
+   }
+  },
+  "E+54N+54": {
+   "recipe": [
+    "adjacent",
+    "elevation",
+    0.48,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 25,
+    "rms": 27,
+    "brightness": 0,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 21,
+    "rms": 3,
+    "brightness": 19,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 10,
+    "20241004": 32,
+    "20250602": 5
+   }
+  },
+  "E+54N+81": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 29,
+    "rms": 29,
+    "brightness": 22,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 20,
+    "rms": 3,
+    "brightness": 13,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 10,
+    "20241004": 29,
+    "20250602": 31
+   }
+  },
+  "E+81N-81": {
+   "recipe": [
+    "fixed",
+    "elevation",
+    0.24,
+    "whitened"
+   ],
+   "train": 27,
+   "20241004": {
+    "beaten": 12,
+    "rms": 26,
+    "brightness": 14,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 16,
+    "rms": 30,
+    "brightness": 14,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 2,
+    "20241004": 28,
+    "20250602": 31
+   }
+  },
+  "E+81N-54": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.24,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 10,
+    "rms": 31,
+    "brightness": 24,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 29,
+    "rms": 8,
+    "brightness": 16,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 22,
+    "20241004": 28,
+    "20250602": 19
+   }
+  },
+  "E+81N-27": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.24,
+    "whitened"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 1,
+    "rms": 7,
+    "brightness": 26,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 10,
+    "rms": 19,
+    "brightness": 28,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 19,
+    "20241004": 26,
+    "20250602": 4
+   }
+  },
+  "E+81N+0": {
+   "recipe": [
+    "adjacent",
+    "elevation",
+    0.24,
+    "ordinary"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 11,
+    "rms": 8,
+    "brightness": 0,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 19,
+    "rms": 13,
+    "brightness": 6,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 19,
+    "20241004": 13,
+    "20250602": 32
+   }
+  },
+  "E+81N+27": {
+   "recipe": [
+    "lag8",
+    "along",
+    0.3,
+    "ordinary"
+   ],
+   "train": 32,
+   "20241004": {
+    "beaten": 21,
+    "rms": 5,
+    "brightness": 17,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 15,
+    "rms": 10,
+    "brightness": 13,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 22,
+    "20241004": 20,
+    "20250602": 11
+   }
+  },
+  "E+81N+54": {
+   "recipe": [
+    "fixed",
+    "along",
+    0.24,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 31,
+    "rms": 19,
+    "brightness": 22,
+    "passes": true
+   },
+   "20250602": {
+    "beaten": 12,
+    "rms": 17,
+    "brightness": 16,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 1,
+    "20241004": 31,
+    "20250602": 17
+   }
+  },
+  "E+81N+81": {
+   "recipe": [
+    "adjacent",
+    "along",
+    0.3,
+    "whitened"
+   ],
+   "train": 31,
+   "20241004": {
+    "beaten": 10,
+    "rms": 10,
+    "brightness": 7,
+    "passes": false
+   },
+   "20250602": {
+    "beaten": 27,
+    "rms": 29,
+    "brightness": 23,
+    "passes": false
+   },
+   "both": false,
+   "kings_recipe": {
+    "20240916": 30,
+    "20241004": 21,
+    "20250602": 11
+   }
+  }
+ }
+}

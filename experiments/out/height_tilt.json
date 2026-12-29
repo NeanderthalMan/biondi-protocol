@@ -1,0 +1,358 @@
+{
+ "CAPELLA_C14_SP_SLC_HH_20240515064353_20240515064425": {
+  "set": "found",
+  "version": "2.57.3",
+  "lat": 25.27,
+  "lon": 55.31,
+  "incidence": 37.1,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -57.1,
+  "as_delivered": {
+   "points": 222,
+   "offset": 11.1,
+   "tilt": -54.4,
+   "tilt_se": 0.8
+  },
+  "corrected": {
+   "points": 216,
+   "offset": 11.1,
+   "tilt": 2.5,
+   "tilt_se": 0.9
+  }
+ },
+ "CAPELLA_C11_SP_SLC_VV_20240515021801_20240515021830": {
+  "set": "found",
+  "version": "2.57.3",
+  "lat": 45.62,
+  "lon": 9.8,
+  "incidence": 18.4,
+  "bandwidth_mhz": 500,
+  "predicted_tilt": -39.5,
+  "as_delivered": {
+   "points": 51,
+   "offset": 20.6,
+   "tilt": -33.9,
+   "tilt_se": 2.8
+  },
+  "corrected": {
+   "points": 49,
+   "offset": 21.1,
+   "tilt": 5.9,
+   "tilt_se": 3.0
+  }
+ },
+ "CAPELLA_C14_SP_SLC_HH_20240515045057_20240515045138": {
+  "set": "found",
+  "version": "2.57.3",
+  "lat": 50.42,
+  "lon": 8.03,
+  "incidence": 53.4,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -35.7,
+  "as_delivered": {
+   "points": 104,
+   "offset": -35.8,
+   "tilt": -37.3,
+   "tilt_se": 1.6
+  },
+  "corrected": {
+   "points": 108,
+   "offset": -35.6,
+   "tilt": -2.1,
+   "tilt_se": 1.4
+  }
+ },
+ "CAPELLA_C10_SP_SLC_HH_20240801012607_20240801012639": {
+  "set": "found",
+  "version": "2.59.5",
+  "lat": 30.529,
+  "lon": -9.673,
+  "incidence": 51.2,
+  "bandwidth_mhz": 500,
+  "predicted_tilt": -34.6,
+  "as_delivered": {
+   "points": 301,
+   "offset": 58.5,
+   "tilt": -35.1,
+   "tilt_se": 1.2,
+   "held_out_offset_only": 10.4,
+   "guess_from_range": 10.5
+  },
+  "corrected": {
+   "points": 297,
+   "offset": 57.7,
+   "tilt": -1.0,
+   "tilt_se": 1.2,
+   "held_out_offset_only": 4.4,
+   "guess_from_range": 9.9
+  }
+ },
+ "CAPELLA_C13_SP_SLC_HH_20240916215711_20240916215743": {
+  "set": "found",
+  "version": "2.61.0",
+  "lat": 29.975,
+  "lon": 31.131,
+  "incidence": 44.9,
+  "bandwidth_mhz": 500,
+  "predicted_tilt": -41.3,
+  "as_delivered": {
+   "points": 274,
+   "offset": 18.7,
+   "tilt": -41.8,
+   "tilt_se": 0.5,
+   "held_out_offset_only": 28.0,
+   "guess_from_range": 6.9
+  },
+  "corrected": {
+   "points": 272,
+   "offset": 18.3,
+   "tilt": -0.5,
+   "tilt_se": 0.6,
+   "held_out_offset_only": 6.1,
+   "guess_from_range": 6.7
+  }
+ },
+ "CAPELLA_C13_SP_SLC_HH_20241004001939_20241004002012": {
+  "set": "found",
+  "version": "2.62.4",
+  "lat": 29.975,
+  "lon": 31.131,
+  "incidence": 38.6,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -44.4,
+  "as_delivered": {
+   "points": 254,
+   "offset": 10.8,
+   "tilt": -43.3,
+   "tilt_se": 0.6,
+   "held_out_offset_only": 29.0,
+   "guess_from_range": 10.7
+  },
+  "corrected": {
+   "points": 253,
+   "offset": 10.5,
+   "tilt": 0.8,
+   "tilt_se": 0.7,
+   "held_out_offset_only": 6.2,
+   "guess_from_range": 11.0
+  }
+ },
+ "CAPELLA_C13_SP_SLC_HH_20241123062737_20241123062813": {
+  "set": "found",
+  "version": "2.64.3",
+  "lat": 30.044,
+  "lon": 31.236,
+  "incidence": 43.4,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -42.3,
+  "as_delivered": {
+   "points": 726,
+   "offset": -4.2,
+   "tilt": -39.9,
+   "tilt_se": 0.8,
+   "held_out_offset_only": 30.9,
+   "guess_from_range": 5.0
+  },
+  "corrected": {
+   "points": 722,
+   "offset": -4.1,
+   "tilt": 2.1,
+   "tilt_se": 0.7,
+   "held_out_offset_only": 10.6,
+   "guess_from_range": 5.1
+  }
+ },
+ "CAPELLA_C17_SP_SLC_HH_20250628022859_20250628022938": {
+  "set": "found",
+  "version": "3.4.2",
+  "lat": 64.147,
+  "lon": -21.942,
+  "incidence": 53.7,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -45.2,
+  "as_delivered": {
+   "points": 207,
+   "offset": 23.1,
+   "tilt": -44.0,
+   "tilt_se": 1.0
+  },
+  "corrected": {
+   "points": 207,
+   "offset": 23.0,
+   "tilt": 1.9,
+   "tilt_se": 1.0
+  }
+ },
+ "CAPELLA_C17_SP_SLC_HH_20250707232105_20250707232140": {
+  "set": "found",
+  "version": "3.5.1",
+  "lat": 61.211,
+  "lon": -149.897,
+  "incidence": 47.2,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -51.7,
+  "as_delivered": {
+   "points": 66,
+   "offset": 6.5,
+   "tilt": -50.5,
+   "tilt_se": 1.2
+  },
+  "corrected": {
+   "points": 59,
+   "offset": 6.1,
+   "tilt": 0.8,
+   "tilt_se": 1.5
+  }
+ },
+ "CAPELLA_C17_SP_SLC_HH_20250708064827_20250708064906": {
+  "set": "found",
+  "version": "3.5.1",
+  "lat": -12.046,
+  "lon": -77.043,
+  "incidence": 54.2,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -38.2,
+  "as_delivered": {
+   "points": 376,
+   "offset": 0.4,
+   "tilt": -38.8,
+   "tilt_se": 0.4
+  },
+  "corrected": {
+   "points": 383,
+   "offset": 0.7,
+   "tilt": -1.0,
+   "tilt_se": 0.4
+  }
+ },
+ "CAPELLA_C13_SP_SLC_HH_20250830031430_20250830031509": {
+  "set": "found",
+  "version": "3.8.0",
+  "lat": 34.074,
+  "lon": -118.24,
+  "incidence": 50.0,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": -38.6,
+  "as_delivered": {
+   "points": 227,
+   "offset": 37.0,
+   "tilt": -39.2,
+   "tilt_se": 0.6
+  },
+  "corrected": {
+   "points": 225,
+   "offset": 36.6,
+   "tilt": -0.8,
+   "tilt_se": 0.6
+  }
+ },
+ "CAPELLA_C21_SP_SLC_HH_20261124060830_20261124060904": {
+  "set": "found",
+  "version": "3.27.0",
+  "lat": 33.817,
+  "lon": 37.149,
+  "incidence": 42.7,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": 0.0,
+  "as_delivered": {
+   "points": 82,
+   "offset": 31.9,
+   "tilt": 1.9,
+   "tilt_se": 1.8,
+   "held_out_offset_only": 7.0,
+   "guess_from_range": 22.7
+  },
+  "corrected": {
+   "points": 82,
+   "offset": 31.9,
+   "tilt": 1.9,
+   "tilt_se": 1.7,
+   "held_out_offset_only": 7.0,
+   "guess_from_range": 22.7
+  }
+ },
+ "CAPELLA_C06_SP_SLC_HH_20230112213855_20230112213922": {
+  "set": "after",
+  "version": "2.60.3",
+  "lat": 42.23,
+  "lon": -83.506,
+  "incidence": 36.3,
+  "bandwidth_mhz": 500,
+  "predicted_tilt": -52.6,
+  "as_delivered": {
+   "points": 74,
+   "offset": 43.4,
+   "tilt": -54.2,
+   "tilt_se": 1.0
+  },
+  "corrected": {
+   "points": 74,
+   "offset": 43.4,
+   "tilt": -1.9,
+   "tilt_se": 1.0
+  }
+ },
+ "CAPELLA_C10_SP_SLC_HH_20240513191516_20240513191544": {
+  "set": "after",
+  "version": "2.57.2",
+  "lat": 31.308,
+  "lon": 121.555,
+  "incidence": 42.0,
+  "bandwidth_mhz": 500,
+  "predicted_tilt": -46.7,
+  "as_delivered": {
+   "points": 90,
+   "offset": 42.5,
+   "tilt": -42.1,
+   "tilt_se": 2.4
+  },
+  "corrected": {
+   "points": 87,
+   "offset": 41.5,
+   "tilt": 3.1,
+   "tilt_se": 2.1
+  }
+ },
+ "CAPELLA_C13_SP_SLC_VV_20250821045054_20250821045126": {
+  "set": "after",
+  "version": "3.26.0",
+  "lat": 36.194,
+  "lon": -75.742,
+  "incidence": 34.9,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": 0.0,
+  "as_delivered": {
+   "points": 0,
+   "offset": 0.0,
+   "tilt": 0.0,
+   "tilt_se": 0.0
+  },
+  "corrected": {
+   "points": 0,
+   "offset": 0.0,
+   "tilt": 0.0,
+   "tilt_se": 0.0
+  }
+ },
+ "CAPELLA_C18_SP_SLC_VV_20260416234622_20260416234701": {
+  "set": "after",
+  "version": "3.21.0",
+  "lat": 47.217,
+  "lon": 102.863,
+  "incidence": 53.3,
+  "bandwidth_mhz": 600,
+  "predicted_tilt": 0.0,
+  "as_delivered": {
+   "points": 11,
+   "offset": 8.0,
+   "tilt": -5.5,
+   "tilt_se": 8.0
+  },
+  "corrected": {
+   "points": 11,
+   "offset": 8.0,
+   "tilt": -5.5,
+   "tilt_se": 8.6
+  }
+ }
+}

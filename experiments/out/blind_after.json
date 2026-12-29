@@ -1,0 +1,80 @@
+{
+ "blind_picks, mine within 1.0 km": {
+  "picks": 20,
+  "hits": 0,
+  "expected": 0.45,
+  "p": 1.0
+ },
+ "blind_picks, mine within 2.0 km": {
+  "picks": 20,
+  "hits": 4,
+  "expected": 1.29,
+  "p": 0.027548622568871556
+ },
+ "blind_picks, mine within 3.0 km": {
+  "picks": 20,
+  "hits": 4,
+  "expected": 2.16,
+  "p": 0.14474276286185692
+ },
+ "blind_picks, mine within 5.0 km": {
+  "picks": 20,
+  "hits": 5,
+  "expected": 4.15,
+  "p": 0.4013799310034498
+ },
+ "blind_picks, mine within 7.0 km": {
+  "picks": 20,
+  "hits": 8,
+  "expected": 6.43,
+  "p": 0.26833658317084147
+ },
+ "blind_picks, first 10": {
+  "picks": 10,
+  "hits": 2,
+  "expected": 1.23,
+  "p": 0.3559822008899555
+ },
+ "blind_ruled_picks, mine within 1.0 km": {
+  "picks": 20,
+  "hits": 2,
+  "expected": 1.17,
+  "p": 0.33393330333483323
+ },
+ "blind_ruled_picks, mine within 2.0 km": {
+  "picks": 20,
+  "hits": 5,
+  "expected": 2.65,
+  "p": 0.08709564521773912
+ },
+ "blind_ruled_picks, mine within 3.0 km": {
+  "picks": 20,
+  "hits": 5,
+  "expected": 4.03,
+  "p": 0.37078146092695363
+ },
+ "blind_ruled_picks, mine within 5.0 km": {
+  "picks": 20,
+  "hits": 10,
+  "expected": 6.79,
+  "p": 0.06834658267086646
+ },
+ "blind_ruled_picks, mine within 7.0 km": {
+  "picks": 20,
+  "hits": 10,
+  "expected": 9.53,
+  "p": 0.5110744462776862
+ },
+ "blind_ruled_picks, first 10": {
+  "picks": 10,
+  "hits": 8,
+  "expected": 4.55,
+  "p": 0.0143992800359982
+ },
+ "both searches, ruled-out causes removed": {
+  "picks": 26,
+  "hits": 14,
+  "expected": 9.19,
+  "p": 0.023998800059997
+ }
+}

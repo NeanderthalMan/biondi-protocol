@@ -80,3 +80,20 @@ def test_vibration_is_recovered_from_5000_independent_looks(hz):
     i = a[10:].argmax() + 10
     assert abs(f[i] - hz) < 0.05 and abs(a[i] / 50e-6 - 1) < 0.1
     assert scan.amplitude_spectrum(ripple, T)[1][i] < 0.1 * a[i]
+
+
+def test_pooling_in_phase_finds_what_power_misses():
+    rng = np.random.default_rng(0)
+    n, t = 100, np.arange(4000) / 4000
+    noise = lambda: rng.normal(size=(n, t.size)) * np.linspace(1, 3, n)[:, None]
+    ripple = scan.line_spectrum(noise())
+    together = 0.03 * np.sin(2 * np.pi * 300 * t)
+    apart = 0.03 * np.sin(2 * np.pi * 300 * t + rng.uniform(0, 2 * np.pi, (n, 1)))
+    base = noise()
+    for motion, seen in ((together, True), (apart, False)):
+        d = scan.line_spectrum(base + motion)
+        inphase, power = scan.pool_in_phase(d, ripple), scan.pool_power(d, ripple)
+        assert (inphase[5:].argmax() + 5 == 300) == seen
+        assert power[5:].argmax() + 5 != 300
+    null = scan.pool_in_phase(scan.line_spectrum(base), ripple)[5:]
+    assert abs(null.mean() - 1) < 0.15 and abs((null > 3).mean() - np.exp(-3)) < 0.02

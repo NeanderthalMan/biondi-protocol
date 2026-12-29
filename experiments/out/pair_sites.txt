@@ -1,0 +1,14 @@
+614 scenes 2186 same-place pairs
+sites with usable pairs 12
+(39.5, -121.5) pairs 79 shortest gap 1.0 d perp 3838 m (critical 53033) along 0.26 deg relief 33 m C09 20240723043715 20240722053559
+(-23.2, 118.8) pairs 57 shortest gap 3.0 d perp 2473 m (critical 28391) along 0.19 deg relief 33 m C14 20240826130008 20240823141206
+(19.4, -155.3) pairs 53 shortest gap 3.0 d perp 1513 m (critical 24592) along 0.12 deg relief 23 m C14 20240620064136 20240617075329
+(34.1, -118.2) pairs 1 shortest gap 3.0 d perp 58 m (critical 55264) along 0.00 deg relief 21 m C13 20250902021114 20250830031430
+(-12.7, 132.9) pairs 6 shortest gap 3.9 d perp 835 m (critical 44345) along 0.09 deg relief 24 m C10 20240826172227 20240830150350
+(43.1, -77.5) pairs 3 shortest gap 5.9 d perp 65 m (critical 78154) along 0.03 deg relief 17 m C13 20250906221949 20250912201316
+(-30.4, 136.8) pairs 7 shortest gap 14.7 d perp 3477 m (critical 26441) along 0.29 deg relief 7 m C10 20240810162542 20240825093010
+(-23.5, 148.8) pairs 6 shortest gap 14.8 d perp 241 m (critical 58459) along 0.02 deg relief 9 m C13 20250418070312 20250403121933
+(35.3, -75.5) pairs 2 shortest gap 26.5 d perp 143 m (critical 28437) along 0.36 deg relief 1 m C09 20240605032146 20240509150102
+(19.4, -155.2) pairs 1 shortest gap 39.3 d perp 1896 m (critical 41534) along 0.14 deg relief 14 m C10 20240914155717 20240806084128
+(-14.5, 132.4) pairs 2 shortest gap 72.7 d perp 1313 m (critical 24509) along 0.17 deg relief 2 m C10 20230507162051 20230719100229
+(36.2, -75.7) pairs 1 shortest gap 91.6 d perp 142 m (critical 26267) along 0.01 deg relief 2 m C13 20251120200937 20250821045054

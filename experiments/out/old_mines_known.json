@@ -1,0 +1,182 @@
+{
+ "Stebnyk 2017": {
+  "km2": 138,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [
+   {
+    "score": 43.3,
+    "lat": 49.29863,
+    "lon": 23.51634,
+    "disc_m": 120,
+    "mm_a_pair": [
+     8.7,
+     9.5
+    ],
+    "bare": 0.01
+   }
+  ],
+  "dropped": [],
+  "next_best": [
+   6.0,
+   5.8,
+   5.1
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Stebnyk 2016": {
+  "km2": 140,
+  "pairs": [
+   19,
+   19
+  ],
+  "listed": [
+   {
+    "score": 34.7,
+    "lat": 49.29863,
+    "lon": 23.51634,
+    "disc_m": 120,
+    "mm_a_pair": [
+     6.4,
+     6.4
+    ],
+    "bare": 0.01
+   }
+  ],
+  "dropped": [],
+  "next_best": [
+   5.7,
+   4.3,
+   4.0
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Zacatepec 2021": {
+  "km2": 551,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [],
+  "dropped": [],
+  "next_best": [
+   6.2,
+   5.7,
+   5.6
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Zacatepec 2020": {
+  "km2": 553,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [],
+  "dropped": [],
+  "next_best": [
+   6.4,
+   5.3,
+   4.9
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Hamadan 2018": {
+  "km2": 1055,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [],
+  "dropped": [
+   {
+    "score": 18.6,
+    "lat": 35.10239,
+    "lon": 48.85639,
+    "disc_m": 60,
+    "mm_a_pair": [
+     1.9,
+     1.9
+    ],
+    "bare": 0.48
+   }
+  ],
+  "next_best": [
+   7.6,
+   7.2,
+   7.0
+  ],
+  "rising_at_least_as_strong": 1
+ },
+ "Olkusz 2021": {
+  "km2": 244,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [],
+  "dropped": [
+   {
+    "score": 24.5,
+    "lat": 50.28328,
+    "lon": 19.48885,
+    "disc_m": 120,
+    "mm_a_pair": [
+     4.2,
+     3.3
+    ],
+    "bare": 0.32
+   }
+  ],
+  "next_best": [
+   6.9,
+   5.8,
+   3.9
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Pinzan Morado 2018": {
+  "km2": 465,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [],
+  "dropped": [],
+  "next_best": [
+   5.7,
+   4.8,
+   3.9
+  ],
+  "rising_at_least_as_strong": 0
+ },
+ "Daisetta 2023": {
+  "km2": 806,
+  "pairs": [
+   18,
+   18
+  ],
+  "listed": [
+   {
+    "score": 11.6,
+    "lat": 30.13736,
+    "lon": -94.66754,
+    "disc_m": 200,
+    "mm_a_pair": [
+     3.9,
+     4.5
+    ],
+    "bare": 0.0
+   }
+  ],
+  "dropped": [],
+  "next_best": [
+   8.7,
+   8.2,
+   7.9
+  ],
+  "rising_at_least_as_strong": 1
+ }
+}

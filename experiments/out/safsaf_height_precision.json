@@ -1,0 +1,114 @@
+{
+ "asc": {
+  "passes": 6,
+  "kz": [
+   0.132,
+   0.085,
+   0.044,
+   -0.048,
+   -0.097,
+   -0.145
+  ],
+  "coherence_north": [
+   0.37,
+   0.5,
+   0.56,
+   0.6,
+   0.49,
+   0.34
+  ],
+  "coherence_channels": [
+   0.24,
+   0.29,
+   0.35,
+   0.33,
+   0.29,
+   0.23
+  ],
+  "apparent_over_true_depth": [
+   1.49,
+   1.75
+  ],
+  "planted_-3_m_reads": -1.78,
+  "noise_in_channels_over_north": 1.7
+ },
+ "desc": {
+  "passes": 6,
+  "kz": [
+   -0.13,
+   -0.088,
+   -0.046,
+   0.046,
+   0.093,
+   0.14
+  ],
+  "coherence_north": [
+   0.4,
+   0.52,
+   0.65,
+   0.65,
+   0.51,
+   0.38
+  ],
+  "coherence_channels": [
+   0.25,
+   0.31,
+   0.36,
+   0.36,
+   0.29,
+   0.24
+  ],
+  "apparent_over_true_depth": [
+   1.5,
+   1.76
+  ],
+  "planted_-3_m_reads": -1.79,
+  "noise_in_channels_over_north": 1.8
+ },
+ "error_m_against_2_km": {
+  "asc": {
+   "sd": 0.02,
+   "worst": 0.07
+  },
+  "desc": {
+   "sd": 0.02,
+   "worst": 0.07
+  },
+  "both": {
+   "sd": 0.02,
+   "worst": 0.04
+  },
+  "two_directions_agree": -0.1,
+  "sd_per_place_m": [
+   0.9,
+   0.8
+  ],
+  "follows_terrain": [
+   -0.07,
+   -0.07
+  ]
+ },
+ "error_m_against_4_km": {
+  "asc": {
+   "sd": 0.06,
+   "worst": 0.15
+  },
+  "desc": {
+   "sd": 0.04,
+   "worst": 0.1
+  },
+  "both": {
+   "sd": 0.03,
+   "worst": 0.08
+  },
+  "two_directions_agree": -0.09,
+  "sd_per_place_m": [
+   0.9,
+   0.8
+  ],
+  "follows_terrain": [
+   -0.06,
+   -0.06
+  ]
+ }
+}

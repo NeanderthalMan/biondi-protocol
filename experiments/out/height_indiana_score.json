@@ -1,0 +1,44 @@
+{
+ "places": 4,
+ "mines_hit": 2,
+ "expected": 1.02,
+ "p": 0.27035045280000003,
+ "repeats": 0,
+ "rows": [
+  {
+   "metres": 1239,
+   "hit": false,
+   "mine": null,
+   "repeat": false,
+   "chance": 0.21
+  },
+  {
+   "metres": 609,
+   "hit": true,
+   "mine": 77,
+   "repeat": false,
+   "chance": 0.288
+  },
+  {
+   "metres": 1587,
+   "hit": false,
+   "mine": null,
+   "repeat": false,
+   "chance": 0.258
+  },
+  {
+   "metres": 356,
+   "hit": true,
+   "mine": 380,
+   "repeat": false,
+   "chance": 0.265
+  }
+ ],
+ "attempt": 1,
+ "passed": false,
+ "options": [
+  null,
+  null,
+  null
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "block": 0,
+ "first_seed": 2000000,
+ "settings": {
+  "lead_z": {
+   "tunnel": 8.5,
+   "shaft": 6.0,
+   "chamber": 6.0
+  },
+  "shallow_tunnel_z": 12.0,
+  "lead_over_mass": 1.0,
+  "lead_margin": 10.0,
+  "z_min": 4.5,
+  "metres_min": 1.0,
+  "max_candidates": 5,
+  "max_zenith": 60.0,
+  "edge_margin": 5.0,
+  "objects": 9,
+  "add_z": 4.5,
+  "shape_error": 0.2,
+  "weak_rock_margin": 0.0,
+  "height_max": 0.9,
+  "rough": [
+   1.0,
+   1.4,
+   2.0,
+   2.8,
+   4.0
+  ]
+ },
+ "finder_sha256": "b42e99fdc53bf01d289d2c9d9553cc159d211965cf5cd097a563f792c1649c47",
+ "old_voids": {
+  "maps": 240,
+  "count_per_map": {
+   "old": 1.158,
+   "new": 1.312,
+   "difference": 0.154,
+   "one_sigma": 0.083
+  },
+  "hits_per_map": {
+   "old": 1.038,
+   "new": 1.087,
+   "difference": 0.05,
+   "one_sigma": 0.07
+  },
+  "false_per_map": {
+   "old": 0.004,
+   "new": 0.067,
+   "difference": 0.062,
+   "one_sigma": 0.016
+  },
+  "maps_with_false_alarm": {
+   "old": 0.004,
+   "new": 0.067,
+   "difference": 0.062,
+   "one_sigma": 0.017
+  },
+  "maps_with_false_alarm_by_depth": {
+   "0-20": {
+    "maps": 60,
+    "old": 0.0,
+    "new": 0.067
+   },
+   "20-30": {
+    "maps": 180,
+    "old": 0.006,
+    "new": 0.067
+   }
+  },
+  "recall": {
+   "all": {
+    "voids": 579,
+    "old": 0.43,
+    "new": 0.447,
+    "difference": 0.017,
+    "one_sigma": 0.027
+   },
+   "tunnel": {
+    "voids": 296,
+    "old": 0.409,
+    "new": 0.402,
+    "difference": -0.007,
+    "one_sigma": 0.038
+   },
+   "chamber": {
+    "voids": 203,
+    "old": 0.433,
+    "new": 0.493,
+    "difference": 0.059,
+    "one_sigma": 0.036
+   },
+   "shaft": {
+    "voids": 80,
+    "old": 0.5,
+    "new": 0.5,
+    "difference": 0.0,
+    "one_sigma": 0.057
+   }
+  }
+ },
+ "shaft_tunnels": {
+  "maps": 240,
+  "count_per_map": {
+   "old": 1.192,
+   "new": 1.654,
+   "difference": 0.462,
+   "one_sigma": 0.077
+  },
+  "hits_per_map": {
+   "old": 1.146,
+   "new": 1.363,
+   "difference": 0.217,
+   "one_sigma": 0.062
+  },
+  "false_per_map": {
+   "old": 0.004,
+   "new": 0.067,
+   "difference": 0.062,
+   "one_sigma": 0.021
+  },
+  "maps_with_false_alarm": {
+   "old": 0.004,
+   "new": 0.054,
+   "difference": 0.05,
+   "one_sigma": 0.015
+  },
+  "maps_with_false_alarm_by_depth": {
+   "0-20": {
+    "maps": 43,
+    "old": 0.0,
+    "new": 0.047
+   },
+   "20-30": {
+    "maps": 49,
+    "old": 0.0,
+    "new": 0.041
+   },
+   "30-45": {
+    "maps": 56,
+    "old": 0.0,
+    "new": 0.054
+   },
+   "45-99": {
+    "maps": 92,
+    "old": 0.011,
+    "new": 0.065
+   }
+  },
+  "recall": {
+   "all": {
+    "voids": 776,
+    "old": 0.354,
+    "new": 0.421,
+    "difference": 0.067,
+    "one_sigma": 0.019
+   },
+   "tunnel": {
+    "voids": 462,
+    "old": 0.175,
+    "new": 0.31,
+    "difference": 0.134,
+    "one_sigma": 0.025
+   },
+   "stope": {
+    "voids": 76,
+    "old": 0.132,
+    "new": 0.224,
+    "difference": 0.092,
+    "one_sigma": 0.05
+   },
+   "shaft": {
+    "voids": 238,
+    "old": 0.773,
+    "new": 0.702,
+    "difference": -0.071,
+    "one_sigma": 0.021
+   }
+  }
+ },
+ "empty_x1": {
+  "maps": 240,
+  "count_per_map": {
+   "old": 0.004,
+   "new": 0.004,
+   "difference": 0.0,
+   "one_sigma": 0.006
+  },
+  "hits_per_map": {
+   "old": 0.0,
+   "new": 0.0,
+   "difference": 0.0,
+   "one_sigma": 0.0
+  },
+  "false_per_map": {
+   "old": 0.004,
+   "new": 0.004,
+   "difference": 0.0,
+   "one_sigma": 0.006
+  },
+  "maps_with_false_alarm": {
+   "old": 0.004,
+   "new": 0.004,
+   "difference": 0.0,
+   "one_sigma": 0.006
+  },
+  "maps_with_false_alarm_by_depth": {
+   "0-20": {
+    "maps": 37,
+    "old": 0.027,
+    "new": 0.0
+   },
+   "20-30": {
+    "maps": 64,
+    "old": 0.0,
+    "new": 0.016
+   },
+   "30-45": {
+    "maps": 60,
+    "old": 0.0,
+    "new": 0.0
+   },
+   "45-99": {
+    "maps": 79,
+    "old": 0.0,
+    "new": 0.0
+   }
+  },
+  "recall": {}
+ },
+ "empty_x2": {
+  "maps": 240,
+  "count_per_map": {
+   "old": 0.158,
+   "new": 0.075,
+   "difference": -0.083,
+   "one_sigma": 0.035
+  },
+  "hits_per_map": {
+   "old": 0.0,
+   "new": 0.0,
+   "difference": 0.0,
+   "one_sigma": 0.0
+  },
+  "false_per_map": {
+   "old": 0.158,
+   "new": 0.075,
+   "difference": -0.083,
+   "one_sigma": 0.035
+  },
+  "maps_with_false_alarm": {
+   "old": 0.121,
+   "new": 0.033,
+   "difference": -0.087,
+   "one_sigma": 0.021
+  },
+  "maps_with_false_alarm_by_depth": {
+   "0-20": {
+    "maps": 45,
+    "old": 0.133,
+    "new": 0.044
+   },
+   "20-30": {
+    "maps": 59,
+    "old": 0.203,
+    "new": 0.051
+   },
+   "30-45": {
+    "maps": 52,
+    "old": 0.135,
+    "new": 0.019
+   },
+   "45-99": {
+    "maps": 84,
+    "old": 0.048,
+    "new": 0.024
+   }
+  },
+  "recall": {}
+ },
+ "weak_rock": {
+  "maps": 240,
+  "count_per_map": {
+   "old": 0.163,
+   "new": 0.096,
+   "difference": -0.067,
+   "one_sigma": 0.027
+  },
+  "hits_per_map": {
+   "old": 0.0,
+   "new": 0.0,
+   "difference": 0.0,
+   "one_sigma": 0.0
+  },
+  "false_per_map": {
+   "old": 0.163,
+   "new": 0.096,
+   "difference": -0.067,
+   "one_sigma": 0.027
+  },
+  "maps_with_false_alarm": {
+   "old": 0.154,
+   "new": 0.071,
+   "difference": -0.083,
+   "one_sigma": 0.021
+  },
+  "maps_with_false_alarm_by_depth": {
+   "0-20": {
+    "maps": 54,
+    "old": 0.13,
+    "new": 0.111
+   },
+   "20-30": {
+    "maps": 68,
+    "old": 0.118,
+    "new": 0.029
+   },
+   "30-45": {
+    "maps": 45,
+    "old": 0.244,
+    "new": 0.089
+   },
+   "45-99": {
+    "maps": 73,
+    "old": 0.151,
+    "new": 0.068
+   }
+  },
+  "recall": {}
+ }
+}

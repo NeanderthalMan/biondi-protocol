@@ -1,0 +1,316 @@
+{
+ "caverns": [
+  {
+   "name": "Bad Lauchstaedt",
+   "points_inside": 168,
+   "mm_per_year": -1.0,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": 0.01
+  },
+  {
+   "name": "Blexen",
+   "points_inside": 327,
+   "mm_per_year": -0.5,
+   "places": 500,
+   "places_5_50": [
+    -0.7,
+    0.0
+   ],
+   "p": 0.0878
+  },
+  {
+   "name": "Bremen-Lesum",
+   "points_inside": 568,
+   "mm_per_year": -0.4,
+   "places": 500,
+   "places_5_50": [
+    -0.55,
+    0.0
+   ],
+   "p": 0.0739
+  },
+  {
+   "name": "Empelde",
+   "points_inside": 484,
+   "mm_per_year": -0.2,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": 0.1357
+  },
+  {
+   "name": "Harsefeld and Ohrensen",
+   "points_inside": 571,
+   "mm_per_year": -2.2,
+   "places": 500,
+   "places_5_50": [
+    -0.6,
+    0.0
+   ],
+   "p": 0.002
+  },
+  {
+   "name": "Huntorf",
+   "points_inside": 124,
+   "mm_per_year": -0.85,
+   "places": 500,
+   "places_5_50": [
+    -0.6,
+    0.0
+   ],
+   "p": 0.0319
+  },
+  {
+   "name": "Jemgum and Nuettermoor",
+   "points_inside": 262,
+   "mm_per_year": -4.7,
+   "places": 500,
+   "places_5_50": [
+    -0.6,
+    0.0
+   ],
+   "p": 0.002
+  },
+  {
+   "name": "Katharina",
+   "points_inside": 253,
+   "mm_per_year": -0.9,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": 0.006
+  },
+  {
+   "name": "Kiel-Roenne",
+   "points_inside": 116,
+   "mm_per_year": -0.2,
+   "places": 500,
+   "places_5_50": [
+    -0.15,
+    0.0
+   ],
+   "p": 0.024
+  },
+  {
+   "name": "Kraak",
+   "points_inside": 12,
+   "mm_per_year": null,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": null
+  },
+  {
+   "name": "Peckensen",
+   "points_inside": 110,
+   "mm_per_year": -0.5,
+   "places": 500,
+   "places_5_50": [
+    -0.3,
+    0.0
+   ],
+   "p": 0.016
+  },
+  {
+   "name": "Reckrod",
+   "points_inside": 153,
+   "mm_per_year": 0.1,
+   "places": 500,
+   "places_5_50": [
+    -1.55,
+    0.0
+   ],
+   "p": 0.6467
+  },
+  {
+   "name": "Ruedersdorf",
+   "points_inside": 517,
+   "mm_per_year": 0.1,
+   "places": 500,
+   "places_5_50": [
+    -0.3,
+    0.0
+   ],
+   "p": 0.8962
+  },
+  {
+   "name": "Ruestringen",
+   "points_inside": 494,
+   "mm_per_year": -5.9,
+   "places": 500,
+   "places_5_50": [
+    -0.7,
+    0.0
+   ],
+   "p": 0.002
+  },
+  {
+   "name": "Sottorf",
+   "points_inside": 237,
+   "mm_per_year": -0.1,
+   "places": 500,
+   "places_5_50": [
+    -0.9,
+    0.0
+   ],
+   "p": 0.4411
+  },
+  {
+   "name": "Stassfurt",
+   "points_inside": 241,
+   "mm_per_year": -2.8,
+   "places": 500,
+   "places_5_50": [
+    -0.5,
+    0.0
+   ],
+   "p": 0.004
+  },
+  {
+   "name": "Xanten",
+   "points_inside": 312,
+   "mm_per_year": 0.2,
+   "places": 500,
+   "places_5_50": [
+    -3.11,
+    0.0
+   ],
+   "p": 0.9381
+  }
+ ],
+ "pores": [
+  {
+   "name": "Allmenhausen",
+   "points_inside": 50,
+   "mm_per_year": -0.05,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": 0.3373
+  },
+  {
+   "name": "Breitbrunn",
+   "points_inside": 138,
+   "mm_per_year": 0.0,
+   "places": 500,
+   "places_5_50": [
+    -0.3,
+    0.0
+   ],
+   "p": 0.6946
+  },
+  {
+   "name": "Frankenthal",
+   "points_inside": 297,
+   "mm_per_year": 0.2,
+   "places": 500,
+   "places_5_50": [
+    -0.55,
+    0.0
+   ],
+   "p": 0.9421
+  },
+  {
+   "name": "Inzenham",
+   "points_inside": 397,
+   "mm_per_year": -0.2,
+   "places": 500,
+   "places_5_50": [
+    -0.2,
+    0.0
+   ],
+   "p": 0.0559
+  },
+  {
+   "name": "Rehden",
+   "points_inside": 416,
+   "mm_per_year": -0.6,
+   "places": 500,
+   "places_5_50": [
+    -0.35,
+    0.0
+   ],
+   "p": 0.016
+  },
+  {
+   "name": "Sandhausen",
+   "points_inside": 283,
+   "mm_per_year": 0.0,
+   "places": 500,
+   "places_5_50": [
+    -0.3,
+    0.0
+   ],
+   "p": 0.6667
+  },
+  {
+   "name": "Schmidhausen",
+   "points_inside": 72,
+   "mm_per_year": 0.1,
+   "places": 500,
+   "places_5_50": [
+    -0.2,
+    0.0
+   ],
+   "p": 0.8383
+  },
+  {
+   "name": "Stockstadt",
+   "points_inside": 134,
+   "mm_per_year": -0.7,
+   "places": 500,
+   "places_5_50": [
+    -0.2,
+    0.0
+   ],
+   "p": 0.002
+  },
+  {
+   "name": "Uelsen",
+   "points_inside": 76,
+   "mm_per_year": 0.3,
+   "places": 500,
+   "places_5_50": [
+    -0.4,
+    0.0
+   ],
+   "p": 0.9721
+  },
+  {
+   "name": "Wolfersberg",
+   "points_inside": 56,
+   "mm_per_year": 0.1,
+   "places": 500,
+   "places_5_50": [
+    -0.2,
+    0.0
+   ],
+   "p": 0.6327
+  }
+ ],
+ "half_a": 6.206289622903346e-06,
+ "half_b": 5.383996658067979e-06,
+ "pores_fisher": 0.04745800512810857,
+ "caverns_below_pores": 0.030427853044592047,
+ "caverns_at_5_percent": [
+  9,
+  16
+ ],
+ "pores_at_5_percent": [
+  2,
+  10
+ ],
+ "pass": true
+}

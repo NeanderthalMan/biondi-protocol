@@ -1,0 +1,96 @@
+[
+ {
+  "case": "as scored",
+  "setting": 0,
+  "r": 0.598,
+  "largest_shifted": 0.114
+ },
+ {
+  "case": "NISAR blurred, passed off as BIOMASS",
+  "setting": 0.7,
+  "r": 0.329,
+  "largest_shifted": 0.12
+ },
+ {
+  "case": "NISAR blurred, passed off as BIOMASS",
+  "setting": 1.5,
+  "r": 0.763,
+  "largest_shifted": 0.163
+ },
+ {
+  "case": "NISAR blurred, passed off as BIOMASS",
+  "setting": 2.5,
+  "r": 0.91,
+  "largest_shifted": 0.199
+ },
+ {
+  "case": "BIOMASS, with blurred L-band copies also known",
+  "setting": [
+   1.5,
+   3
+  ],
+  "r": 0.565,
+  "largest_shifted": 0.105
+ },
+ {
+  "case": "BIOMASS, linear fit on blurred copies inside the dark channels",
+  "setting": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "r": 0.547,
+  "largest_shifted": 0.124
+ },
+ {
+  "case": "split passes, same direction",
+  "setting": 0,
+  "r": 0.885,
+  "largest_shifted": 0.146
+ },
+ {
+  "case": "like for like",
+  "setting": [
+   "BIOMASS",
+   0
+  ],
+  "r": 0.57,
+  "largest_shifted": 0.179,
+  "left_over_dB": 0.45,
+  "share_of_variance": 0.173
+ },
+ {
+  "case": "like for like",
+  "setting": [
+   "NISAR",
+   0
+  ],
+  "r": 0.142,
+  "largest_shifted": 0.118,
+  "left_over_dB": 0.32,
+  "share_of_variance": 0.145
+ },
+ {
+  "case": "like for like",
+  "setting": [
+   "NISAR_blurred",
+   1.5
+  ],
+  "r": 0.2,
+  "largest_shifted": 0.172,
+  "left_over_dB": 0.25,
+  "share_of_variance": 0.054
+ },
+ {
+  "case": "like for like",
+  "setting": [
+   "NISAR_blurred",
+   2.5
+  ],
+  "r": 0.259,
+  "largest_shifted": 0.236,
+  "left_over_dB": 0.21,
+  "share_of_variance": 0.03
+ }
+]

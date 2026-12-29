@@ -1,0 +1,150 @@
+{
+ "picks": 20,
+ "hits": 5,
+ "expected": 4.15,
+ "p": 0.4013799310034498,
+ "mines": 9814,
+ "pass": false,
+ "places": [
+  {
+   "lat": 51.4901,
+   "lon": 14.5715,
+   "mm_per_year": -45.5,
+   "km_to_mine": 18.74,
+   "control_rate": 0.09
+  },
+  {
+   "lat": 50.9191,
+   "lon": 6.4831,
+   "mm_per_year": -39.2,
+   "km_to_mine": 19.51,
+   "control_rate": 0.125
+  },
+  {
+   "lat": 50.8696,
+   "lon": 6.6112,
+   "mm_per_year": -35.7,
+   "km_to_mine": 15.52,
+   "control_rate": 0.015
+  },
+  {
+   "lat": 51.5845,
+   "lon": 14.2102,
+   "mm_per_year": -34.6,
+   "km_to_mine": 4.89,
+   "control_rate": 0.05
+  },
+  {
+   "lat": 51.8723,
+   "lon": 14.5829,
+   "mm_per_year": -34.6,
+   "km_to_mine": 35.55,
+   "control_rate": 0.0
+  },
+  {
+   "lat": 51.5036,
+   "lon": 10.4094,
+   "mm_per_year": -32.5,
+   "km_to_mine": 1.58,
+   "control_rate": 0.325
+  },
+  {
+   "lat": 51.0674,
+   "lon": 6.4713,
+   "mm_per_year": -32.2,
+   "km_to_mine": 14.41,
+   "control_rate": 0.13
+  },
+  {
+   "lat": 51.4092,
+   "lon": 14.7243,
+   "mm_per_year": -31.7,
+   "km_to_mine": 11.8,
+   "control_rate": 0.08
+  },
+  {
+   "lat": 51.1214,
+   "lon": 12.3954,
+   "mm_per_year": -18.8,
+   "km_to_mine": 10.75,
+   "control_rate": 0.245
+  },
+  {
+   "lat": 52.277,
+   "lon": 11.7681,
+   "mm_per_year": -17.9,
+   "km_to_mine": 5.76,
+   "control_rate": 0.17
+  },
+  {
+   "lat": 50.8291,
+   "lon": 6.4547,
+   "mm_per_year": -13.6,
+   "km_to_mine": 10.92,
+   "control_rate": 0.36
+  },
+  {
+   "lat": 51.4362,
+   "lon": 10.5354,
+   "mm_per_year": -13.3,
+   "km_to_mine": 1.65,
+   "control_rate": 0.505
+  },
+  {
+   "lat": 50.991,
+   "lon": 6.607,
+   "mm_per_year": -12.1,
+   "km_to_mine": 24.54,
+   "control_rate": 0.0
+  },
+  {
+   "lat": 51.7419,
+   "lon": 7.1123,
+   "mm_per_year": -10.4,
+   "km_to_mine": 1.27,
+   "control_rate": 0.38
+  },
+  {
+   "lat": 51.1484,
+   "lon": 12.1947,
+   "mm_per_year": -10.3,
+   "km_to_mine": 14.76,
+   "control_rate": 0.175
+  },
+  {
+   "lat": 51.6475,
+   "lon": 7.7359,
+   "mm_per_year": -10.0,
+   "km_to_mine": 1.76,
+   "control_rate": 0.64
+  },
+  {
+   "lat": 50.8201,
+   "lon": 6.7392,
+   "mm_per_year": -9.5,
+   "km_to_mine": 5.24,
+   "control_rate": 0.03
+  },
+  {
+   "lat": 50.7482,
+   "lon": 6.5728,
+   "mm_per_year": -7.6,
+   "km_to_mine": 16.47,
+   "control_rate": 0.38
+  },
+  {
+   "lat": 50.7662,
+   "lon": 6.8602,
+   "mm_per_year": -7.6,
+   "km_to_mine": 6.14,
+   "control_rate": 0.08
+  },
+  {
+   "lat": 50.0198,
+   "lon": 8.635,
+   "mm_per_year": -7.5,
+   "km_to_mine": 7.96,
+   "control_rate": 0.37
+  }
+ ]
+}

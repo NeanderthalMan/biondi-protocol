@@ -1,0 +1,50 @@
+{
+ "right": 1,
+ "false": 4,
+ "left_out": 0,
+ "mines": 1,
+ "p_region": 0.4373562643735626,
+ "p_local": 0.6813318668133187,
+ "finds": {
+  "borsod-lignite-basin": [
+   {
+    "lat": 48.28565,
+    "lon": 20.67782,
+    "score": 9.7,
+    "on": "Albert (V. tp.) / Albert II. / Edel\u00e9ny / Rudolf IV. / Rudolf IV.(II. III. III/A tp.) / Szuhak\u00e1ll\u00f3 II."
+   }
+  ],
+  "boulder-weld-coal-field": [
+   {
+    "lat": 40.0495,
+    "lon": -105.13576,
+    "score": 9.6,
+    "on": null
+   }
+  ],
+  "colorado-springs-coal-field": [
+   {
+    "lat": 38.83669,
+    "lon": -104.88409,
+    "score": 12.6,
+    "on": null
+   }
+  ],
+  "edmonton-coal-district": [
+   {
+    "lat": 53.60266,
+    "lon": -113.33985,
+    "score": 13.6,
+    "on": null
+   },
+   {
+    "lat": 53.54325,
+    "lon": -113.71697,
+    "score": 11.7,
+    "on": null
+   }
+  ],
+  "kutna-hora-ore-district-and-surroundings": []
+ },
+ "pass": false
+}

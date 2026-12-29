@@ -12,10 +12,19 @@ says the authors disagree.
 
 ## Verdict
 
+**Start with the [final report](docs/final-report.md)**, 29 December 2026. It stands on its own.
+
 The chain as published does not detect voids, and a single-pass method of this kind
 cannot: see [docs/negative-result.md](docs/negative-result.md). For a step-by-step
 account written for a general reader, see
 [docs/biondi-protocol-explained.pdf](docs/biondi-protocol-explained.pdf).
+
+The physics and Biondi's other papers were gone through again on 28 December 2026:
+[docs/back-to-basics.md](docs/back-to-basics.md) lists what we had missed. The verdict stands.
+
+A different and ordinary method does find voids that make the ground sink: many radar passes over years.
+A preset test over Germany's salt caverns passed on 24 December 2026 ([below](#salt-caverns-from-many-passes)),
+and another over mapped potash mines in New Mexico on 25 December ([below](#mapped-mine-workings-from-many-passes)).
 
 ## What can and cannot be reproduced
 
@@ -28,12 +37,12 @@ describes it, and tests it on scenes where the truth is known.
 | Paper (Fig. 9) | Here | Left open by the paper, and the choice made |
 |---|---|---|
 | 1. One SLC | `biondi/sim.py` | Real data unavailable. Simulated spotlight SLC: point scatterers with a range-displacement history, speckle, noise. |
-| 2–3. Doppler band-pass, master and slave | `biondi/subaperture.py` | Each sub-look keeps half the Doppler band (stated). Number of sub-looks, master–slave offset and taper are not stated: 32 looks, adjacent pairs, no taper. |
+| 2–3. Doppler band-pass, master and slave | `biondi/subaperture.py` | Each sub-look keeps half the Doppler band (stated). Number of sub-looks, master–slave offset and taper are not stated in this paper: 32 looks, adjacent pairs, no taper. His bridge paper gives 800 pairs 1.9 Hz apart; tried in [docs/back-to-basics.md](docs/back-to-basics.md). |
 | 4. Tomographic line | `line` argument | A list of pixels. |
 | 5. Pixel tracking | `biondi/tracking.py` | No equation in the paper. Normalised cross-correlation of detected patches with a 1/100-pixel peak, after the 2019 ships paper (Remote Sens. 11, 1637). Window 16 × 32 pixels. |
 | 6. Eqs. 21–24 | `biondi/tomo.py` | How the complex series is formed (here range + j·azimuth shift), where a baseline comes from in one pass (here sub-look centres spread over a 42 km aperture), which wavelength enters K_z (here the 0.24 m acoustic one), number of depth bins (here one per look). |
 
-Two precursor papers were read for the missing parameters (Remote Sens. 14, 3828 and
+Two precursor papers were read first for the missing parameters; the rest and his patent on 28 December 2026 (Remote Sens. 14, 3828 and
 11, 1637). The first repeats the same description without numbers. The second gives
 numbers that conflict with each other (128 × 128 against 48 × 48 windows, 64× against
 200× oversampling).
@@ -48,8 +57,8 @@ moves and compares it with the smallest motion one radar pass can register.
 
 ![forward model](experiments/out/forward_model.png)
 
-A passive void, including the chambers in Khufu, moves the surface by a thousandth of a
-micrometre or less. The best floor a single pass could reach is a few micrometres, and
+A passive void, including the chambers in Khufu, moves the surface by a few thousandths of a
+micrometre or less (corrected on 28 December 2026). The best floor a single pass could reach is a few micrometres, and
 the floors measured here are 400 to 1,000. Only a tunnel with trains in it comes within a
 factor of ten.
 
@@ -85,7 +94,8 @@ order of the looks, permuting them should wreck the result. Contrast goes from 5
 **The tracker responds only to motion slower than the sub-aperture.** Each sub-look
 integrates 7.5 s of a 15 s aperture. A 1 mm vibration moves the tracked azimuth
 position by up to 0.08 pixel when its period is several seconds, by less than the
-tracking step above about 2 Hz, and by nothing at all from 30 Hz to 12.5 kHz. The
+tracking step above about 2 Hz, and by nothing at all from 30 Hz to 12.5 kHz (with 32 looks; closely
+spaced looks do let a little through, see [docs/back-to-basics.md](docs/back-to-basics.md)). The
 range shift never changes: 1 mm is 1/300 of a range pixel. The slow-drift scene (20 s
 period, 5 mm) confirms the tracker works when there is something for it to see: shifts
 change by up to 0.2 pixel and the tomogram decorrelates from the stationary one (0.31).
@@ -240,6 +250,23 @@ zero at the tracker's 0.01 pixel step, and on 10 of 12 Khufu pixels all of them 
 Limits: Umbra data, not his Capella or ICEYE scenes; one image per aperture length; the
 unstated choices could matter; the high-count run has 12 pixels per input.
 
+### The one published repeat, rebuilt
+
+P. Canini reproduced Seyfzadeh's figure of the Osiris Shaft from an open ICEYE scan. We get the
+same map (rank correlation 0.87), but the cluster over the shaft is missing from 8 other slices of the same
+scan (p = 0.79) and moves from 14 m to 6 m when the filter is widened. See
+[`docs/osiris.md`](docs/osiris.md).
+
+### A vibration detector from the whole scan
+
+`experiments/whole.py` separates motion from still clutter by the two ghosts a vibrating point
+leaves. It finds planted 1 mm motion at every desert spot tried, where pixel shifts find 0 to 31%,
+with the right rate and size. It finds no vibration at the Osiris Shaft or on Khufu, though it
+would miss all the ground there moving together. See [`docs/whole-scan.md`](docs/whole-scan.md).
+
+A version for bridge decks finds no motion on two Cairo bridges, where 0.1 to 0.4 mm would have
+shown, and none at an iron-ore plant. See [`docs/known-motion.md`](docs/known-motion.md).
+
 ## How small a vibration could be detected?
 
 `experiments/injection.py` makes a disc of real desert in the 5 s Giza image move by a
@@ -349,7 +376,8 @@ and reads height from that shift.
   (0.66 to 1.13) metres per metre, after removing a quadratic surface in image position.
   Sliding the elevation model to any of 78 and 87 wrong positions never does as well (p = 0.01).
 - It is not a usable elevation map. Only 9% of cells pass the correlation threshold. An offset of
-  21 to 30 m and a tilt of about -43 m per km of slant range, both unexplained, had to be fitted. Held-out
+  21 to 30 m and a tilt of about -43 m per km of slant range had to be fitted (the tilt is explained
+  [below](#where-the-height-tilt-came-from)). Held-out
   median error is then 21 and 16 m, worse than guessing height from range alone (11 and 8 m).
 - On the pyramids' west faces in October the median absolute error is 12 to 17 m; with the pairing
   scrambled it is 25 to 52 m. The other nine faces range from 16 to 133 m, and on several the scrambled
@@ -370,6 +398,138 @@ of 150 bright points as phase. The test is weak: its limit is about 0.4 mm on Kh
 The height method was changed after seeing the data. The first version, fixed beforehand, failed
 on Khufu and Menkaure by about 200 m; the steps since are listed in `experiments/giza_heights.py`.
 A blind test on two other sites then failed its preset rule, one site passing: [docs/blind-height.md](docs/blind-height.md).
+
+## Where the height tilt came from
+
+**The tilt is a focusing error in the delivered images, and the metadata predicts it.** Cutting a
+rectangle out of the fan-shaped frequency data trims the top of the band, which moves the band's
+centre down by about 42 MHz (500 MHz pulse) or 50 MHz (600 MHz). Images from Capella processor versions
+2.57 to 3.8 behave as if that shift was left out: points away from the centre row are defocused in
+proportion to their distance, which reads as height. `Scene.range_defocus` computes it with nothing fitted.
+
+`experiments/height_tilt.py` measures heights of single bright points by refocusing the whole aperture
+(`scan.point_height`) in 16 scenes. Thirteen are from affected versions; three are later.
+
+| Scenes | Tilt, m per km | After the correction |
+|---|---|---|
+| 11 used to find the cause | -34 to -54, within 6 of the prediction | -2 to 6 |
+| Detroit, not used | -54.2 ± 1.0, predicted -52.6 | -1.9 |
+| Shanghai, not used | -42.1 ± 2.4, predicted -46.7 | 3.1 |
+| Syria, version 3.27 | 1.9 ± 1.8 | no correction applied |
+| Mongolia, version 3.21, not used | -5.5 ± 8 | no correction applied |
+
+Height error after the correction, fitting only one offset per scene, on held-out strips:
+
+| Scene | As delivered | Corrected | Guess from range alone |
+|---|---|---|---|
+| Giza, September | 28.0 m | 6.1 m | 6.7 m |
+| Giza, October | 29.0 m | 6.2 m | 11.0 m |
+| Morocco | 10.4 m | 4.4 m | 9.9 m |
+| Cairo | 30.9 m | 10.6 m | 5.1 m |
+
+- Not explained: the offset, -36 to 58 m, different in each scene. One point of known height removes it.
+- The cause is inferred from images, not from Capella's documentation. That it is fixed in later
+  versions rests on two scenes, one with 11 points; a third had no usable points.
+- Refocusing needs bright points. Plain ground still has no height in a single image.
+- This is exploratory. The blind height test keeps its result.
+
+## Locking on to bare ground
+
+Two ways work, both exploratory ([docs/lock-on.md](docs/lock-on.md)). Two scans from the same orbit
+position keep a median coherence of 0.49 to 0.54 over a desert mine for up to 20 days, where noise gives 0.035.
+In a single scan, averaging the height curves of 9 x 9 neighbouring windows takes the Syrian scene from
+7 usable windows to 3,315 overlapping patches, with a median error of 7.5 m. Neither sees underground.
+
+A preset test of real motion failed ([docs/kilauea.md](docs/kilauea.md)). GPS recorded several centimetres of
+sinking at Kilauea in August 2025. The scored pair gave 0.15 of it, and a repeat gave 0.73 but missed the second
+pass rule. Weather delays of 10 to 20 mm across the frame are the likely reason.
+
+## Salt caverns, from many passes
+
+The first preset void test here to pass ([docs/caverns.md](docs/caverns.md)). It uses the vertical ground motion that
+Germany's BGR publishes from years of Sentinel-1 data, not the single-image chain.
+
+- 9 of 16 mapped cavern sites sink more than 95% of random places nearby. Chance gives about 1. Two halves of the
+  sites each pass alone (p = 6e-6 and 5e-6).
+- 2 of 10 stores in porous rock, with the same plant and no cavity, were flagged too. The caverns rank lower (p = 0.030).
+- Seven real cavern sites gave nothing. A void that does not move the surface stays invisible, and sinking ground alone does not prove a void.
+
+![caverns](experiments/out/caverns.png)
+
+Searching without knowing the sites did not pass ([docs/blind.md](docs/blind.md)). Of the 20 strongest sinking places in the rest of
+Germany, 5 had a mapped mine within 5 km and 4.2 were expected; most were lignite pits. With pits and similar causes ruled out, 20 new
+picks gave 10 hits with 6.8 expected (p = 0.068). Several are at real deep mines, but sinking alone does not point reliably to a void.
+
+## Mapped mine workings, from many passes
+
+At Carlsbad, New Mexico, a preset test compared NASA's Sentinel-1 ground velocities with the government's outlines of the potash
+workings ([docs/carlsbad.md](docs/carlsbad.md)). It passed from both viewing directions. The mined ground sinks about 2 mm per year more
+than the ground beside it, more than at any of 2,000 wrong places, and the outline fits best exactly where the map puts it.
+The mines were already known to sink, so this shows that the motion follows the voids, not that unknown ones can be found.
+
+![carlsbad](experiments/out/carlsbad.png)
+
+## Collapsed mines, from two height surveys
+
+The first search here that finds underground workings without being told where they are ([docs/height-drop.md](docs/height-drop.md)). It is not
+radar. It subtracts an old public lidar height model from a newer one and lists ground that fell by 0.9 m or more, using no mine map.
+
+- **Exam:** a coalfield in southwest Pennsylvania, chosen by a separate referee and searched once. All 14 places listed were at longwall mines, and all 8
+  mines that counted were found, with 1.2 expected by chance (p = 1.3e-7).
+- **Flaw:** the session coordinating the work had read that region's mine map beforehand, though none of its heights. A clean second region is still needed.
+- **Limits:** it finds ground that fell in between the two surveys. It cannot see voids that still stand, and gives no depth or size. Settling fill, landslides
+  or pumping could fool it.
+
+![height exam](experiments/out/height_exam1.png)
+
+## Coal being mined, from repeated passes
+
+A longwall coal face leaves a collapsing void behind it, and the ground above loses radar coherence as the
+face goes by. At two mines in New South Wales with the panel's position known, that loss was found on free
+Sentinel-1 data, p = 0.007 and 0.006 ([docs/longwall-test.md](docs/longwall-test.md), [docs/longwall-test-2.md](docs/longwall-test-2.md)).
+
+A search with no mine map then failed its preset rule ([docs/blind-coal.md](docs/blind-coal.md)). It listed two places in a district
+picked by a referee. One lies on a panel at the Ashton mine, within 134 m of where the coal face stood. The other
+is a false alarm, probably an open cut. Five more working panels were missed, though the loss was measurable at all of them once
+their positions were known.
+
+A new search program then passed at two sealed sites, in Montana and Utah ([docs/blind-coal-2.md](docs/blind-coal-2.md)). Of three places listed, two lie on panels being
+worked at the time, with the right direction and dates, p = 0.0002. The third is a false alarm, and two of the four panels scored were missed. The method sees ground failing over a void
+as it is made. It cannot see a stable one.
+
+## Old voids before they collapse, from repeated passes
+
+![Ground sinking over the Stebnyk potash mine](experiments/out/collapse_stebnyk.png)
+
+The abandoned potash mine at Stebnyk, Ukraine, collapsed into a 250 m hole in September 2017. Free Sentinel-1 data show the ground there sinking
+from the first passes checked, in February 2016. The rule was fixed before the list of collapses was opened, and it passed: p = 0.0002 over two sites ([docs/collapse-test.md](docs/collapse-test.md)).
+The other sealed site, a salt dome in Texas, showed nothing. Of six known collapses looked at first, one had a warning ([docs/collapse-warning.md](docs/collapse-warning.md)).
+
+The places were given, not searched for. The method needs a roof that is already sagging, and it gives no date for the collapse.
+
+A search of five other old mining regions with no map then failed its preset rule ([docs/old-mines.md](docs/old-mines.md)). It listed five places: one over an old mine, which chance would explain, and three landfills.
+A search of seven salt and potash regions, with years of velocities, also failed its rule ([docs/salt-search.md](docs/salt-search.md)). It listed four places: one on open ground over a mine in use, one over a mine but on its tailings heap, two on other waste heaps, and no caverns.
+It finds sinking ground, but most of the old coal and ore mines there are not sinking.
+
+## Pooling points in phase
+
+`scan.pool_in_phase` adds the vibration spectra of many points as amplitudes, not powers, so points that
+move together reinforce each other. `experiments/pooling.py` plants motion at 80 sites of 40 points each
+in the October image. Smallest motion found at 80% of the 60 city sites:
+
+| Frequency | In phase | Powers averaged |
+|---|---|---|
+| 2 Hz | 0.27 mm | 0.47 mm |
+| 7 Hz | 0.22 mm | 0.36 mm |
+| 30 Hz | 0.29 mm | 0.41 mm |
+
+- False alarms, against a target of 5%: in phase 5 of 80, powers 12 of 80. The averaged-power column
+  is therefore flattered.
+- If the points move out of step the advantage reverses: at 7 Hz, 0.35 mm for powers, and in phase never
+  reaches 80%.
+- In the desert neither reaches 80% even at 0.96 mm.
+- **Khufu, 150 points on the west face: nothing found.** Planted 0.48 mm is found there and 0.24 mm is
+  not, so the limit is about where it was. These sensitivities are still far above what a void would cause.
 
 ## Real data
 
@@ -392,7 +552,7 @@ unsuitable: C-band TOPS with roughly 20 m azimuth resolution and a sub-second dw
 
 ```sh
 python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest -q            # 24 tests, about ten seconds
+.venv/bin/python -m pytest -q            # 76 tests, about half a minute
 .venv/bin/python experiments/run.py      # about 2 minutes, a few GB of RAM at the top of the sweep
 .venv/bin/pip install sarpy               # then download the SICDs named in experiments/umbra.py
 .venv/bin/python experiments/umbra.py    # about a minute
@@ -410,6 +570,24 @@ export PYTHONPATH=.                                     # the rest need the Cape
 .venv/bin/python experiments/giza_terrain_null.py
 .venv/bin/python experiments/giza_heights.py
 .venv/bin/python experiments/giza_figure.py
+.venv/bin/python experiments/height_tilt.py             # about 5 minutes; fetches strips of 11 scenes
+.venv/bin/python experiments/pooling.py                 # about 30 seconds
+.venv/bin/python experiments/height_pooling.py          # needs 12 GB of scratch space
+.venv/bin/python experiments/west_angelas.py /tmp/wa    # about 90 seconds, after a 1.5 GB download; the folder must exist
+.venv/bin/python experiments/west_angelas_figure.py /tmp/wa
+.venv/bin/python experiments/kilauea_gps.py             # GPS prediction, downloads 0.1 GB
+.venv/bin/python experiments/kilauea_fetch.py 0816 0819 0825 0820 0823    # 9 GB, about 25 minutes
+.venv/bin/python experiments/kilauea.py quiet           # then episode, during, skip19; a minute each. Needs USGS_13_n20w156.tif in data/dem
+.venv/bin/python experiments/kilauea_figure.py
+.venv/bin/python experiments/caverns.py develop         # Epe and Etzel; `score` refuses if caverns.json exists
+.venv/bin/python experiments/caverns_check.py
+.venv/bin/python experiments/caverns_figure.py
+.venv/bin/python experiments/carlsbad.py develop        # downloads 70 MB; the mine map is linked in docs/carlsbad.md. `score` refuses if carlsbad.json exists
+.venv/bin/python experiments/carlsbad_after.py          # then carlsbad_figure.py
+.venv/bin/python experiments/height_drop.py NAME WEST SOUTH EAST NORTH    # United States, two lidar surveys needed; then height_score.py
+.venv/bin/python experiments/longwall_site.py district fetch    # after `submit`; needs an Earthdata login in ~/.netrc
+.venv/bin/python experiments/blind_coal.py find district        # 30 seconds; refuses if blind_coal_district.json exists
+.venv/bin/python experiments/blind_coal2.py known district 0    # the second search on an opened site, about a minute; `find` is the sealed run
 ```
 
 ## Problems in the paper found while reading it

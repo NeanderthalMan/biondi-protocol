@@ -1,0 +1,238 @@
+{
+ "options": {
+  "name": "exam1",
+  "map": "data/pa/panels/LongwallMiningPanels2026_10.shp",
+  "mine": "MINE",
+  "years": null,
+  "covered": "/Users/adammorgan/neadamthal.projects/biondi-referee/set/state.geojson",
+  "method": "STATUS=Completed",
+  "no_method": false,
+  "only": [],
+  "drop": [],
+  "since": [
+   "YEAR_COMPL=2008"
+  ],
+  "until": [
+   "YEAR_COMPL=2020"
+  ],
+  "attempt": 1
+ },
+ "hit_metres": 1000,
+ "outside_map": 0,
+ "counted_by": "mines by MINE",
+ "mines by MINE": {
+  "places": 8,
+  "mines_hit": 8,
+  "expected": 1.23,
+  "p": 1.275727013627136e-07,
+  "repeats": 6,
+  "rows": [
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Enlow Fork",
+    "repeat": false,
+    "chance": 0.163
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Cumberland",
+    "repeat": false,
+    "chance": 0.172
+   },
+   {
+    "metres": 26,
+    "hit": true,
+    "mine": "Harvey",
+    "repeat": false,
+    "chance": 0.161
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Bailey",
+    "repeat": false,
+    "chance": 0.223
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Monongalia County Mine",
+    "repeat": false,
+    "chance": 0.23
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Cumberland",
+    "repeat": true,
+    "chance": 0.092
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Emerald",
+    "repeat": false,
+    "chance": 0.084
+   },
+   {
+    "metres": 660,
+    "hit": true,
+    "mine": "Mine 84",
+    "repeat": false,
+    "chance": 0.041
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Emerald",
+    "repeat": true,
+    "chance": 0.091
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Emerald",
+    "repeat": true,
+    "chance": 0.125
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Enlow Fork",
+    "repeat": true,
+    "chance": 0.164
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Tunnel Ridge",
+    "repeat": false,
+    "chance": 0.16
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Cumberland",
+    "repeat": true,
+    "chance": 0.226
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": "Emerald",
+    "repeat": true,
+    "chance": 0.079
+   }
+  ]
+ },
+ "mines within 500 m joined": {
+  "places": 13,
+  "mines_hit": 13,
+  "expected": 1.78,
+  "p": 1.7296886030820898e-12,
+  "repeats": 1,
+  "rows": [
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 4,
+    "repeat": false,
+    "chance": 0.163
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 5,
+    "repeat": false,
+    "chance": 0.172
+   },
+   {
+    "metres": 26,
+    "hit": true,
+    "mine": 6,
+    "repeat": false,
+    "chance": 0.161
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 0,
+    "repeat": false,
+    "chance": 0.223
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 3,
+    "repeat": false,
+    "chance": 0.23
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 8,
+    "repeat": false,
+    "chance": 0.092
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 9,
+    "repeat": false,
+    "chance": 0.084
+   },
+   {
+    "metres": 660,
+    "hit": true,
+    "mine": 13,
+    "repeat": false,
+    "chance": 0.041
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 11,
+    "repeat": false,
+    "chance": 0.091
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 10,
+    "repeat": false,
+    "chance": 0.125
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 7,
+    "repeat": false,
+    "chance": 0.164
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 1,
+    "repeat": false,
+    "chance": 0.16
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 5,
+    "repeat": true,
+    "chance": 0.226
+   },
+   {
+    "metres": 0,
+    "hit": true,
+    "mine": 12,
+    "repeat": false,
+    "chance": 0.079
+   }
+  ]
+ },
+ "passed": true
+}
