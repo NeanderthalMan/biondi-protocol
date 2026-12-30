@@ -1,6 +1,6 @@
 # What a void would have to do
 
-**Corrected on 28 December 2026, see [back-to-basics.md](back-to-basics.md).** The void figures here are too low: a term was left out, and thin roofs can ring far more than the cap of 3 allows. The conclusion stands.
+**Corrected on 28 December 2026, see [back-to-basics.md](back-to-basics.md).** The void figures here are too low: a term was left out, and thin roofs can ring far more than the cap of 3 allows. The conclusion stands. [wave-simulation.md](wave-simulation.md) replaces the scaling law with a 3-D wave simulation.
 
 Phase 1 of the void-detection plan (bead bp-qiv.2). X-band radar does not return from
 inside rock, so a buried void can only show through motion of the surface above it. This
