@@ -62,6 +62,12 @@ micrometre or less (corrected on 28 December 2026). The best floor a single pass
 the floors measured here are 400 to 1,000. Only a tunnel with trains in it comes within a
 factor of ten.
 
+[docs/wave-simulation.md](docs/wave-simulation.md) simulates waves passing over buried rooms. The rooms do change the
+surface motion, by 8 percent at most for a chamber 60 m down and about eight times over a 4 m roof, but one radar pass could not see either.
+
+[docs/bridge-check.md](docs/bridge-check.md) tries the phase detector on real motion, two Nile
+bridges under traffic. It found none, though it finds 0.2 mm planted on the same decks.
+
 ## Results
 
 All of this is simulated data. Numbers are in `experiments/out/results.json`.
